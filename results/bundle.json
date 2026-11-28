@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-11-28T05:20:53.646196+00:00",
+  "generated_at": "2026-11-28T14:25:40.948360+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "264dc2ef4221ad64cf4522e0fbedc3d02b311f09",
-  "short_commit": "264dc2e",
+  "commit": "c499edda43a10bbaa9cd783cfedf1a369d487859",
+  "short_commit": "c499edd",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -27854,7 +27854,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T11:41:28Z"
         },
@@ -28233,7 +28233,7 @@
             "image_tag": "commit-9740f70413d3",
             "image_id": "sha256:d9f1663a455d32b9f2541920c75b807ab57ab65d656557475a64aec091c4bbf5",
             "image_commit": "9740f70413d3",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T07:54:23Z"
         },
@@ -28605,7 +28605,7 @@
             "image_tag": "commit-9740f70413d3",
             "image_id": "sha256:d9f1663a455d32b9f2541920c75b807ab57ab65d656557475a64aec091c4bbf5",
             "image_commit": "9740f70413d3",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T07:45:15Z"
         },
@@ -28984,7 +28984,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T11:56:18Z"
         },
@@ -29367,7 +29367,7 @@
             "image_tag": "commit-9740f70413d3",
             "image_id": "sha256:d9f1663a455d32b9f2541920c75b807ab57ab65d656557475a64aec091c4bbf5",
             "image_commit": "9740f70413d3",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T07:40:54Z"
         },
@@ -29748,7 +29748,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:09:38Z"
         },
@@ -30135,7 +30135,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:09:29Z"
         },
@@ -30516,7 +30516,7 @@
             "image_tag": "commit-9740f70413d3",
             "image_id": "sha256:d9f1663a455d32b9f2541920c75b807ab57ab65d656557475a64aec091c4bbf5",
             "image_commit": "9740f70413d3",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T07:51:55Z"
         },
@@ -30888,7 +30888,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T11:44:46Z"
         },
@@ -31268,7 +31268,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:00:24Z"
         },
@@ -31648,7 +31648,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:13:59Z"
         },
@@ -32028,7 +32028,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:15:11Z"
         },
@@ -32408,7 +32408,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:13:09Z"
         },
@@ -32788,7 +32788,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:12:26Z"
         },
@@ -33168,7 +33168,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:12:37Z"
         },
@@ -33548,7 +33548,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T11:58:26Z"
         },
@@ -33928,7 +33928,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:12:17Z"
         },
@@ -34308,7 +34308,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:12:45Z"
         },
@@ -34688,7 +34688,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:12:31Z"
         },
@@ -35068,7 +35068,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:13:50Z"
         },
@@ -35448,7 +35448,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:13:53Z"
         },
@@ -35828,7 +35828,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T11:59:38Z"
         },
@@ -36208,7 +36208,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:14:32Z"
         },
@@ -36588,7 +36588,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:15:05Z"
         },
@@ -36968,7 +36968,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:15:10Z"
         },
@@ -37355,7 +37355,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:16:07Z"
         },
@@ -37742,7 +37742,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:16:17Z"
         },
@@ -38122,7 +38122,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:17:38Z"
         },
@@ -38502,7 +38502,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:17:17Z"
         },
@@ -38882,7 +38882,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:17:43Z"
         },
@@ -39262,7 +39262,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T11:52:48Z"
         },
@@ -39642,7 +39642,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:17:26Z"
         },
@@ -40022,7 +40022,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:17:20Z"
         },
@@ -40402,7 +40402,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:17:22Z"
         },
@@ -40782,7 +40782,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T11:59:57Z"
         },
@@ -41162,7 +41162,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:18:38Z"
         },
@@ -41542,7 +41542,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:20:27Z"
         },
@@ -41922,7 +41922,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:18:27Z"
         },
@@ -42302,7 +42302,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:19:12Z"
         },
@@ -42682,7 +42682,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:19:17Z"
         },
@@ -43062,7 +43062,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:03:08Z"
         },
@@ -43442,7 +43442,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:04:04Z"
         },
@@ -43822,7 +43822,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:20:58Z"
         },
@@ -44202,7 +44202,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:20:46Z"
         },
@@ -44582,7 +44582,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:19:40Z"
         },
@@ -44962,7 +44962,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:03:23Z"
         },
@@ -45342,7 +45342,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:21:57Z"
         },
@@ -45722,7 +45722,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:22:16Z"
         },
@@ -46102,7 +46102,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T11:37:16Z"
         },
@@ -46489,7 +46489,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:24:38Z"
         },
@@ -46876,7 +46876,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:23:18Z"
         },
@@ -47263,7 +47263,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:24:15Z"
         },
@@ -47650,7 +47650,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:03:19Z"
         },
@@ -48034,7 +48034,7 @@
             "image_tag": "commit-9740f70413d3",
             "image_id": "sha256:d9f1663a455d32b9f2541920c75b807ab57ab65d656557475a64aec091c4bbf5",
             "image_commit": "9740f70413d3",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T07:39:33Z"
         },
@@ -49082,7 +49082,7 @@
             "image_tag": "commit-9740f70413d3",
             "image_id": "sha256:d9f1663a455d32b9f2541920c75b807ab57ab65d656557475a64aec091c4bbf5",
             "image_commit": "9740f70413d3",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T08:04:08Z"
         },
@@ -49810,7 +49810,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:23:11Z"
         },
@@ -50197,7 +50197,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:24:23Z"
         },
@@ -50584,7 +50584,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:10:31Z"
         },
@@ -50971,7 +50971,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:27:27Z"
         },
@@ -51358,7 +51358,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:28:35Z"
         },
@@ -51745,7 +51745,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:24:09Z"
         },
@@ -52132,7 +52132,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:24:31Z"
         },
@@ -52519,7 +52519,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:25:20Z"
         },
@@ -52906,7 +52906,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:27:29Z"
         },
@@ -53293,7 +53293,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:26:48Z"
         },
@@ -53680,7 +53680,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:26:49Z"
         },
@@ -54067,7 +54067,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:10:39Z"
         },
@@ -54450,7 +54450,7 @@
             "image_tag": "commit-9740f70413d3",
             "image_id": "sha256:d9f1663a455d32b9f2541920c75b807ab57ab65d656557475a64aec091c4bbf5",
             "image_commit": "9740f70413d3",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T07:34:04Z"
         },
@@ -54831,7 +54831,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:31:42Z"
         },
@@ -55218,7 +55218,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:31:53Z"
         },
@@ -55599,7 +55599,7 @@
             "image_tag": "commit-9740f70413d3",
             "image_id": "sha256:d9f1663a455d32b9f2541920c75b807ab57ab65d656557475a64aec091c4bbf5",
             "image_commit": "9740f70413d3",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T07:47:34Z"
         },
@@ -55978,7 +55978,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:07:07Z"
         },
@@ -56361,7 +56361,7 @@
             "image_tag": "commit-9740f70413d3",
             "image_id": "sha256:d9f1663a455d32b9f2541920c75b807ab57ab65d656557475a64aec091c4bbf5",
             "image_commit": "9740f70413d3",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T07:41:46Z"
         },
@@ -56742,7 +56742,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:28:36Z"
         },
@@ -57123,7 +57123,7 @@
             "image_tag": "commit-9740f70413d3",
             "image_id": "sha256:d9f1663a455d32b9f2541920c75b807ab57ab65d656557475a64aec091c4bbf5",
             "image_commit": "9740f70413d3",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T07:48:51Z"
         },
@@ -57502,7 +57502,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:28:57Z"
         },
@@ -57882,7 +57882,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:11:15Z"
         },
@@ -58262,7 +58262,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:33:47Z"
         },
@@ -58642,7 +58642,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T12:32:44Z"
         },
@@ -59022,7 +59022,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T11:50:13Z"
         },
@@ -59402,7 +59402,7 @@
             "image_tag": "commit-29b52d398b29",
             "image_id": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
             "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213",
-            "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+            "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
           },
           "generated_at": "2026-11-27T11:55:25Z"
         },

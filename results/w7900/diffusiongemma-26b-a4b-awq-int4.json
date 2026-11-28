@@ -183,7 +183,7 @@
     "image_tag": "commit-9740f70413d3",
     "image_id": "sha256:d9f1663a455d32b9f2541920c75b807ab57ab65d656557475a64aec091c4bbf5",
     "image_commit": "9740f70413d3",
-    "run_host": "RC-2 wx-k8s-prod-s-064 (W7900D x8), interleaved NUMA memory policy"
+    "run_host": "Radeon PRO W7900D x8 server, interleaved NUMA memory policy"
   },
   "generated_at": "2026-11-27T07:54:23Z"
 }
