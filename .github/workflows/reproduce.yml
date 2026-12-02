@@ -134,10 +134,14 @@ jobs:
             sync
             sudo -n sh -c 'echo 3 > /proc/sys/vm/drop_caches' || true
             free -h
-          elif [ "$device" = "r9700" ]; then
-            python3 scripts/check_gpu_idle.py --expected-gpus 8 --max-use 10
-          elif [ "$device" = "w7900" ]; then
-            python3 scripts/check_gpu_idle.py --expected-gpus 2 --max-use 10
+          fi
+          # Shared dGPU hosts: other users may hold some cards. Pick as many idle cards as the
+          # launch needs (use <= 10%, VRAM allocated <= 5%) and pin the run to them.
+          pin=()
+          if [ "$device" = "r9700" ] || [ "$device" = "w7900" ]; then
+            need="$(python3 -c 'import sys; from radeonrun_config import load_run_config; c = load_run_config(sys.argv[1]); print(int(((c.get("_launch") or {}).get("topology") or {}).get("gpu_count") or 1))' "${{ inputs.recipe }}")"
+            gpus="$(python3 scripts/check_gpu_idle.py --pick "$need" --max-use 10 --max-vram 5 | tail -n 1)"
+            pin=(--visible-devices "$gpus")
           fi
           mkdir -p "$MODELS_DIR" results
           args=(
@@ -149,6 +153,7 @@ jobs:
             --pull-policy "${{ inputs.pull_policy }}"
             --build --push
             "${cleanup[@]}"
+            "${pin[@]}"
           )
           if [ -n "${{ inputs.image }}" ]; then
             args+=(--image "${{ inputs.image }}")

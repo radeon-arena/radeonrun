@@ -161,8 +161,10 @@ shard), may be `.strata` files, and set `cleanup: true` so the runner deletes th
 
 `.github/workflows/reproduce.yml` makes sure a result is measured on a card nobody else is using:
 
-- before the run, `scripts/check_gpu_idle.py` (R9700, W7900; `rocm-smi` use under 10%) or
-  `scripts/gpu_watch.py check` (Halo; no process may hold the GPU) must pass;
+- before the run, on the shared dGPU hosts (R9700, W7900) `scripts/check_gpu_idle.py --pick N`
+  chooses as many idle cards as the launch needs (`rocm-smi` use at most 10% and VRAM allocated at
+  most 5%) and the run is pinned to them with `--visible-devices`, so other users on other cards
+  do not block it; on Halo `scripts/gpu_watch.py check` requires that no process holds the GPU;
 - during the run, `scripts/gpu_watch.py run` samples every 15 s which processes hold the GPU
   (`/sys/class/kfd/kfd/proc`) and the busy percentage; processes in containers this job created
   are ours;
