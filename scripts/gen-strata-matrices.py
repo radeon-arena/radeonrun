@@ -2,7 +2,8 @@
 """Generate the Strata benchmark models and matrices (and the llama.cpp runs on the same files).
 
 Every model family Strata ships for AMD GPUs, every pack it offers, on Strix Halo (halo) and one
-Radeon AI PRO R9700 (r9700), where the pack fits the machine's memory. llama.cpp runs the same
+Radeon AI PRO R9700 (r9700) and one
+Radeon PRO W7900 (w7900), where the pack fits the machine's memory. llama.cpp runs the same
 GGUF file where mainline llama.cpp can load it. Re-run after editing the tables; it rewrites the
 block between the markers in models/catalog.yaml and matrices/catalog.yaml.
 
@@ -79,57 +80,57 @@ def hy4(q):
                 strata=dict(family="hy4-flash", model=q, path=d))
 
 
-H, R = "halo", "r9700"
+H, R, W = "halo", "r9700", "w7900"
 # (model, Strata devices, llama.cpp devices)
 RUNS = [
     # Qwen3.8-Flash-Next, ISTA-DASLab GSQ-RCO (Strata's first recommendation)
-    (ista("Q2_0"), [H, R], []),
-    (ista("IQ2_XS"), [H, R], [H, R]),
-    (ista("IQ3_XXS"), [H, R], [H, R]),
-    (ista("IQ3_S"), [H, R], [H, R]),
+    (ista("Q2_0"), [H, R, W], []),
+    (ista("IQ2_XS"), [H, R, W], [H, R, W]),
+    (ista("IQ3_XXS"), [H, R, W], [H, R, W]),
+    (ista("IQ3_S"), [H, R, W], [H, R, W]),
     (dict(slug="qwen3.8-flash-next-coder-gsq-rco-iq1-m", name="Qwen3.8-Flash-Next-Coder", quant="GSQ-RCO IQ1_M",
           source="ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
           path="/models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf",
-          strata=dict(family="coder", model="IQ1_M", path="/models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M")), [H, R], [H, R]),
+          strata=dict(family="coder", model="IQ1_M", path="/models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M")), [H, R, W], [H, R, W]),
     # Qwen3.8-Flash-Next, Unsloth (all experts in RAM: 72 / 88 / 108 / 118 / 136 GB)
-    (unsloth38("UD-IQ4_XS", 4), [H, R], [H, R]),
-    (unsloth38("UD-Q4_K_XL", 4), [H, R], [R]),  # llama.cpp on halo already on the board
-    (unsloth38("UD-Q5_K_XL", 6), [H, R], [R]),
-    (unsloth38("UD-Q6_K_XL", 6), [R], [R]),
-    (unsloth38("Q8_0", 6), [R], [R]),
+    (unsloth38("UD-IQ4_XS", 4), [H, R, W], [H, R, W]),
+    (unsloth38("UD-Q4_K_XL", 4), [H, R, W], [R, W]),  # llama.cpp on halo already on the board
+    (unsloth38("UD-Q5_K_XL", 6), [H, R, W], [R, W]),
+    (unsloth38("UD-Q6_K_XL", 6), [R, W], [R, W]),
+    (unsloth38("Q8_0", 6), [R, W], [R, W]),
     # Swift 1.5 fine-tune, Gyro trellis packs (AMD experimental in Strata)
-    (swift("Q2_0"), [H, R], []),
-    (swift("IQ2_XS"), [H, R], []),
-    (swift("IQ3_XXS"), [H, R], []),
-    (swift("IQ3_S"), [H, R], []),
-    (gyro("S", "TQ1_0"), [H, R], []),
-    (gyro("M", "TQ2_0"), [H, R], []),
+    (swift("Q2_0"), [H, R, W], []),
+    (swift("IQ2_XS"), [H, R, W], []),
+    (swift("IQ3_XXS"), [H, R, W], []),
+    (swift("IQ3_S"), [H, R, W], []),
+    (gyro("S", "TQ1_0"), [H, R, W], []),
+    (gyro("M", "TQ2_0"), [H, R, W], []),
     # Qwen3.6-35B-A3B and Ornith-1.5-35B-A3B (same architecture)
-    (q36("UD-Q4_K_XL"), [H, R], [H, R]),
-    (q36("UD-Q6_K_XL"), [H, R], [H, R]),
-    (q36("Q8_0"), [H, R], [H, R]),
-    (ornith("Q4_K_M"), [H, R], [H, R]),
-    (ornith("Q5_K_M"), [H, R], [H, R]),
-    (ornith("Q6_K"), [H, R], [H, R]),
-    (ornith("Q8_0"), [H, R], [H, R]),
+    (q36("UD-Q4_K_XL"), [H, R, W], [H, R, W]),
+    (q36("UD-Q6_K_XL"), [H, R, W], [H, R, W]),
+    (q36("Q8_0"), [H, R, W], [H, R, W]),
+    (ornith("Q4_K_M"), [H, R, W], [H, R, W]),
+    (ornith("Q5_K_M"), [H, R, W], [H, R, W]),
+    (ornith("Q6_K"), [H, R, W], [H, R, W]),
+    (ornith("Q8_0"), [H, R, W], [H, R, W]),
     # Inkling-2-Mini: Strata's own packs and the GGUFs it also serves
-    (inkling_sq("SQ-10"), [H, R], []),
-    (inkling_sq("SQ-15"), [H, R], []),
-    (inkling_sq("SQ-20"), [H, R], []),
-    (inkling_sq("SQv2-20"), [H, R], []),
+    (inkling_sq("SQ-10"), [H, R, W], []),
+    (inkling_sq("SQ-15"), [H, R, W], []),
+    (inkling_sq("SQ-20"), [H, R, W], []),
+    (inkling_sq("SQv2-20"), [H, R, W], []),
     (dict(slug="inkling-2-mini-gsq-rco-iq3-s", name="Inkling-2-Mini", quant="GSQ-RCO IQ3_S",
           source="ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
           path="/models/Inkling-2-Mini-GSQ-RCO/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
           strata=dict(family="inkling-2-mini", model="IQ3_S",
-                      path="/models/Inkling-2-Mini-GSQ-RCO/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf")), [H, R], []),
+                      path="/models/Inkling-2-Mini-GSQ-RCO/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf")), [H, R, W], []),
     (dict(slug="inkling-2-mini-ud-q4-k-xl", name="Inkling-2-Mini", quant="UD-Q4_K_XL",
           source="unsloth/Inkling-2-Mini-GGUF", path="/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf",
           strata=dict(family="inkling-2-mini", model="UD-Q4_K_XL",
-                      path="/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf")), [H, R], []),
+                      path="/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf")), [H, R, W], []),
     # Tencent Hy4-Flash: Strata only (64 / 96 / 128 GB of RAM plus the Engram shard)
-    (hy4("SQ-64"), [H, R], []),
-    (hy4("SQ-96"), [H, R], []),
-    (hy4("SQ-128"), [R], []),
+    (hy4("SQ-64"), [H, R, W], []),
+    (hy4("SQ-96"), [H, R, W], []),
+    (hy4("SQ-128"), [R, W], []),
 ]
 
 # llama.cpp launch per device; models larger than the R9700's 32 GB keep the experts in RAM.
@@ -139,6 +140,11 @@ BIG_FOR_R9700 = ("qwen3.8", "swift", "gyro", "-q8-0")
 def llama_launch(slug: str, device: str) -> str:
     if device == H:
         return "{ref: llamacpp-hip, defaults: {ctx: 8192}}"
+    if device == W:
+        # 48 GB per card: only the Qwen3.8-Flash-Next sizes need the experts in RAM.
+        if "qwen3.8" in slug:
+            return "w7900-llamacpp-hip-cpumoe"
+        return "{ref: w7900-llamacpp-hip-2611, defaults: {ctx: 8192}}"
     if any(k in slug for k in BIG_FOR_R9700):
         return "r9700-llamacpp-hip-cpumoe"
     return "{ref: r9700-llamacpp-hip, defaults: {ctx: 8192}}"
@@ -169,12 +175,12 @@ def matrices_block() -> str:
             for d in devs:
                 # "-vs-strata" keeps the llama.cpp comparison runs apart from existing recipe names.
                 suffix = "strata" if runtime == "strata" else "llamacpp-vs-strata"
-                name = f"{m['slug']}-{suffix}" + ("-r9700" if d == R else "")
+                name = f"{m['slug']}-{suffix}" + ("" if d == H else f"-{d}")
                 launch = "strata-docker" if runtime == "strata" else llama_launch(m["slug"], d)
-                if runtime == "strata" and d == R:
+                if runtime == "strata" and d in (R, W):
                     launch = '{ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}'
                 what = "Strata" if runtime == "strata" else "llama.cpp HIP"
-                card = "Strix Halo" if d == H else "one Radeon AI PRO R9700"
+                card = {H: "Strix Halo", R: "one Radeon AI PRO R9700", W: "one Radeon PRO W7900"}[d]
                 out.append(f"  {name}:\n    name: {yaml_str(m['name'])}\n")
                 desc = f"{what} serving {m['name']} {m['quant']} on {card}"
                 out.append(f"    description: {yaml_str(desc)}\n")

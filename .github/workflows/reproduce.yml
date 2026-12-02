@@ -153,7 +153,28 @@ jobs:
           if [ -n "${{ inputs.image }}" ]; then
             args+=(--image "${{ inputs.image }}")
           fi
+          # Nobody else may hold the GPU before or during the run. The watcher samples every 15 s;
+          # a foreign GPU process at any point keeps the result off the leaderboard.
+          if [ -z "${RADEONRUN_DOCKER:-}" ] && ! docker info >/dev/null 2>&1; then
+            export RADEONRUN_DOCKER="sudo -n docker"
+          fi
+          # Halo has one GPU and no rocm-smi idle check above; the dGPU hosts already ran one.
+          if [ "$device" = "halo" ]; then python3 scripts/gpu_watch.py check; fi
+          watch_log="${RUNNER_TEMP}/gpu-watch-${GITHUB_RUN_ID}.jsonl"
+          python3 scripts/gpu_watch.py run --out "$watch_log" --since "$(date +%s)" &
+          watch_pid=$!
+          set +e
           python3 run-recipe.py "${args[@]}"
+          rc=$?
+          kill "$watch_pid" 2>/dev/null
+          python3 scripts/gpu_watch.py report --out "$watch_log"
+          watch_rc=$?
+          set -e
+          if [ "$rc" -ne 0 ]; then exit "$rc"; fi
+          if [ "$watch_rc" -eq 3 ]; then
+            echo "::error::another process used the GPU during the run; result not published"
+            exit 1
+          fi
 
       - name: Commit reproduced result and bundle
         env:

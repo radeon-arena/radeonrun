@@ -964,6 +964,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.8-flash-next-gsq-rco-q2-0-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "Strata serving Qwen3.8-Flash-Next GSQ-RCO Q2_0 on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-gsq-rco-q2-0
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.8-flash-next-gsq-rco-iq2-xs-strata:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next GSQ-RCO IQ2_XS on Strix Halo"
@@ -978,6 +986,14 @@ matrices:
     model: qwen3.8-flash-next-gsq-rco-iq2-xs
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.8-flash-next-gsq-rco-iq2-xs-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "Strata serving Qwen3.8-Flash-Next GSQ-RCO IQ2_XS on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-gsq-rco-iq2-xs
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   qwen3.8-flash-next-gsq-rco-iq2-xs-llamacpp-vs-strata:
@@ -996,6 +1012,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.8-flash-next-gsq-rco-iq2-xs-llamacpp-vs-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "llama.cpp HIP serving Qwen3.8-Flash-Next GSQ-RCO IQ2_XS on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-gsq-rco-iq2-xs
+    launch: w7900-llamacpp-hip-cpumoe
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.8-flash-next-gsq-rco-iq3-xxs-strata:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS on Strix Halo"
@@ -1010,6 +1034,14 @@ matrices:
     model: qwen3.8-flash-next-gsq-rco-iq3-xxs
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.8-flash-next-gsq-rco-iq3-xxs-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "Strata serving Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-gsq-rco-iq3-xxs
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   qwen3.8-flash-next-gsq-rco-iq3-xxs-llamacpp-vs-strata:
@@ -1028,6 +1060,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.8-flash-next-gsq-rco-iq3-xxs-llamacpp-vs-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "llama.cpp HIP serving Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-gsq-rco-iq3-xxs
+    launch: w7900-llamacpp-hip-cpumoe
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.8-flash-next-gsq-rco-iq3-s-strata:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next GSQ-RCO IQ3_S on Strix Halo"
@@ -1042,6 +1082,14 @@ matrices:
     model: qwen3.8-flash-next-gsq-rco-iq3-s
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.8-flash-next-gsq-rco-iq3-s-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "Strata serving Qwen3.8-Flash-Next GSQ-RCO IQ3_S on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-gsq-rco-iq3-s
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   qwen3.8-flash-next-gsq-rco-iq3-s-llamacpp-vs-strata:
@@ -1060,6 +1108,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.8-flash-next-gsq-rco-iq3-s-llamacpp-vs-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "llama.cpp HIP serving Qwen3.8-Flash-Next GSQ-RCO IQ3_S on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-gsq-rco-iq3-s
+    launch: w7900-llamacpp-hip-cpumoe
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.8-flash-next-coder-gsq-rco-iq1-m-strata:
     name: "Qwen3.8-Flash-Next-Coder"
     description: "Strata serving Qwen3.8-Flash-Next-Coder GSQ-RCO IQ1_M on Strix Halo"
@@ -1074,6 +1130,14 @@ matrices:
     model: qwen3.8-flash-next-coder-gsq-rco-iq1-m
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.8-flash-next-coder-gsq-rco-iq1-m-strata-w7900:
+    name: "Qwen3.8-Flash-Next-Coder"
+    description: "Strata serving Qwen3.8-Flash-Next-Coder GSQ-RCO IQ1_M on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-coder-gsq-rco-iq1-m
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   qwen3.8-flash-next-coder-gsq-rco-iq1-m-llamacpp-vs-strata:
@@ -1092,6 +1156,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.8-flash-next-coder-gsq-rco-iq1-m-llamacpp-vs-strata-w7900:
+    name: "Qwen3.8-Flash-Next-Coder"
+    description: "llama.cpp HIP serving Qwen3.8-Flash-Next-Coder GSQ-RCO IQ1_M on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-coder-gsq-rco-iq1-m
+    launch: w7900-llamacpp-hip-cpumoe
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.8-flash-next-ud-iq4-xs-strata:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next UD-IQ4_XS on Strix Halo"
@@ -1106,6 +1178,14 @@ matrices:
     model: qwen3.8-flash-next-ud-iq4-xs
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.8-flash-next-ud-iq4-xs-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "Strata serving Qwen3.8-Flash-Next UD-IQ4_XS on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-ud-iq4-xs
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   qwen3.8-flash-next-ud-iq4-xs-llamacpp-vs-strata:
@@ -1124,6 +1204,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.8-flash-next-ud-iq4-xs-llamacpp-vs-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "llama.cpp HIP serving Qwen3.8-Flash-Next UD-IQ4_XS on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-ud-iq4-xs
+    launch: w7900-llamacpp-hip-cpumoe
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.8-flash-next-ud-q4-k-xl-strata:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next UD-Q4_K_XL on Strix Halo"
@@ -1140,12 +1228,28 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.8-flash-next-ud-q4-k-xl-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "Strata serving Qwen3.8-Flash-Next UD-Q4_K_XL on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-ud-q4-k-xl
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.8-flash-next-ud-q4-k-xl-llamacpp-vs-strata-r9700:
     name: "Qwen3.8-Flash-Next"
     description: "llama.cpp HIP serving Qwen3.8-Flash-Next UD-Q4_K_XL on one Radeon AI PRO R9700"
     model: qwen3.8-flash-next-ud-q4-k-xl
     launch: r9700-llamacpp-hip-cpumoe
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.8-flash-next-ud-q4-k-xl-llamacpp-vs-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "llama.cpp HIP serving Qwen3.8-Flash-Next UD-Q4_K_XL on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-ud-q4-k-xl
+    launch: w7900-llamacpp-hip-cpumoe
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   qwen3.8-flash-next-ud-q5-k-xl-strata:
@@ -1164,12 +1268,28 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.8-flash-next-ud-q5-k-xl-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "Strata serving Qwen3.8-Flash-Next UD-Q5_K_XL on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-ud-q5-k-xl
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.8-flash-next-ud-q5-k-xl-llamacpp-vs-strata-r9700:
     name: "Qwen3.8-Flash-Next"
     description: "llama.cpp HIP serving Qwen3.8-Flash-Next UD-Q5_K_XL on one Radeon AI PRO R9700"
     model: qwen3.8-flash-next-ud-q5-k-xl
     launch: r9700-llamacpp-hip-cpumoe
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.8-flash-next-ud-q5-k-xl-llamacpp-vs-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "llama.cpp HIP serving Qwen3.8-Flash-Next UD-Q5_K_XL on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-ud-q5-k-xl
+    launch: w7900-llamacpp-hip-cpumoe
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   qwen3.8-flash-next-ud-q6-k-xl-strata-r9700:
@@ -1180,12 +1300,28 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.8-flash-next-ud-q6-k-xl-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "Strata serving Qwen3.8-Flash-Next UD-Q6_K_XL on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-ud-q6-k-xl
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.8-flash-next-ud-q6-k-xl-llamacpp-vs-strata-r9700:
     name: "Qwen3.8-Flash-Next"
     description: "llama.cpp HIP serving Qwen3.8-Flash-Next UD-Q6_K_XL on one Radeon AI PRO R9700"
     model: qwen3.8-flash-next-ud-q6-k-xl
     launch: r9700-llamacpp-hip-cpumoe
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.8-flash-next-ud-q6-k-xl-llamacpp-vs-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "llama.cpp HIP serving Qwen3.8-Flash-Next UD-Q6_K_XL on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-ud-q6-k-xl
+    launch: w7900-llamacpp-hip-cpumoe
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   qwen3.8-flash-next-q8-0-strata-r9700:
@@ -1196,12 +1332,28 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.8-flash-next-q8-0-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "Strata serving Qwen3.8-Flash-Next Q8_0 on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-q8-0
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.8-flash-next-q8-0-llamacpp-vs-strata-r9700:
     name: "Qwen3.8-Flash-Next"
     description: "llama.cpp HIP serving Qwen3.8-Flash-Next Q8_0 on one Radeon AI PRO R9700"
     model: qwen3.8-flash-next-q8-0
     launch: r9700-llamacpp-hip-cpumoe
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.8-flash-next-q8-0-llamacpp-vs-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "llama.cpp HIP serving Qwen3.8-Flash-Next Q8_0 on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-q8-0
+    launch: w7900-llamacpp-hip-cpumoe
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   swift-1.5-qwen3.8-flash-next-q2-0-strata:
@@ -1220,6 +1372,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  swift-1.5-qwen3.8-flash-next-q2-0-strata-w7900:
+    name: "Swift 1.5 (Qwen3.8-Flash-Next)"
+    description: "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO Q2_0 on one Radeon PRO W7900"
+    model: swift-1.5-qwen3.8-flash-next-q2-0
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   swift-1.5-qwen3.8-flash-next-iq2-xs-strata:
     name: "Swift 1.5 (Qwen3.8-Flash-Next)"
     description: "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO IQ2_XS on Strix Halo"
@@ -1234,6 +1394,14 @@ matrices:
     model: swift-1.5-qwen3.8-flash-next-iq2-xs
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  swift-1.5-qwen3.8-flash-next-iq2-xs-strata-w7900:
+    name: "Swift 1.5 (Qwen3.8-Flash-Next)"
+    description: "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO IQ2_XS on one Radeon PRO W7900"
+    model: swift-1.5-qwen3.8-flash-next-iq2-xs
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   swift-1.5-qwen3.8-flash-next-iq3-xxs-strata:
@@ -1252,6 +1420,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-w7900:
+    name: "Swift 1.5 (Qwen3.8-Flash-Next)"
+    description: "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO IQ3_XXS on one Radeon PRO W7900"
+    model: swift-1.5-qwen3.8-flash-next-iq3-xxs
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   swift-1.5-qwen3.8-flash-next-iq3-s-strata:
     name: "Swift 1.5 (Qwen3.8-Flash-Next)"
     description: "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO IQ3_S on Strix Halo"
@@ -1266,6 +1442,14 @@ matrices:
     model: swift-1.5-qwen3.8-flash-next-iq3-s
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  swift-1.5-qwen3.8-flash-next-iq3-s-strata-w7900:
+    name: "Swift 1.5 (Qwen3.8-Flash-Next)"
+    description: "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO IQ3_S on one Radeon PRO W7900"
+    model: swift-1.5-qwen3.8-flash-next-iq3-s
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   qwen3.8-flash-next-gyro-s-strata:
@@ -1284,6 +1468,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.8-flash-next-gyro-s-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "Strata serving Qwen3.8-Flash-Next Gyro-S TQ1_0 on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-gyro-s
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.8-flash-next-gyro-m-strata:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next Gyro-M TQ2_0 on Strix Halo"
@@ -1298,6 +1490,14 @@ matrices:
     model: qwen3.8-flash-next-gyro-m
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.8-flash-next-gyro-m-strata-w7900:
+    name: "Qwen3.8-Flash-Next"
+    description: "Strata serving Qwen3.8-Flash-Next Gyro-M TQ2_0 on one Radeon PRO W7900"
+    model: qwen3.8-flash-next-gyro-m
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   qwen3.6-35b-a3b-ud-q4-k-xl-strata:
@@ -1316,6 +1516,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.6-35b-a3b-ud-q4-k-xl-strata-w7900:
+    name: "Qwen3.6-35B-A3B"
+    description: "Strata serving Qwen3.6-35B-A3B UD-Q4_K_XL on one Radeon PRO W7900"
+    model: qwen3.6-35b-a3b-ud-q4-k-xl
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.6-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata:
     name: "Qwen3.6-35B-A3B"
     description: "llama.cpp HIP serving Qwen3.6-35B-A3B UD-Q4_K_XL on Strix Halo"
@@ -1330,6 +1538,14 @@ matrices:
     model: qwen3.6-35b-a3b-ud-q4-k-xl
     launch: {ref: r9700-llamacpp-hip, defaults: {ctx: 8192}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.6-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata-w7900:
+    name: "Qwen3.6-35B-A3B"
+    description: "llama.cpp HIP serving Qwen3.6-35B-A3B UD-Q4_K_XL on one Radeon PRO W7900"
+    model: qwen3.6-35b-a3b-ud-q4-k-xl
+    launch: {ref: w7900-llamacpp-hip-2611, defaults: {ctx: 8192}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   qwen3.6-35b-a3b-ud-q6-k-xl-strata:
@@ -1348,6 +1564,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.6-35b-a3b-ud-q6-k-xl-strata-w7900:
+    name: "Qwen3.6-35B-A3B"
+    description: "Strata serving Qwen3.6-35B-A3B UD-Q6_K_XL on one Radeon PRO W7900"
+    model: qwen3.6-35b-a3b-ud-q6-k-xl
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.6-35b-a3b-ud-q6-k-xl-llamacpp-vs-strata:
     name: "Qwen3.6-35B-A3B"
     description: "llama.cpp HIP serving Qwen3.6-35B-A3B UD-Q6_K_XL on Strix Halo"
@@ -1362,6 +1586,14 @@ matrices:
     model: qwen3.6-35b-a3b-ud-q6-k-xl
     launch: {ref: r9700-llamacpp-hip, defaults: {ctx: 8192}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.6-35b-a3b-ud-q6-k-xl-llamacpp-vs-strata-w7900:
+    name: "Qwen3.6-35B-A3B"
+    description: "llama.cpp HIP serving Qwen3.6-35B-A3B UD-Q6_K_XL on one Radeon PRO W7900"
+    model: qwen3.6-35b-a3b-ud-q6-k-xl
+    launch: {ref: w7900-llamacpp-hip-2611, defaults: {ctx: 8192}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   qwen3.6-35b-a3b-q8-0-strata:
@@ -1380,6 +1612,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  qwen3.6-35b-a3b-q8-0-strata-w7900:
+    name: "Qwen3.6-35B-A3B"
+    description: "Strata serving Qwen3.6-35B-A3B Q8_0 on one Radeon PRO W7900"
+    model: qwen3.6-35b-a3b-q8-0
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   qwen3.6-35b-a3b-q8-0-llamacpp-vs-strata:
     name: "Qwen3.6-35B-A3B"
     description: "llama.cpp HIP serving Qwen3.6-35B-A3B Q8_0 on Strix Halo"
@@ -1394,6 +1634,14 @@ matrices:
     model: qwen3.6-35b-a3b-q8-0
     launch: r9700-llamacpp-hip-cpumoe
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  qwen3.6-35b-a3b-q8-0-llamacpp-vs-strata-w7900:
+    name: "Qwen3.6-35B-A3B"
+    description: "llama.cpp HIP serving Qwen3.6-35B-A3B Q8_0 on one Radeon PRO W7900"
+    model: qwen3.6-35b-a3b-q8-0
+    launch: {ref: w7900-llamacpp-hip-2611, defaults: {ctx: 8192}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   ornith-1.5-35b-a3b-q4-k-m-strata:
@@ -1412,6 +1660,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  ornith-1.5-35b-a3b-q4-k-m-strata-w7900:
+    name: "Ornith-1.5-35B-A3B"
+    description: "Strata serving Ornith-1.5-35B-A3B Q4_K_M on one Radeon PRO W7900"
+    model: ornith-1.5-35b-a3b-q4-k-m
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   ornith-1.5-35b-a3b-q4-k-m-llamacpp-vs-strata:
     name: "Ornith-1.5-35B-A3B"
     description: "llama.cpp HIP serving Ornith-1.5-35B-A3B Q4_K_M on Strix Halo"
@@ -1426,6 +1682,14 @@ matrices:
     model: ornith-1.5-35b-a3b-q4-k-m
     launch: {ref: r9700-llamacpp-hip, defaults: {ctx: 8192}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  ornith-1.5-35b-a3b-q4-k-m-llamacpp-vs-strata-w7900:
+    name: "Ornith-1.5-35B-A3B"
+    description: "llama.cpp HIP serving Ornith-1.5-35B-A3B Q4_K_M on one Radeon PRO W7900"
+    model: ornith-1.5-35b-a3b-q4-k-m
+    launch: {ref: w7900-llamacpp-hip-2611, defaults: {ctx: 8192}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   ornith-1.5-35b-a3b-q5-k-m-strata:
@@ -1444,6 +1708,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  ornith-1.5-35b-a3b-q5-k-m-strata-w7900:
+    name: "Ornith-1.5-35B-A3B"
+    description: "Strata serving Ornith-1.5-35B-A3B Q5_K_M on one Radeon PRO W7900"
+    model: ornith-1.5-35b-a3b-q5-k-m
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   ornith-1.5-35b-a3b-q5-k-m-llamacpp-vs-strata:
     name: "Ornith-1.5-35B-A3B"
     description: "llama.cpp HIP serving Ornith-1.5-35B-A3B Q5_K_M on Strix Halo"
@@ -1458,6 +1730,14 @@ matrices:
     model: ornith-1.5-35b-a3b-q5-k-m
     launch: {ref: r9700-llamacpp-hip, defaults: {ctx: 8192}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  ornith-1.5-35b-a3b-q5-k-m-llamacpp-vs-strata-w7900:
+    name: "Ornith-1.5-35B-A3B"
+    description: "llama.cpp HIP serving Ornith-1.5-35B-A3B Q5_K_M on one Radeon PRO W7900"
+    model: ornith-1.5-35b-a3b-q5-k-m
+    launch: {ref: w7900-llamacpp-hip-2611, defaults: {ctx: 8192}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   ornith-1.5-35b-a3b-q6-k-strata:
@@ -1476,6 +1756,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  ornith-1.5-35b-a3b-q6-k-strata-w7900:
+    name: "Ornith-1.5-35B-A3B"
+    description: "Strata serving Ornith-1.5-35B-A3B Q6_K on one Radeon PRO W7900"
+    model: ornith-1.5-35b-a3b-q6-k
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   ornith-1.5-35b-a3b-q6-k-llamacpp-vs-strata:
     name: "Ornith-1.5-35B-A3B"
     description: "llama.cpp HIP serving Ornith-1.5-35B-A3B Q6_K on Strix Halo"
@@ -1490,6 +1778,14 @@ matrices:
     model: ornith-1.5-35b-a3b-q6-k
     launch: {ref: r9700-llamacpp-hip, defaults: {ctx: 8192}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  ornith-1.5-35b-a3b-q6-k-llamacpp-vs-strata-w7900:
+    name: "Ornith-1.5-35B-A3B"
+    description: "llama.cpp HIP serving Ornith-1.5-35B-A3B Q6_K on one Radeon PRO W7900"
+    model: ornith-1.5-35b-a3b-q6-k
+    launch: {ref: w7900-llamacpp-hip-2611, defaults: {ctx: 8192}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   ornith-1.5-35b-a3b-q8-0-strata:
@@ -1508,6 +1804,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  ornith-1.5-35b-a3b-q8-0-strata-w7900:
+    name: "Ornith-1.5-35B-A3B"
+    description: "Strata serving Ornith-1.5-35B-A3B Q8_0 on one Radeon PRO W7900"
+    model: ornith-1.5-35b-a3b-q8-0
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   ornith-1.5-35b-a3b-q8-0-llamacpp-vs-strata:
     name: "Ornith-1.5-35B-A3B"
     description: "llama.cpp HIP serving Ornith-1.5-35B-A3B Q8_0 on Strix Halo"
@@ -1522,6 +1826,14 @@ matrices:
     model: ornith-1.5-35b-a3b-q8-0
     launch: r9700-llamacpp-hip-cpumoe
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  ornith-1.5-35b-a3b-q8-0-llamacpp-vs-strata-w7900:
+    name: "Ornith-1.5-35B-A3B"
+    description: "llama.cpp HIP serving Ornith-1.5-35B-A3B Q8_0 on one Radeon PRO W7900"
+    model: ornith-1.5-35b-a3b-q8-0
+    launch: {ref: w7900-llamacpp-hip-2611, defaults: {ctx: 8192}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   inkling-2-mini-sq-10-strata:
@@ -1540,6 +1852,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  inkling-2-mini-sq-10-strata-w7900:
+    name: "Inkling-2-Mini"
+    description: "Strata serving Inkling-2-Mini SQ-10 on one Radeon PRO W7900"
+    model: inkling-2-mini-sq-10
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   inkling-2-mini-sq-15-strata:
     name: "Inkling-2-Mini"
     description: "Strata serving Inkling-2-Mini SQ-15 on Strix Halo"
@@ -1554,6 +1874,14 @@ matrices:
     model: inkling-2-mini-sq-15
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  inkling-2-mini-sq-15-strata-w7900:
+    name: "Inkling-2-Mini"
+    description: "Strata serving Inkling-2-Mini SQ-15 on one Radeon PRO W7900"
+    model: inkling-2-mini-sq-15
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   inkling-2-mini-sq-20-strata:
@@ -1572,6 +1900,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  inkling-2-mini-sq-20-strata-w7900:
+    name: "Inkling-2-Mini"
+    description: "Strata serving Inkling-2-Mini SQ-20 on one Radeon PRO W7900"
+    model: inkling-2-mini-sq-20
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   inkling-2-mini-sqv2-20-strata:
     name: "Inkling-2-Mini"
     description: "Strata serving Inkling-2-Mini SQv2-20 on Strix Halo"
@@ -1586,6 +1922,14 @@ matrices:
     model: inkling-2-mini-sqv2-20
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  inkling-2-mini-sqv2-20-strata-w7900:
+    name: "Inkling-2-Mini"
+    description: "Strata serving Inkling-2-Mini SQv2-20 on one Radeon PRO W7900"
+    model: inkling-2-mini-sqv2-20
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   inkling-2-mini-gsq-rco-iq3-s-strata:
@@ -1604,6 +1948,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  inkling-2-mini-gsq-rco-iq3-s-strata-w7900:
+    name: "Inkling-2-Mini"
+    description: "Strata serving Inkling-2-Mini GSQ-RCO IQ3_S on one Radeon PRO W7900"
+    model: inkling-2-mini-gsq-rco-iq3-s
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   inkling-2-mini-ud-q4-k-xl-strata:
     name: "Inkling-2-Mini"
     description: "Strata serving Inkling-2-Mini UD-Q4_K_XL on Strix Halo"
@@ -1618,6 +1970,14 @@ matrices:
     model: inkling-2-mini-ud-q4-k-xl
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  inkling-2-mini-ud-q4-k-xl-strata-w7900:
+    name: "Inkling-2-Mini"
+    description: "Strata serving Inkling-2-Mini UD-Q4_K_XL on one Radeon PRO W7900"
+    model: inkling-2-mini-ud-q4-k-xl
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   hy4-flash-sq-64-strata:
@@ -1636,6 +1996,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  hy4-flash-sq-64-strata-w7900:
+    name: "Tencent Hy4-Flash"
+    description: "Strata serving Tencent Hy4-Flash SQ-64 on one Radeon PRO W7900"
+    model: hy4-flash-sq-64
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   hy4-flash-sq-96-strata:
     name: "Tencent Hy4-Flash"
     description: "Strata serving Tencent Hy4-Flash SQ-96 on Strix Halo"
@@ -1652,12 +2020,28 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
+  hy4-flash-sq-96-strata-w7900:
+    name: "Tencent Hy4-Flash"
+    description: "Strata serving Tencent Hy4-Flash SQ-96 on one Radeon PRO W7900"
+    model: hy4-flash-sq-96
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
   hy4-flash-sq-128-strata-r9700:
     name: "Tencent Hy4-Flash"
     description: "Strata serving Tencent Hy4-Flash SQ-128 on one Radeon AI PRO R9700"
     model: hy4-flash-sq-128
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
     device: r9700
+    benchmark: halo-arena-v1
+    benchmark_ctx: 4096
+  hy4-flash-sq-128-strata-w7900:
+    name: "Tencent Hy4-Flash"
+    description: "Strata serving Tencent Hy4-Flash SQ-128 on one Radeon PRO W7900"
+    model: hy4-flash-sq-128
+    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
+    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   # END generated by scripts/gen-strata-matrices.py
