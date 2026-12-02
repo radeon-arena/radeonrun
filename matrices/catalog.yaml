@@ -996,30 +996,6 @@ matrices:
     device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
-  qwen3.8-flash-next-gsq-rco-iq2-xs-llamacpp-vs-strata:
-    name: "Qwen3.8-Flash-Next"
-    description: "llama.cpp HIP serving Qwen3.8-Flash-Next GSQ-RCO IQ2_XS on Strix Halo"
-    model: qwen3.8-flash-next-gsq-rco-iq2-xs
-    launch: {ref: llamacpp-hip, defaults: {ctx: 8192}}
-    device: halo
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.8-flash-next-gsq-rco-iq2-xs-llamacpp-vs-strata-r9700:
-    name: "Qwen3.8-Flash-Next"
-    description: "llama.cpp HIP serving Qwen3.8-Flash-Next GSQ-RCO IQ2_XS on one Radeon AI PRO R9700"
-    model: qwen3.8-flash-next-gsq-rco-iq2-xs
-    launch: r9700-llamacpp-hip-cpumoe
-    device: r9700
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.8-flash-next-gsq-rco-iq2-xs-llamacpp-vs-strata-w7900:
-    name: "Qwen3.8-Flash-Next"
-    description: "llama.cpp HIP serving Qwen3.8-Flash-Next GSQ-RCO IQ2_XS on one Radeon PRO W7900"
-    model: qwen3.8-flash-next-gsq-rco-iq2-xs
-    launch: w7900-llamacpp-hip-cpumoe
-    device: w7900
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
   qwen3.8-flash-next-gsq-rco-iq3-xxs-strata:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS on Strix Halo"
@@ -1041,30 +1017,6 @@ matrices:
     description: "Strata serving Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS on one Radeon PRO W7900"
     model: qwen3.8-flash-next-gsq-rco-iq3-xxs
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
-    device: w7900
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.8-flash-next-gsq-rco-iq3-xxs-llamacpp-vs-strata:
-    name: "Qwen3.8-Flash-Next"
-    description: "llama.cpp HIP serving Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS on Strix Halo"
-    model: qwen3.8-flash-next-gsq-rco-iq3-xxs
-    launch: {ref: llamacpp-hip, defaults: {ctx: 8192}}
-    device: halo
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.8-flash-next-gsq-rco-iq3-xxs-llamacpp-vs-strata-r9700:
-    name: "Qwen3.8-Flash-Next"
-    description: "llama.cpp HIP serving Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS on one Radeon AI PRO R9700"
-    model: qwen3.8-flash-next-gsq-rco-iq3-xxs
-    launch: r9700-llamacpp-hip-cpumoe
-    device: r9700
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.8-flash-next-gsq-rco-iq3-xxs-llamacpp-vs-strata-w7900:
-    name: "Qwen3.8-Flash-Next"
-    description: "llama.cpp HIP serving Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS on one Radeon PRO W7900"
-    model: qwen3.8-flash-next-gsq-rco-iq3-xxs
-    launch: w7900-llamacpp-hip-cpumoe
     device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
@@ -1092,30 +1044,6 @@ matrices:
     device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
-  qwen3.8-flash-next-gsq-rco-iq3-s-llamacpp-vs-strata:
-    name: "Qwen3.8-Flash-Next"
-    description: "llama.cpp HIP serving Qwen3.8-Flash-Next GSQ-RCO IQ3_S on Strix Halo"
-    model: qwen3.8-flash-next-gsq-rco-iq3-s
-    launch: {ref: llamacpp-hip, defaults: {ctx: 8192}}
-    device: halo
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.8-flash-next-gsq-rco-iq3-s-llamacpp-vs-strata-r9700:
-    name: "Qwen3.8-Flash-Next"
-    description: "llama.cpp HIP serving Qwen3.8-Flash-Next GSQ-RCO IQ3_S on one Radeon AI PRO R9700"
-    model: qwen3.8-flash-next-gsq-rco-iq3-s
-    launch: r9700-llamacpp-hip-cpumoe
-    device: r9700
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.8-flash-next-gsq-rco-iq3-s-llamacpp-vs-strata-w7900:
-    name: "Qwen3.8-Flash-Next"
-    description: "llama.cpp HIP serving Qwen3.8-Flash-Next GSQ-RCO IQ3_S on one Radeon PRO W7900"
-    model: qwen3.8-flash-next-gsq-rco-iq3-s
-    launch: w7900-llamacpp-hip-cpumoe
-    device: w7900
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
   qwen3.8-flash-next-coder-gsq-rco-iq1-m-strata:
     name: "Qwen3.8-Flash-Next-Coder"
     description: "Strata serving Qwen3.8-Flash-Next-Coder GSQ-RCO IQ1_M on Strix Halo"
@@ -1137,30 +1065,6 @@ matrices:
     description: "Strata serving Qwen3.8-Flash-Next-Coder GSQ-RCO IQ1_M on one Radeon PRO W7900"
     model: qwen3.8-flash-next-coder-gsq-rco-iq1-m
     launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
-    device: w7900
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.8-flash-next-coder-gsq-rco-iq1-m-llamacpp-vs-strata:
-    name: "Qwen3.8-Flash-Next-Coder"
-    description: "llama.cpp HIP serving Qwen3.8-Flash-Next-Coder GSQ-RCO IQ1_M on Strix Halo"
-    model: qwen3.8-flash-next-coder-gsq-rco-iq1-m
-    launch: {ref: llamacpp-hip, defaults: {ctx: 8192}}
-    device: halo
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.8-flash-next-coder-gsq-rco-iq1-m-llamacpp-vs-strata-r9700:
-    name: "Qwen3.8-Flash-Next-Coder"
-    description: "llama.cpp HIP serving Qwen3.8-Flash-Next-Coder GSQ-RCO IQ1_M on one Radeon AI PRO R9700"
-    model: qwen3.8-flash-next-coder-gsq-rco-iq1-m
-    launch: r9700-llamacpp-hip-cpumoe
-    device: r9700
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.8-flash-next-coder-gsq-rco-iq1-m-llamacpp-vs-strata-w7900:
-    name: "Qwen3.8-Flash-Next-Coder"
-    description: "llama.cpp HIP serving Qwen3.8-Flash-Next-Coder GSQ-RCO IQ1_M on one Radeon PRO W7900"
-    model: qwen3.8-flash-next-coder-gsq-rco-iq1-m
-    launch: w7900-llamacpp-hip-cpumoe
     device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096

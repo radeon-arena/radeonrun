@@ -85,13 +85,15 @@ H, R, W = "halo", "r9700", "w7900"
 RUNS = [
     # Qwen3.8-Flash-Next, ISTA-DASLab GSQ-RCO (Strata's first recommendation)
     (ista("Q2_0"), [H, R, W], []),
-    (ista("IQ2_XS"), [H, R, W], [H, R, W]),
-    (ista("IQ3_XXS"), [H, R, W], [H, R, W]),
-    (ista("IQ3_S"), [H, R, W], [H, R, W]),
+    # The GSQ-RCO files use a GGML tensor type (42) mainline llama.cpp does not know
+    # ("invalid ggml type 42"), so these run on Strata only.
+    (ista("IQ2_XS"), [H, R, W], []),
+    (ista("IQ3_XXS"), [H, R, W], []),
+    (ista("IQ3_S"), [H, R, W], []),
     (dict(slug="qwen3.8-flash-next-coder-gsq-rco-iq1-m", name="Qwen3.8-Flash-Next-Coder", quant="GSQ-RCO IQ1_M",
           source="ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
           path="/models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf",
-          strata=dict(family="coder", model="IQ1_M", path="/models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M")), [H, R, W], [H, R, W]),
+          strata=dict(family="coder", model="IQ1_M", path="/models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M")), [H, R, W], []),
     # Qwen3.8-Flash-Next, Unsloth (all experts in RAM: 72 / 88 / 108 / 118 / 136 GB)
     (unsloth38("UD-IQ4_XS", 4), [H, R, W], [H, R, W]),
     (unsloth38("UD-Q4_K_XL", 4), [H, R, W], [R, W]),  # llama.cpp on halo already on the board
