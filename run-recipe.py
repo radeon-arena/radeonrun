@@ -136,6 +136,11 @@ def _image_provenance(container: str) -> dict:
     """
     prov = {"image": container, "image_requested": container}
     prov["image_tag"] = image_tag(container) or "latest"
+    if "@sha256:" in container:
+        # A digest-pinned ref already names the exact build (also when the server runs
+        # somewhere without a local docker, see --remote-server).
+        prov["image_resolved"] = container
+        prov["image_digest"] = container.split("@", 1)[1]
     try:
         r = subprocess.run(
             _docker("image", "inspect", container),
@@ -722,6 +727,10 @@ def main() -> int:
     parser.add_argument("--registry", default=None,
                         help="Default registry for logical runtimes without an explicit image "
                              "(default: $RADEONRUN_IMAGE_REGISTRY or ghcr.io/radeon-arena)")
+    parser.add_argument("--remote-server", action="store_true",
+                        help="Benchmark a server already started elsewhere (e.g. a Kubernetes pod "
+                             "running the printed serve command) at --base-url. Needs a "
+                             "digest-pinned --image for provenance; no local docker is used.")
     parser.add_argument("--pull-policy", choices=("always", "missing", "never"), default="missing",
                         help="Container image pull policy (default: missing)")
     parser.add_argument("--setup-only", action="store_true",
@@ -812,11 +821,17 @@ def main() -> int:
     img_build, img_pull = not args.no_build, not args.build
 
     # --setup-only: stage everything (image + model) and stop.
+    if args.remote_server:
+        if "@sha256:" not in container:
+            print("--remote-server needs a digest-pinned image (--image REF@sha256:...)", file=sys.stderr)
+            return 2
+        print(f"[remote] serve command: {inner}")
     if args.setup_only:
-        rc = ensure_image(container, recipe, args.device, build=img_build, pull=img_pull,
-                  push=args.push, pull_policy=args.pull_policy)
-        if rc != 0:
-            return rc
+        if not args.remote_server:
+            rc = ensure_image(container, recipe, args.device, build=img_build, pull=img_pull,
+                      push=args.push, pull_policy=args.pull_policy)
+            if rc != 0:
+                return rc
         return setup_model(recipe, force=args.force_setup)
 
     # Print mode shouldn't touch the network or disk, even when showing the
@@ -829,8 +844,9 @@ def main() -> int:
     # dockerfiles/) and stage the model from its `source` before serving, so a
     # recipe reproduces from nothing but this repo + a HuggingFace pull.
     if not args.no_setup:
-        rc = ensure_image(container, recipe, args.device, build=img_build, pull=img_pull,
-                  push=args.push, pull_policy=args.pull_policy)
+        rc = 0 if args.remote_server else ensure_image(
+            container, recipe, args.device, build=img_build, pull=img_pull,
+            push=args.push, pull_policy=args.pull_policy)
         if rc != 0:
             print("[setup] image prepare failed; aborting", file=sys.stderr)
             return rc
@@ -920,14 +936,19 @@ def _benchmark(recipe: dict, serve_cmd: str, args, container: str,
     ready_timeout = int(client.get("ready_timeout_s") or 1800)
     auth = {"Authorization": f"Bearer {api_key}"} if api_key else {}
 
-    _free_page_cache(args.device)
-    print(f"[benchmark] starting server: {recipe.get('name', args.recipe)}")
-    server = subprocess.Popen(serve_cmd, shell=True)
+    remote = bool(getattr(args, "remote_server", False))
+    if remote:
+        print(f"[benchmark] using the server at {base_url}")
+        server = None
+    else:
+        _free_page_cache(args.device)
+        print(f"[benchmark] starting server: {recipe.get('name', args.recipe)}")
+        server = subprocess.Popen(serve_cmd, shell=True)
     try:
         # Wait for /v1/models to come up (up to ~30 min for large BF16 GGUFs by default).
         ready = False
         for _ in range(ready_timeout):
-            if server.poll() is not None:
+            if server is not None and server.poll() is not None:
                 print("[benchmark] server exited before becoming ready")
                 return 1
             try:
@@ -949,6 +970,8 @@ def _benchmark(recipe: dict, serve_cmd: str, args, container: str,
             out = os.path.join(out, f"{args.recipe}.json")
         axes = resolved_axes(recipe, container)
         provenance = _image_provenance(container)
+        if remote:
+            provenance["served_by"] = "remote"
         axes["launch"].update(provenance)
         axes["launch"]["command"] = rendered_command or recipe.get("command")
         meta_obj = {
@@ -996,18 +1019,20 @@ def _benchmark(recipe: dict, serve_cmd: str, args, container: str,
             return 1
         return 0
     finally:
-        print("[benchmark] stopping server")
-        server.terminate()
-        try:
-            server.wait(timeout=30)
-        except Exception:  # noqa: BLE001
-            server.kill()
-        # `docker run --rm` only removes the container once it EXITS; terminating
-        # the client above leaves the detached server container running (holding
-        # the name + port), which would poison the NEXT recipe's benchmark. Remove
-        # the exact container we launched (run-recipe owns the name via CONTAINER).
-        subprocess.run(_docker("rm", "-f", container_name),
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+        # A remote server (--remote-server) is started and stopped by whoever launched it.
+        if server is not None:
+            print("[benchmark] stopping server")
+            server.terminate()
+            try:
+                server.wait(timeout=30)
+            except Exception:  # noqa: BLE001
+                server.kill()
+            # `docker run --rm` only removes the container once it EXITS; terminating
+            # the client above leaves the detached server container running (holding
+            # the name + port), which would poison the NEXT recipe's benchmark. Remove
+            # the exact container we launched (run-recipe owns the name via CONTAINER).
+            subprocess.run(_docker("rm", "-f", container_name),
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
 
 
 if __name__ == "__main__":
