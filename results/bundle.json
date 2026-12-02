@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-02T01:22:41.850158+00:00",
+  "generated_at": "2026-12-02T03:06:16.919562+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "b7908b6f24d26b61ca9c445f7ea1df6d1c4549a3",
-  "short_commit": "b7908b6",
+  "commit": "4730ba2f22de3ac4f2cfaa435510485869125d78",
+  "short_commit": "4730ba2",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -5580,14 +5580,14 @@
           },
           "measurements": [
             {
-              "decode_toks_per_s": 29.55,
-              "decode_toks_per_s_per_req": 35.77,
-              "prefill_toks_per_s": 681.05,
+              "decode_toks_per_s": 29.56,
+              "decode_toks_per_s_per_req": 35.71,
+              "prefill_toks_per_s": 687.61,
               "prompt_tokens": 710,
               "prompt_tokens_min": 710,
               "prompt_tokens_max": 710,
-              "ttft_ms": 779.74,
-              "tpot_ms": 27.96,
+              "ttft_ms": 772.61,
+              "tpot_ms": 28.01,
               "requests_ok": 1,
               "requests_total": 1,
               "depth": 0,
@@ -5596,14 +5596,14 @@
               "tg": 128
             },
             {
-              "decode_toks_per_s": 47.55,
-              "decode_toks_per_s_per_req": 16.82,
-              "prefill_toks_per_s": 286.6,
-              "prompt_tokens": 711.25,
-              "prompt_tokens_min": 710,
-              "prompt_tokens_max": 712,
-              "ttft_ms": 2962.63,
-              "tpot_ms": 60.56,
+              "decode_toks_per_s": 47.9,
+              "decode_toks_per_s_per_req": 16.77,
+              "prefill_toks_per_s": 289.17,
+              "prompt_tokens": 713,
+              "prompt_tokens_min": 712,
+              "prompt_tokens_max": 714,
+              "ttft_ms": 2874.19,
+              "tpot_ms": 60.63,
               "requests_ok": 4,
               "requests_total": 4,
               "depth": 0,
@@ -5612,14 +5612,14 @@
               "tg": 128
             },
             {
-              "decode_toks_per_s": 36.94,
-              "decode_toks_per_s_per_req": 6.52,
-              "prefill_toks_per_s": 94.39,
-              "prompt_tokens": 711.75,
+              "decode_toks_per_s": 37.32,
+              "decode_toks_per_s_per_req": 7.93,
+              "prefill_toks_per_s": 92.51,
+              "prompt_tokens": 712.06,
               "prompt_tokens_min": 710,
               "prompt_tokens_max": 715,
-              "ttft_ms": 18367.75,
-              "tpot_ms": 177.92,
+              "ttft_ms": 19517.64,
+              "tpot_ms": 149.34,
               "requests_ok": 16,
               "requests_total": 16,
               "depth": 0,
@@ -5628,14 +5628,14 @@
               "tg": 128
             },
             {
-              "decode_toks_per_s": 36.97,
-              "decode_toks_per_s_per_req": 5.04,
-              "prefill_toks_per_s": 67.8,
-              "prompt_tokens": 712.22,
-              "prompt_tokens_min": 710,
-              "prompt_tokens_max": 716,
-              "ttft_ms": 37605.15,
-              "tpot_ms": 318.74,
+              "decode_toks_per_s": 36.86,
+              "decode_toks_per_s_per_req": 5.54,
+              "prefill_toks_per_s": 78.55,
+              "prompt_tokens": 711.41,
+              "prompt_tokens_min": 709,
+              "prompt_tokens_max": 714,
+              "ttft_ms": 39609.75,
+              "tpot_ms": 288.79,
               "requests_ok": 32,
               "requests_total": 32,
               "depth": 0,
@@ -5652,7 +5652,7 @@
             "model": "/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata",
             "runtime": "strata",
             "container": "strata",
-            "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT=33165 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+            "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
             "config_source": "matrix",
             "spec_files": {
               "matrix": "matrices/catalog.yaml#matrices.inkling-2-mini-sq-10-strata",
@@ -5724,7 +5724,7 @@
                 "2g"
               ],
               "mods": [],
-              "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT=33165 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+              "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
               "id": "strata-docker",
               "image_tag": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
               "config_source": "matrix",
@@ -5778,7 +5778,7 @@
             "image_resolved": "ghcr.io/niko1221/strata@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
             "image_digest": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
           },
-          "generated_at": "2026-12-02T01:22:06Z"
+          "generated_at": "2026-12-02T03:05:51Z"
         },
         "device": {
           "spec_version": "1",
@@ -5842,7 +5842,7 @@
             "2g"
           ],
           "mods": [],
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT=33165 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
           "id": "strata-docker",
           "image_tag": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
           "config_source": "matrix",
