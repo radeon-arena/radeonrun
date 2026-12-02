@@ -110,13 +110,11 @@ RUNS = [
     (swift("IQ3_S"), [H, R, W], []),
     (gyro("S", "TQ1_0"), [H, R, W], []),
     (gyro("M", "TQ2_0"), [H, R, W], []),
-    # Ornith-1.5-35B-A3B (Qwen3.6-35B-A3B architecture; Qwen3.6 itself is not benchmarked, Qwen3.8 replaces it)
+    # Qwen3.6 is not benchmarked (Qwen3.8 replaces it). Strata 0.2.22 has no Ornith-1.5 model ("no model called
+    # 'Q4_K_M'"), so Ornith is dropped too; only the published R9700 llama.cpp Q4_K_M run stays.
+    (ornith("Q4_K_M"), [], [R]),
     # Qwen3.6 UD-Q4_K_XL stays only for the two R9700 results already published.
     (q36("UD-Q4_K_XL"), [R], [R]),
-    (ornith("Q4_K_M"), [H, R, W], [H, R, W]),
-    (ornith("Q5_K_M"), [H, R, W], [H, R, W]),
-    (ornith("Q6_K"), [H, R, W], [H, R, W]),
-    (ornith("Q8_0"), [H, R, W], [H, R, W]),
     # Inkling-2-Mini: Strata's own packs and the GGUFs it also serves
     (inkling_sq("SQ-10"), [H, R, W], []),
     (inkling_sq("SQ-15"), [H, R, W], []),
