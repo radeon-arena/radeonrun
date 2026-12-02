@@ -242,22 +242,6 @@ models:
     revision: 5bc3e238d916f48a861bac2f8a1990a0e9b7e98d
     strata: {family: qwen36, model: UD-Q4_K_XL, path: /models/Qwen3.6-35B-A3B-MTP/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf}
     cleanup: true
-  qwen3.6-35b-a3b-ud-q6-k-xl:
-    path: /models/Qwen3.6-35B-A3B-MTP/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf
-    source: unsloth/Qwen3.6-35B-A3B-MTP-GGUF
-    served_name: strata-bench
-    quantization: "UD-Q6_K_XL"
-    revision: 5bc3e238d916f48a861bac2f8a1990a0e9b7e98d
-    strata: {family: qwen36, model: UD-Q6_K_XL, path: /models/Qwen3.6-35B-A3B-MTP/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf}
-    cleanup: true
-  qwen3.6-35b-a3b-q8-0:
-    path: /models/Qwen3.6-35B-A3B-MTP/Qwen3.6-35B-A3B-Q8_0.gguf
-    source: unsloth/Qwen3.6-35B-A3B-MTP-GGUF
-    served_name: strata-bench
-    quantization: "Q8_0"
-    revision: 5bc3e238d916f48a861bac2f8a1990a0e9b7e98d
-    strata: {family: qwen36, model: Q8_0, path: /models/Qwen3.6-35B-A3B-MTP/Qwen3.6-35B-A3B-Q8_0.gguf}
-    cleanup: true
   ornith-1.5-35b-a3b-q4-k-m:
     path: /models/Ornith-1.5-35B-A3B/Ornith-1.5-35B-Q4_K_M.gguf
     source: ornith-ai/Ornith-1.5-35B-A3B-GGUF

@@ -1404,14 +1404,6 @@ matrices:
     device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
-  qwen3.6-35b-a3b-ud-q4-k-xl-strata:
-    name: "Qwen3.6-35B-A3B"
-    description: "Strata serving Qwen3.6-35B-A3B UD-Q4_K_XL on Strix Halo"
-    model: qwen3.6-35b-a3b-ud-q4-k-xl
-    launch: strata-docker
-    device: halo
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
   qwen3.6-35b-a3b-ud-q4-k-xl-strata-r9700:
     name: "Qwen3.6-35B-A3B"
     description: "Strata serving Qwen3.6-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700"
@@ -1420,132 +1412,12 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
-  qwen3.6-35b-a3b-ud-q4-k-xl-strata-w7900:
-    name: "Qwen3.6-35B-A3B"
-    description: "Strata serving Qwen3.6-35B-A3B UD-Q4_K_XL on one Radeon PRO W7900"
-    model: qwen3.6-35b-a3b-ud-q4-k-xl
-    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
-    device: w7900
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata:
-    name: "Qwen3.6-35B-A3B"
-    description: "llama.cpp HIP serving Qwen3.6-35B-A3B UD-Q4_K_XL on Strix Halo"
-    model: qwen3.6-35b-a3b-ud-q4-k-xl
-    launch: {ref: llamacpp-hip, defaults: {ctx: 8192}}
-    device: halo
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
   qwen3.6-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata-r9700:
     name: "Qwen3.6-35B-A3B"
     description: "llama.cpp HIP serving Qwen3.6-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700"
     model: qwen3.6-35b-a3b-ud-q4-k-xl
     launch: {ref: r9700-llamacpp-hip, defaults: {ctx: 8192}}
     device: r9700
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata-w7900:
-    name: "Qwen3.6-35B-A3B"
-    description: "llama.cpp HIP serving Qwen3.6-35B-A3B UD-Q4_K_XL on one Radeon PRO W7900"
-    model: qwen3.6-35b-a3b-ud-q4-k-xl
-    launch: {ref: w7900-llamacpp-hip-2611, defaults: {ctx: 8192}}
-    device: w7900
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-ud-q6-k-xl-strata:
-    name: "Qwen3.6-35B-A3B"
-    description: "Strata serving Qwen3.6-35B-A3B UD-Q6_K_XL on Strix Halo"
-    model: qwen3.6-35b-a3b-ud-q6-k-xl
-    launch: strata-docker
-    device: halo
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-ud-q6-k-xl-strata-r9700:
-    name: "Qwen3.6-35B-A3B"
-    description: "Strata serving Qwen3.6-35B-A3B UD-Q6_K_XL on one Radeon AI PRO R9700"
-    model: qwen3.6-35b-a3b-ud-q6-k-xl
-    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
-    device: r9700
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-ud-q6-k-xl-strata-w7900:
-    name: "Qwen3.6-35B-A3B"
-    description: "Strata serving Qwen3.6-35B-A3B UD-Q6_K_XL on one Radeon PRO W7900"
-    model: qwen3.6-35b-a3b-ud-q6-k-xl
-    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
-    device: w7900
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-ud-q6-k-xl-llamacpp-vs-strata:
-    name: "Qwen3.6-35B-A3B"
-    description: "llama.cpp HIP serving Qwen3.6-35B-A3B UD-Q6_K_XL on Strix Halo"
-    model: qwen3.6-35b-a3b-ud-q6-k-xl
-    launch: {ref: llamacpp-hip, defaults: {ctx: 8192}}
-    device: halo
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-ud-q6-k-xl-llamacpp-vs-strata-r9700:
-    name: "Qwen3.6-35B-A3B"
-    description: "llama.cpp HIP serving Qwen3.6-35B-A3B UD-Q6_K_XL on one Radeon AI PRO R9700"
-    model: qwen3.6-35b-a3b-ud-q6-k-xl
-    launch: {ref: r9700-llamacpp-hip, defaults: {ctx: 8192}}
-    device: r9700
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-ud-q6-k-xl-llamacpp-vs-strata-w7900:
-    name: "Qwen3.6-35B-A3B"
-    description: "llama.cpp HIP serving Qwen3.6-35B-A3B UD-Q6_K_XL on one Radeon PRO W7900"
-    model: qwen3.6-35b-a3b-ud-q6-k-xl
-    launch: {ref: w7900-llamacpp-hip-2611, defaults: {ctx: 8192}}
-    device: w7900
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-q8-0-strata:
-    name: "Qwen3.6-35B-A3B"
-    description: "Strata serving Qwen3.6-35B-A3B Q8_0 on Strix Halo"
-    model: qwen3.6-35b-a3b-q8-0
-    launch: strata-docker
-    device: halo
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-q8-0-strata-r9700:
-    name: "Qwen3.6-35B-A3B"
-    description: "Strata serving Qwen3.6-35B-A3B Q8_0 on one Radeon AI PRO R9700"
-    model: qwen3.6-35b-a3b-q8-0
-    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
-    device: r9700
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-q8-0-strata-w7900:
-    name: "Qwen3.6-35B-A3B"
-    description: "Strata serving Qwen3.6-35B-A3B Q8_0 on one Radeon PRO W7900"
-    model: qwen3.6-35b-a3b-q8-0
-    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
-    device: w7900
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-q8-0-llamacpp-vs-strata:
-    name: "Qwen3.6-35B-A3B"
-    description: "llama.cpp HIP serving Qwen3.6-35B-A3B Q8_0 on Strix Halo"
-    model: qwen3.6-35b-a3b-q8-0
-    launch: {ref: llamacpp-hip, defaults: {ctx: 8192}}
-    device: halo
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-q8-0-llamacpp-vs-strata-r9700:
-    name: "Qwen3.6-35B-A3B"
-    description: "llama.cpp HIP serving Qwen3.6-35B-A3B Q8_0 on one Radeon AI PRO R9700"
-    model: qwen3.6-35b-a3b-q8-0
-    launch: r9700-llamacpp-hip-cpumoe
-    device: r9700
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  qwen3.6-35b-a3b-q8-0-llamacpp-vs-strata-w7900:
-    name: "Qwen3.6-35B-A3B"
-    description: "llama.cpp HIP serving Qwen3.6-35B-A3B Q8_0 on one Radeon PRO W7900"
-    model: qwen3.6-35b-a3b-q8-0
-    launch: {ref: w7900-llamacpp-hip-2611, defaults: {ctx: 8192}}
-    device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
   ornith-1.5-35b-a3b-q4-k-m-strata:

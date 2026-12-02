@@ -110,10 +110,9 @@ RUNS = [
     (swift("IQ3_S"), [H, R, W], []),
     (gyro("S", "TQ1_0"), [H, R, W], []),
     (gyro("M", "TQ2_0"), [H, R, W], []),
-    # Qwen3.6-35B-A3B and Ornith-1.5-35B-A3B (same architecture)
-    (q36("UD-Q4_K_XL"), [H, R, W], [H, R, W]),
-    (q36("UD-Q6_K_XL"), [H, R, W], [H, R, W]),
-    (q36("Q8_0"), [H, R, W], [H, R, W]),
+    # Ornith-1.5-35B-A3B (Qwen3.6-35B-A3B architecture; Qwen3.6 itself is not benchmarked, Qwen3.8 replaces it)
+    # Qwen3.6 UD-Q4_K_XL stays only for the two R9700 results already published.
+    (q36("UD-Q4_K_XL"), [R], [R]),
     (ornith("Q4_K_M"), [H, R, W], [H, R, W]),
     (ornith("Q5_K_M"), [H, R, W], [H, R, W]),
     (ornith("Q6_K"), [H, R, W], [H, R, W]),
