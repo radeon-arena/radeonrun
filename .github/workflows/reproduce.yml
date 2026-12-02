@@ -96,7 +96,7 @@ jobs:
           leftovers="$("${docker_cmd[@]}" ps -a --filter 'name=^/radeonrun_' --format '{{.Names}}' || true)"
           if [ -n "$leftovers" ]; then
             echo "removing leftover RadeonRun containers: $leftovers"
-            "${docker_cmd[@]}" rm -f $leftovers || true
+            "${docker_cmd[@]}" rm -f -v $leftovers || true
           fi
           echo "== before"; df -h / "$HOME" "${RUNNER_TEMP}" 2>/dev/null | sort -u
           "${docker_cmd[@]}" system df || true
@@ -226,7 +226,7 @@ jobs:
         run: |
           docker_cmd=(docker)
           docker info >/dev/null 2>&1 || docker_cmd=(sudo -n docker)
-          "${docker_cmd[@]}" rm -f "radeonrun_${{ inputs.recipe }}" >/dev/null 2>&1 || true
+          "${docker_cmd[@]}" rm -f -v "radeonrun_${{ inputs.recipe }}" >/dev/null 2>&1 || true
 
       - name: Commit reproduced result and bundle
         if: steps.repro.outputs.published == 'true'

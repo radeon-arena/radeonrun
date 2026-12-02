@@ -1054,7 +1054,7 @@ def _benchmark(recipe: dict, serve_cmd: str, args, container: str,
             # the client above leaves the detached server container running (holding
             # the name + port), which would poison the NEXT recipe's benchmark. Remove
             # the exact container we launched (run-recipe owns the name via CONTAINER).
-            subprocess.run(_docker("rm", "-f", container_name),
+            subprocess.run(_docker("rm", "-f", "-v", container_name),
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
 
 
