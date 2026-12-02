@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-02T04:55:36.961665+00:00",
+  "generated_at": "2026-12-02T05:43:18.085257+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "b3b3ce592863462a5c4dc6c4bcc4200e130d3173",
-  "short_commit": "b3b3ce5",
+  "commit": "cccfe4f0592c29b9ce30f1dada7a6209ca67d13a",
+  "short_commit": "cccfe4f",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -220,6 +220,7 @@
       "nemotron-3.5-lightning-30b-a3b-q4-0-llamacpp-r9700.json",
       "nemotron-3.5-lightning-30b-a3b-q8-0-llamacpp-r9700-2gpu.json",
       "nemotron-3.5-super-vl-120b-a12b-ud-q4-k-xl-llamacpp-r9700-4gpu.json",
+      "ornith-1.5-35b-a3b-q4-k-m-llamacpp-vs-strata-r9700.json",
       "qwen3-4b-bf16-vllm-r9700.json",
       "qwen3-4b-q4-k-m-llamacpp-r9700.json",
       "qwen3.6-27b-bf16-llamacpp-r9700-2gpu.json",
@@ -77027,6 +77028,405 @@
           "failed_points": 0,
           "skipped_points": 0,
           "max_context": null
+        }
+      },
+      {
+        "file": "results/r9700/ornith-1.5-35b-a3b-q4-k-m-llamacpp-vs-strata-r9700.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.ornith-1.5-35b-a3b-q4-k-m-llamacpp-vs-strata-r9700",
+          "model": "models/catalog.yaml#models.ornith-1.5-35b-a3b-q4-k-m",
+          "launch": "launches/catalog.yaml#launches.r9700-llamacpp-hip",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.ornith-1.5-35b-a3b-q4-k-m-llamacpp-vs-strata-r9700",
+        "model_file": "models/catalog.yaml#models.ornith-1.5-35b-a3b-q4-k-m",
+        "launch_file": "launches/catalog.yaml#launches.r9700-llamacpp-hip",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Ornith-1.5-35B-A3B",
+          "description": "llama.cpp HIP serving Ornith-1.5-35B-A3B Q4_K_M on one Radeon AI PRO R9700",
+          "metadata": {
+            "quantization": "Q4_K_M"
+          },
+          "model": "/models/Ornith-1.5-35B-A3B/Ornith-1.5-35B-Q4_K_M.gguf",
+          "source": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+          "model_revision": null,
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "llamacpp",
+          "container": "llamacpp",
+          "image": {
+            "ref": "ghcr.io/inferstation/llama-rocm-r9700@sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5"
+          },
+          "image_tag": null,
+          "benchmark_ctx": 4096,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 8192
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+          },
+          "command": "llama-server -m /models/Ornith-1.5-35B-A3B/Ornith-1.5-35B-Q4_K_M.gguf -ngl 999 -fa on --host {host} --port {port} -c {ctx} -np {nseq} --cache-ram 0"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 71.79,
+              "decode_toks_per_s_per_req": 83.05,
+              "prefill_toks_per_s": 2122.99,
+              "prompt_tokens": 589,
+              "prompt_tokens_min": 589,
+              "prompt_tokens_max": 589,
+              "ttft_ms": 253.21,
+              "tpot_ms": 12.04,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 160.18,
+              "decode_toks_per_s_per_req": 56.12,
+              "prefill_toks_per_s": 562.67,
+              "prompt_tokens": 588.5,
+              "prompt_tokens_min": 587,
+              "prompt_tokens_max": 590,
+              "ttft_ms": 928.2,
+              "tpot_ms": 17.82,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 180.84,
+              "decode_toks_per_s_per_req": 16.21,
+              "prefill_toks_per_s": 162.32,
+              "prompt_tokens": 587.88,
+              "prompt_tokens_min": 583,
+              "prompt_tokens_max": 590,
+              "ttft_ms": 3382.24,
+              "tpot_ms": 62.07,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 196.53,
+              "decode_toks_per_s_per_req": 8.77,
+              "prefill_toks_per_s": 109.9,
+              "prompt_tokens": 588.09,
+              "prompt_tokens_min": 586,
+              "prompt_tokens_max": 590,
+              "ttft_ms": 5892.92,
+              "tpot_ms": 116.25,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096,
+          "meta": {
+            "recipe": "Ornith-1.5-35B-A3B",
+            "model": "/models/Ornith-1.5-35B-A3B/Ornith-1.5-35B-Q4_K_M.gguf",
+            "runtime": "llamacpp",
+            "container": "llamacpp",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=2 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/Ornith-1.5-35B-A3B/Ornith-1.5-35B-Q4_K_M.gguf -ngl 999 -fa on --host 0.0.0.0 --port 37377 -c 20480 -np 32 --cache-ram 0",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.ornith-1.5-35b-a3b-q4-k-m-llamacpp-vs-strata-r9700",
+              "model": "models/catalog.yaml#models.ornith-1.5-35b-a3b-q4-k-m",
+              "launch": "launches/catalog.yaml#launches.r9700-llamacpp-hip",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/Ornith-1.5-35B-A3B/Ornith-1.5-35B-Q4_K_M.gguf",
+              "source": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+              "served_name": "strata-bench",
+              "quantization": "Q4_K_M",
+              "strata": {
+                "family": "ornith",
+                "model": "Q4_K_M",
+                "path": "/models/Ornith-1.5-35B-A3B/Ornith-1.5-35B-Q4_K_M.gguf"
+              },
+              "cleanup": true,
+              "id": "ornith-1.5-35b-a3b-q4-k-m",
+              "name": "Ornith-1.5-35B-A3B",
+              "description": "llama.cpp HIP serving Ornith-1.5-35B-A3B Q4_K_M on one Radeon AI PRO R9700"
+            },
+            "launch_spec": {
+              "runtime": "llamacpp",
+              "backend": "ROCm/HIP",
+              "container": "llamacpp",
+              "image": "ghcr.io/inferstation/llama-rocm-r9700@sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 32,
+                "ctx": 8192
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "2",
+                "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+              },
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=2 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/Ornith-1.5-35B-A3B/Ornith-1.5-35B-Q4_K_M.gguf -ngl 999 -fa on --host 0.0.0.0 --port 37377 -c 20480 -np 32 --cache-ram 0",
+              "id": "r9700-llamacpp-hip",
+              "image_tag": "sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.ornith-1.5-35b-a3b-q4-k-m-llamacpp-vs-strata-r9700",
+                "model": "models/catalog.yaml#models.ornith-1.5-35b-a3b-q4-k-m",
+                "launch": "launches/catalog.yaml#launches.r9700-llamacpp-hip",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/inferstation/llama-rocm-r9700@sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+              "image_id": "sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+              "image_resolved": "ghcr.io/inferstation/llama-rocm-r9700@sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+              "image_digest": "sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+              "image_commit": "09cedfd6996d2ff90b4e617f56230212005c0166"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/inferstation/llama-rocm-r9700@sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+            "image_requested": "ghcr.io/inferstation/llama-rocm-r9700@sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+            "image_tag": "sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+            "image_id": "sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+            "image_resolved": "ghcr.io/inferstation/llama-rocm-r9700@sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+            "image_digest": "sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+            "image_commit": "09cedfd6996d2ff90b4e617f56230212005c0166"
+          },
+          "generated_at": "2026-12-02T05:43:13Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/Ornith-1.5-35B-A3B/Ornith-1.5-35B-Q4_K_M.gguf",
+          "source": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+          "served_name": "strata-bench",
+          "quantization": "Q4_K_M",
+          "strata": {
+            "family": "ornith",
+            "model": "Q4_K_M",
+            "path": "/models/Ornith-1.5-35B-A3B/Ornith-1.5-35B-Q4_K_M.gguf"
+          },
+          "cleanup": true,
+          "id": "ornith-1.5-35b-a3b-q4-k-m",
+          "name": "Ornith-1.5-35B-A3B",
+          "description": "llama.cpp HIP serving Ornith-1.5-35B-A3B Q4_K_M on one Radeon AI PRO R9700"
+        },
+        "launch": {
+          "runtime": "llamacpp",
+          "backend": "ROCm/HIP",
+          "container": "llamacpp",
+          "image": "ghcr.io/inferstation/llama-rocm-r9700@sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 8192
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "2",
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+          },
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=2 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/Ornith-1.5-35B-A3B/Ornith-1.5-35B-Q4_K_M.gguf -ngl 999 -fa on --host 0.0.0.0 --port 37377 -c 20480 -np 32 --cache-ram 0",
+          "id": "r9700-llamacpp-hip",
+          "image_tag": "sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.ornith-1.5-35b-a3b-q4-k-m-llamacpp-vs-strata-r9700",
+            "model": "models/catalog.yaml#models.ornith-1.5-35b-a3b-q4-k-m",
+            "launch": "launches/catalog.yaml#launches.r9700-llamacpp-hip",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/inferstation/llama-rocm-r9700@sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+          "image_id": "sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+          "image_resolved": "ghcr.io/inferstation/llama-rocm-r9700@sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+          "image_digest": "sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5",
+          "image_commit": "09cedfd6996d2ff90b4e617f56230212005c0166"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096
         }
       },
       {
