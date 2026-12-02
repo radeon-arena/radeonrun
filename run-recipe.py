@@ -434,7 +434,9 @@ def setup_model(recipe: dict, force: bool = False) -> int:
         pass
     cmd = [cli, "download", repo, "--local-dir", str(dest_dir)]
     if files:
-        cmd += ["--include", *files]
+        # Name the files positionally: hf 2.x reads `--include A B C` as include=A plus the
+        # filenames B and C, then ignores the include ("filenames have been explicitly set").
+        cmd[3:3] = list(files)
     elif include:
         cmd += ["--include", include]
     if revision:
