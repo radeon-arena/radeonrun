@@ -573,13 +573,33 @@ launches:
         w7900: {ref: "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec"}
       build: {enabled: false}
     topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
-    defaults: {port: 8000, host: 0.0.0.0, nseq: 8}
+    # PARALLEL is left to Strata ("fitted to the card"); a fixed 8 slots did not fit a 32 GB R9700.
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 4, ctx: 32768}
     env: {}
     client: {api: chat, api_key: radeonrun-local-bench, ready_timeout_s: 7200}
     # As in Strata's docs/DOCKER.md: pinned host memory for the experts kept in RAM.
     docker_args: ["--ulimit", "memlock=-1:-1", "--shm-size", "2g"]
     mods: []
     command: >-
-      env MODEL_PATH={model.path} FAMILY={model.strata.family} MODEL={model.strata.model}
-      PORT={port} CONTEXT={ctx} PARALLEL={nseq} API_KEY=radeonrun-local-bench VISION=off TUNE=quick
+      env MODEL_PATH={model.strata.path} FAMILY={model.strata.family} MODEL={model.strata.model}
+      PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick
       /opt/strata/entrypoint.sh run
+
+  # llama.cpp on one R9700 with the MoE expert weights kept in system RAM (`--cpu-moe`), for models
+  # larger than the card's 32 GB; the same comparison Strata makes with its experts in RAM.
+  r9700-llamacpp-hip-cpumoe:
+    runtime: llamacpp
+    backend: ROCm/HIP
+    container: llamacpp
+    image:
+      ref: ghcr.io/inferstation/llama-rocm-r9700@sha256:5096deff2b8a02aa0b48b02e572bdbaf9bdc4e877da02252fca74a263a82f3b5
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 8192}
+    env:
+      HIP_VISIBLE_DEVICES: "0"
+      ROCR_VISIBLE_DEVICES: "0"
+      LD_LIBRARY_PATH: /app:/opt/rocm/lib
+    mods: []
+    command: >-
+      llama-server -m {model.path} -ngl 999 --cpu-moe -fa on --host {host} --port {port} -c {ctx} -np {nseq}
+      --cache-ram 0

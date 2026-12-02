@@ -262,7 +262,12 @@ def _fetch_plan(recipe: dict):
         return None
     revision = str(recipe.get("model_revision") or "").strip() or None
     host_path = _host_model_path(model)
-    if model.endswith(".gguf"):
+    files = list(((recipe.get("_model") or {}).get("files")) or [])
+    if files:
+        # A model directory made of several named repo files (e.g. a Strata pack plus its
+        # Engram file): fetch exactly those into the directory.
+        return (source, files, host_path, revision)
+    if model.endswith((".gguf", ".strata")):
         include, dest_dir = _gguf_fetch_shape(host_path)
         return (source, include, dest_dir, revision)
     return (source, None, host_path, revision)
@@ -274,6 +279,8 @@ def _model_present(model: str) -> bool:
     if not model:
         return False
     host_path = _host_model_path(model)
+    if model.endswith(".strata"):
+        return host_path.is_file() and not _download_interrupted(host_path.parent)
     if model.endswith(".gguf"):
         if _download_interrupted(host_path.parent):
             return False
@@ -287,6 +294,8 @@ def _model_present(model: str) -> bool:
 def _ensure_model_available(model: str) -> bool:
     """Validate a staged model path and create a convenience symlink for shards."""
     host_path = _host_model_path(model)
+    if model.endswith(".strata"):
+        return host_path.is_file()
     if not model.endswith(".gguf"):
         return _directory_model_complete(host_path)
     if host_path.exists():
@@ -391,7 +400,15 @@ def setup_model(recipe: dict, force: bool = False) -> int:
         return 0
     repo, include, dest_dir, revision = plan
     model = str(recipe.get("model") or "")
-    if not force and _model_present(model):
+    files = include if isinstance(include, list) else None
+
+    def staged() -> bool:
+        if files:
+            d = Path(dest_dir)
+            return not _download_interrupted(d) and all((d / f).is_file() for f in files)
+        return _model_present(model)
+
+    if not force and staged():
         print(f"[setup] already staged: {model}")
         return 0
     cli = _hf_cli()
@@ -402,8 +419,16 @@ def setup_model(recipe: dict, force: bool = False) -> int:
     import subprocess
     dest_dir = Path(dest_dir)
     dest_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        import shutil as _sh
+        du = _sh.disk_usage(dest_dir)
+        print(f"[setup] disk at {dest_dir}: {du.free / 1e9:.0f} GB free of {du.total / 1e9:.0f} GB")
+    except OSError:
+        pass
     cmd = [cli, "download", repo, "--local-dir", str(dest_dir)]
-    if include:
+    if files:
+        cmd += ["--include", *files]
+    elif include:
         cmd += ["--include", include]
     if revision:
         cmd += ["--revision", revision]
@@ -412,7 +437,7 @@ def setup_model(recipe: dict, force: bool = False) -> int:
     rc = subprocess.call(cmd, env=env)
     if rc != 0:
         return rc
-    if not _ensure_model_available(model):
+    if not (staged() if files else _ensure_model_available(model)):
         print(f"[setup] downloaded zero usable files for {model} (include={include})", file=sys.stderr)
         return 1
     return 0
@@ -429,6 +454,14 @@ def teardown_model(recipe: dict) -> int:
         return 0
     import shutil
     host_path = _host_model_path(model)
+    if model.endswith(".strata"):
+        try:
+            host_path.unlink()
+        except FileNotFoundError:
+            pass
+        shutil.rmtree(host_path.parent / ".cache", ignore_errors=True)
+        print(f"[teardown] removed {host_path}")
+        return 0
     if model.endswith(".gguf"):
         glob = _gguf_shard_glob(host_path.name)
         targets = sorted(host_path.parent.glob(glob)) if glob else [host_path]
@@ -811,7 +844,9 @@ def main() -> int:
     if args.benchmark:
         rc = _benchmark(recipe, full, args, container, container_name, port=run_port,
                 max_context=benchmark_ctx, rendered_command=inner)
-        if args.cleanup:
+        # A model spec can ask to be removed after its run (very large packs on runners whose
+        # model directory is persistent).
+        if args.cleanup or (recipe.get("_model") or {}).get("cleanup"):
             teardown_model(recipe)
         return rc
 
