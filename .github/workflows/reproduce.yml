@@ -124,6 +124,17 @@ jobs:
               # A runner may point this at a bigger disk via RADEONRUN_MODELS_DIR in its .env file.
               MODELS_DIR="${RADEONRUN_MODELS_DIR:-$HOME/radeonrun-models-r9700}"
               export RADEONRUN_DOCKER="sudo -n docker"
+              # Models stay staged between jobs (a Strata run and its llama.cpp twin share the
+              # file), so free room by dropping the least recently used model folders of this
+              # runner's own models dir until 160 GB is free (the largest pack is ~136 GB).
+              mkdir -p "$MODELS_DIR"
+              while [ "$(df -B1G --output=avail "$MODELS_DIR" | tail -n 1 | tr -d ' ')" -lt 160 ]; do
+                oldest="$(find "$MODELS_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%A@ %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)"
+                [ -n "$oldest" ] || break
+                echo "low disk: removing least recently used model folder $oldest"
+                rm -rf -- "$oldest" || true
+                if [ -e "$oldest" ]; then echo "could not remove $oldest; stopping cleanup"; break; fi
+              done
               ;;
           esac
           export MODELS_DIR

@@ -220,7 +220,10 @@ env:
 The workflow rejects R9700 jobs whose matrix targets another device, or whose
 effective image is not pinned with `@sha256:`. Models are retained under
 `$HOME/radeonrun-models-r9700` on the runner so large checkpoints and Triton caches are
-not downloaded/compiled again for every run. The runner user may lack direct
+not downloaded/compiled again for every run (a runner can move this with
+`RADEONRUN_MODELS_DIR` in its `.env`). When that disk has under 160 GB free, the job
+first removes the least recently used model folders in this directory, and nothing
+else, until 160 GB is free. The runner user may lack direct
 Docker socket access; scripts automatically fall back to `sudo -n docker`, or
 accept an explicit `RADEONRUN_DOCKER` command.
 
