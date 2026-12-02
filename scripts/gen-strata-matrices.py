@@ -122,7 +122,7 @@ RUNS = [
     (inkling_sq("SQ-10"), [H, R, W], []),
     (inkling_sq("SQ-15"), [H, R, W], []),
     (inkling_sq("SQ-20"), [H, R, W], []),
-    (inkling_sq("SQv2-20"), [H, R, W], []),
+    # SQv2-20 is on the Hugging Face repo but not a size Strata 0.2.22 knows ("no model called 'SQv2-20'").
     # Strata 0.2.22 has no Inkling-2-Mini GSQ-RCO IQ3_S size ("It offers: SQ-20, SQ-15, SQ-10,
     # UD-..."), so that ISTA-DASLab file is not benchmarked.
     (dict(slug="inkling-2-mini-ud-q4-k-xl", name="Inkling-2-Mini", quant="UD-Q4_K_XL",
@@ -156,6 +156,19 @@ def yaml_str(v: str) -> str:
     return '"' + v.replace('"', '\\"') + '"'
 
 
+# The Hugging Face commits Strata 0.2.22 pins and SHA-256-checks (terminal/setup.py HF_REVISIONS).
+# Files from a later commit are refused ("has no ... file"), e.g. Unsloth re-uploaded the
+# Qwen3.8-Flash-Next GGUFs (v3.1) after Strata's pin.
+HF_REVISIONS = {
+    "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+    "ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF": "99bb8f7f95c7aa7b24a36a7786a4f657b30f5d3d",
+    "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF": "bba88856f8c3c0c9e40e45f82d05e228b814ac43",
+    "unsloth/Qwen3.8-Flash-Next-GGUF": "38bb39ee97821de2c9009abb7e93950eec396e66",
+    "unsloth/Qwen3.6-35B-A3B-MTP-GGUF": "5bc3e238d916f48a861bac2f8a1990a0e9b7e98d",
+    "agentionai/Qwen3.8-Flash-Next-Gyro-GGUF": "1ada08422e404aca51ab9df665f089f34c419c6b",
+}
+
+
 def models_block() -> str:
     out = []
     for m, _s, _l in RUNS:
@@ -163,6 +176,8 @@ def models_block() -> str:
         out.append(f"  {m['slug']}:\n")
         out.append(f"    path: {m['path']}\n    source: {m['source']}\n    served_name: strata-bench\n")
         out.append(f"    quantization: {yaml_str(m['quant'])}\n")
+        if m["source"] in HF_REVISIONS:
+            out.append(f"    revision: {HF_REVISIONS[m['source']]}\n")
         if m.get("files"):
             out.append(f"    files: [{', '.join(m['files'])}]\n")
         out.append(f"    strata: {{family: {st['family']}, model: {st['model']}, path: {st['path']}}}\n")

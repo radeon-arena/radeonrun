@@ -111,6 +111,7 @@ models:
     source: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF
     served_name: strata-bench
     quantization: "GSQ-RCO Q2_0"
+    revision: ed59f92082b1e93c0e96d60a8b11aab089b52f09
     strata: {family: qwen, model: Q2_0, path: /models/Qwen3.8-Flash-Next-GSQ-RCO/Q2_0}
     cleanup: true
   qwen3.8-flash-next-gsq-rco-iq2-xs:
@@ -118,6 +119,7 @@ models:
     source: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF
     served_name: strata-bench
     quantization: "GSQ-RCO IQ2_XS"
+    revision: ed59f92082b1e93c0e96d60a8b11aab089b52f09
     strata: {family: qwen, model: IQ2_XS, path: /models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS}
     cleanup: true
   qwen3.8-flash-next-gsq-rco-iq3-xxs:
@@ -125,6 +127,7 @@ models:
     source: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF
     served_name: strata-bench
     quantization: "GSQ-RCO IQ3_XXS"
+    revision: ed59f92082b1e93c0e96d60a8b11aab089b52f09
     strata: {family: qwen, model: IQ3_XXS, path: /models/Qwen3.8-Flash-Next-GSQ-RCO/IQ3_XXS}
     cleanup: true
   qwen3.8-flash-next-gsq-rco-iq3-s:
@@ -132,6 +135,7 @@ models:
     source: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF
     served_name: strata-bench
     quantization: "GSQ-RCO IQ3_S"
+    revision: ed59f92082b1e93c0e96d60a8b11aab089b52f09
     strata: {family: qwen, model: IQ3_S, path: /models/Qwen3.8-Flash-Next-GSQ-RCO/IQ3_S}
     cleanup: true
   qwen3.8-flash-next-coder-gsq-rco-iq1-m:
@@ -139,6 +143,7 @@ models:
     source: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF
     served_name: strata-bench
     quantization: "GSQ-RCO IQ1_M"
+    revision: bba88856f8c3c0c9e40e45f82d05e228b814ac43
     strata: {family: coder, model: IQ1_M, path: /models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M}
     cleanup: true
   qwen3.8-flash-next-ud-iq4-xs:
@@ -146,6 +151,7 @@ models:
     source: unsloth/Qwen3.8-Flash-Next-GGUF
     served_name: strata-bench
     quantization: "UD-IQ4_XS"
+    revision: 38bb39ee97821de2c9009abb7e93950eec396e66
     strata: {family: unsloth, model: UD-IQ4_XS, path: /models/Qwen3.8-Flash-Next/UD-IQ4_XS}
     cleanup: true
   qwen3.8-flash-next-ud-q4-k-xl:
@@ -153,6 +159,7 @@ models:
     source: unsloth/Qwen3.8-Flash-Next-GGUF
     served_name: strata-bench
     quantization: "UD-Q4_K_XL"
+    revision: 38bb39ee97821de2c9009abb7e93950eec396e66
     strata: {family: unsloth, model: UD-Q4_K_XL, path: /models/Qwen3.8-Flash-Next/UD-Q4_K_XL}
     cleanup: true
   qwen3.8-flash-next-ud-q5-k-xl:
@@ -160,6 +167,7 @@ models:
     source: unsloth/Qwen3.8-Flash-Next-GGUF
     served_name: strata-bench
     quantization: "UD-Q5_K_XL"
+    revision: 38bb39ee97821de2c9009abb7e93950eec396e66
     strata: {family: unsloth, model: UD-Q5_K_XL, path: /models/Qwen3.8-Flash-Next/UD-Q5_K_XL}
     cleanup: true
   qwen3.8-flash-next-ud-q6-k-xl:
@@ -167,6 +175,7 @@ models:
     source: unsloth/Qwen3.8-Flash-Next-GGUF
     served_name: strata-bench
     quantization: "UD-Q6_K_XL"
+    revision: 38bb39ee97821de2c9009abb7e93950eec396e66
     strata: {family: unsloth, model: UD-Q6_K_XL, path: /models/Qwen3.8-Flash-Next/UD-Q6_K_XL}
     cleanup: true
   qwen3.8-flash-next-q8-0:
@@ -174,6 +183,7 @@ models:
     source: unsloth/Qwen3.8-Flash-Next-GGUF
     served_name: strata-bench
     quantization: "Q8_0"
+    revision: 38bb39ee97821de2c9009abb7e93950eec396e66
     strata: {family: unsloth, model: Q8_0, path: /models/Qwen3.8-Flash-Next/Q8_0}
     cleanup: true
   swift-1.5-qwen3.8-flash-next-q2-0:
@@ -181,6 +191,7 @@ models:
     source: ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF
     served_name: strata-bench
     quantization: "GSQ-RCO Q2_0"
+    revision: 99bb8f7f95c7aa7b24a36a7786a4f657b30f5d3d
     strata: {family: swift, model: Q2_0, path: /models/Swift-1.5-Qwen3.8-Flash-Next-Q2_0}
     cleanup: true
   swift-1.5-qwen3.8-flash-next-iq2-xs:
@@ -188,6 +199,7 @@ models:
     source: ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF
     served_name: strata-bench
     quantization: "GSQ-RCO IQ2_XS"
+    revision: 99bb8f7f95c7aa7b24a36a7786a4f657b30f5d3d
     strata: {family: swift, model: IQ2_XS, path: /models/Swift-1.5-Qwen3.8-Flash-Next-IQ2_XS}
     cleanup: true
   swift-1.5-qwen3.8-flash-next-iq3-xxs:
@@ -195,6 +207,7 @@ models:
     source: ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF
     served_name: strata-bench
     quantization: "GSQ-RCO IQ3_XXS"
+    revision: 99bb8f7f95c7aa7b24a36a7786a4f657b30f5d3d
     strata: {family: swift, model: IQ3_XXS, path: /models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS}
     cleanup: true
   swift-1.5-qwen3.8-flash-next-iq3-s:
@@ -202,6 +215,7 @@ models:
     source: ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF
     served_name: strata-bench
     quantization: "GSQ-RCO IQ3_S"
+    revision: 99bb8f7f95c7aa7b24a36a7786a4f657b30f5d3d
     strata: {family: swift, model: IQ3_S, path: /models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_S}
     cleanup: true
   qwen3.8-flash-next-gyro-s:
@@ -209,6 +223,7 @@ models:
     source: agentionai/Qwen3.8-Flash-Next-Gyro-GGUF
     served_name: strata-bench
     quantization: "Gyro-S TQ1_0"
+    revision: 1ada08422e404aca51ab9df665f089f34c419c6b
     strata: {family: gyro, model: Gyro-S, path: /models/Qwen3.8-Flash-Next-Gyro/Qwen3.8-Flash-Next-Gyro-S-TQ1_0.gguf}
     cleanup: true
   qwen3.8-flash-next-gyro-m:
@@ -216,6 +231,7 @@ models:
     source: agentionai/Qwen3.8-Flash-Next-Gyro-GGUF
     served_name: strata-bench
     quantization: "Gyro-M TQ2_0"
+    revision: 1ada08422e404aca51ab9df665f089f34c419c6b
     strata: {family: gyro, model: Gyro-M, path: /models/Qwen3.8-Flash-Next-Gyro/Qwen3.8-Flash-Next-Gyro-M-TQ2_0.gguf}
     cleanup: true
   qwen3.6-35b-a3b-ud-q4-k-xl:
@@ -223,6 +239,7 @@ models:
     source: unsloth/Qwen3.6-35B-A3B-MTP-GGUF
     served_name: strata-bench
     quantization: "UD-Q4_K_XL"
+    revision: 5bc3e238d916f48a861bac2f8a1990a0e9b7e98d
     strata: {family: qwen36, model: UD-Q4_K_XL, path: /models/Qwen3.6-35B-A3B-MTP/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf}
     cleanup: true
   qwen3.6-35b-a3b-ud-q6-k-xl:
@@ -230,6 +247,7 @@ models:
     source: unsloth/Qwen3.6-35B-A3B-MTP-GGUF
     served_name: strata-bench
     quantization: "UD-Q6_K_XL"
+    revision: 5bc3e238d916f48a861bac2f8a1990a0e9b7e98d
     strata: {family: qwen36, model: UD-Q6_K_XL, path: /models/Qwen3.6-35B-A3B-MTP/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf}
     cleanup: true
   qwen3.6-35b-a3b-q8-0:
@@ -237,6 +255,7 @@ models:
     source: unsloth/Qwen3.6-35B-A3B-MTP-GGUF
     served_name: strata-bench
     quantization: "Q8_0"
+    revision: 5bc3e238d916f48a861bac2f8a1990a0e9b7e98d
     strata: {family: qwen36, model: Q8_0, path: /models/Qwen3.6-35B-A3B-MTP/Qwen3.6-35B-A3B-Q8_0.gguf}
     cleanup: true
   ornith-1.5-35b-a3b-q4-k-m:
@@ -290,14 +309,6 @@ models:
     quantization: "SQ-20"
     files: [Inkling-2-Mini-SQ-20.strata, tokenizer.json, chat_template.jinja]
     strata: {family: inkling-2-mini, model: SQ-20, path: /models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-20.strata}
-    cleanup: true
-  inkling-2-mini-sqv2-20:
-    path: /models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQv2-20.strata
-    source: strata-engine/Inkling-2-Mini-Strata
-    served_name: strata-bench
-    quantization: "SQv2-20"
-    files: [Inkling-2-Mini-SQv2-20.strata, tokenizer.json, chat_template.jinja]
-    strata: {family: inkling-2-mini, model: SQv2-20, path: /models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQv2-20.strata}
     cleanup: true
   inkling-2-mini-ud-q4-k-xl:
     path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf
