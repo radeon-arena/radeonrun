@@ -1,4 +1,5 @@
 name: Reproduce recipe
+run-name: "${{ inputs.recipe }} on ${{ inputs.runner || inputs.device }}"
 
 # Reproduce a leaderboard recipe end-to-end on a self-hosted Radeon runner:
 # prepare the image (build from dockerfiles/ or pull) + download the model from
@@ -107,6 +108,7 @@ jobs:
           echo "== after"; df -h / "$HOME" 2>/dev/null | sort -u
 
       - name: Reproduce — setup (build+push image, download model) → serve → bench → teardown
+        id: repro
         run: |
           device="${{ inputs.device }}"
           cleanup=()
@@ -145,14 +147,22 @@ jobs:
             sudo -n sh -c 'echo 3 > /proc/sys/vm/drop_caches' || true
             free -h
           fi
+          # When someone else holds the cards, the job is skipped, not failed: nothing was
+          # measured and nothing is published, and a busy shared host is not a broken recipe.
+          skip() {
+            echo "::warning::not run: $1"
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "### Not run: $1" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          }
           # Shared dGPU hosts: other users may hold some cards. Pick as many idle cards as the
           # launch needs (use <= 10%, VRAM allocated <= 5%) and pin the run to them.
           pin=()
           if [ "$device" = "r9700" ] || [ "$device" = "w7900" ]; then
             need="$(python3 -c 'import sys; from radeonrun_config import load_run_config; c = load_run_config(sys.argv[1]); print(int(((c.get("_launch") or {}).get("topology") or {}).get("gpu_count") or 1))' "${{ inputs.recipe }}")"
-            # No pipe here: a failed pick must abort the job (bash -e).
-            gpus="$(python3 scripts/check_gpu_idle.py --pick "$need" --max-use 10 --max-vram 5)"
-            test -n "$gpus"
+            gpus="$(python3 scripts/check_gpu_idle.py --pick "$need" --max-use 10 --max-vram 5)" \
+              || skip "no idle card on this host (other users hold them)"
+            test -n "$gpus" || skip "no idle card on this host"
             pin=(--visible-devices "$gpus")
           fi
           mkdir -p "$MODELS_DIR" results
@@ -176,7 +186,9 @@ jobs:
             export RADEONRUN_DOCKER="sudo -n docker"
           fi
           # Halo has one GPU and no rocm-smi idle check above; the dGPU hosts already ran one.
-          if [ "$device" = "halo" ]; then python3 scripts/gpu_watch.py check; fi
+          if [ "$device" = "halo" ]; then
+            python3 scripts/gpu_watch.py check || skip "the GPU is already in use by another process"
+          fi
           watch_log="${RUNNER_TEMP}/gpu-watch-${GITHUB_RUN_ID}.jsonl"
           python3 scripts/gpu_watch.py run --out "$watch_log" --since "$(date +%s)" &
           watch_pid=$!
@@ -187,11 +199,11 @@ jobs:
           python3 scripts/gpu_watch.py report --out "$watch_log"
           watch_rc=$?
           set -e
-          if [ "$rc" -ne 0 ]; then exit "$rc"; fi
           if [ "$watch_rc" -eq 3 ]; then
-            echo "::error::another process used the GPU during the run; result not published"
-            exit 1
+            skip "another process used our card during the run; result discarded"
           fi
+          if [ "$rc" -ne 0 ]; then exit "$rc"; fi
+          echo "published=true" >> "$GITHUB_OUTPUT"
 
       - name: Stop the server container (also when the job is cancelled)
         if: always()
@@ -201,6 +213,7 @@ jobs:
           "${docker_cmd[@]}" rm -f "radeonrun_${{ inputs.recipe }}" >/dev/null 2>&1 || true
 
       - name: Commit reproduced result and bundle
+        if: steps.repro.outputs.published == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

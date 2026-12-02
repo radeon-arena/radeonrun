@@ -170,8 +170,12 @@ shard), may be `.strata` files, and set `cleanup: true` so the runner deletes th
   (`/sys/class/kfd/kfd/proc`) and the busy percentage; processes in containers this job created
   are ours;
 - afterwards `gpu_watch.py report` lists any other process that held memory on a card the run
-  used (user, host or container, samples seen, VRAM). If there was one, the job fails and the
-  result is not committed to the leaderboard; re-run it when the card is free.
+  used (user, host or container, samples seen, VRAM). If there was one, the result is discarded.
+
+A run that finds no idle card, or whose card another process used, ends as skipped rather than
+failed: the job succeeds with a "Not run: …" warning and summary, and nothing is committed. Re-run
+it when the card is free. Real failures (download, server start, benchmark) still fail the job.
+Runs are named "<recipe> on <runner or device>".
 
 Each job also prints disk usage first and clears the runner user's hf_xet chunk cache. Docker
 images and build cache are shared with other users on these hosts and are not pruned.
