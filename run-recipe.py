@@ -291,6 +291,14 @@ def _model_present(model: str) -> bool:
     if model.endswith(".gguf"):
         if _download_interrupted(host_path.parent):
             return False
+        # A split GGUF is staged only when every shard is there (a failed download of one
+        # large shard used to leave the set looking complete because shard 1 existed).
+        m = re.search(r"-(\d{5})-of-(\d{5})\.gguf$", host_path.name)
+        if m:
+            total = int(m.group(2))
+            stem = host_path.name[:m.start()]
+            return all((host_path.parent / f"{stem}-{i:05d}-of-{total:05d}.gguf").is_file()
+                       for i in range(1, total + 1))
         if host_path.exists():
             return True
         glob = _gguf_shard_glob(host_path.name)
