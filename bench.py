@@ -377,7 +377,9 @@ def run_profile(base_url: str, model: str, profile: dict[str, Any], max_context:
     return {
         "profile": (profile.get("metadata") or {}).get("name", "unknown"),
         "framework": profile.get("framework", "halo-arena"),
-        "methodology": {**BENCHMARK_METHODOLOGY, "api": _CLIENT.get("api", "completions")},
+        # Completions runs keep the historical methodology record unchanged; chat runs say so.
+        "methodology": BENCHMARK_METHODOLOGY if _CLIENT.get("api") == "completions"
+        else {**BENCHMARK_METHODOLOGY, "api": _CLIENT["api"]},
         "measurements": measurements,
         "failed_points": failed_points,
         "skipped_points": skipped_points,
