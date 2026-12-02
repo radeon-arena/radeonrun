@@ -38,6 +38,11 @@ on:
         required: false
         default: "ghcr.io/radeon-arena"
         type: string
+      runner:
+        description: "Optional runner label to pin the job to one machine, e.g. halo3-gfx1151"
+        required: false
+        default: ""
+        type: string
       pull_policy:
         description: "Container image pull policy"
         required: true
@@ -51,7 +56,7 @@ permissions:
 
 jobs:
   reproduce:
-    runs-on: ${{ fromJSON(inputs.device == 'r9700' && '["self-hosted","gfx1201"]' || inputs.device == 'w7900' && '["self-hosted","gfx1100"]' || '["self-hosted","gfx1151"]') }}
+    runs-on: ${{ fromJSON(inputs.runner != '' && format('["self-hosted","{0}"]', inputs.runner) || inputs.device == 'r9700' && '["self-hosted","gfx1201"]' || inputs.device == 'w7900' && '["self-hosted","gfx1100"]' || '["self-hosted","gfx1151"]') }}
     steps:
       - name: Checkout repository via codeload tarball
         run: |
