@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-02T06:19:06.357328+00:00",
+  "generated_at": "2026-12-02T06:36:24.613642+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "c13e74203630e7fc8d8b49705bc9a3eb2e227977",
-  "short_commit": "c13e742",
+  "commit": "68e5241c620cb9dde97a38dc1920fc15012b0ae5",
+  "short_commit": "68e5241",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -112,6 +112,7 @@
       "granite-4.2-8b-bf16-llamacpp-w7900.json",
       "granite-4.2-8b-q4-k-m-llamacpp-w7900.json",
       "granite-4.2-8b-q8-0-llamacpp-w7900.json",
+      "inkling-2-mini-sq-10-strata-w7900.json",
       "lfm2.5-24b-a2b-bf16-llamacpp-w7900-2gpu.json",
       "lfm2.5-24b-a2b-q8-0-llamacpp-w7900.json",
       "lfm2.5-24b-a2b-ud-q4-k-xl-llamacpp-w7900.json",
@@ -5811,6 +5812,11 @@
           "source": "strata-engine/Inkling-2-Mini-Strata",
           "served_name": "strata-bench",
           "quantization": "SQ-10",
+          "files": [
+            "Inkling-2-Mini-SQ-10.strata",
+            "tokenizer.json",
+            "chat_template.jinja"
+          ],
           "strata": {
             "family": "inkling-2-mini",
             "model": "SQ-10",
@@ -35380,6 +35386,439 @@
           "failed_points": 0,
           "skipped_points": 0,
           "max_context": null
+        }
+      },
+      {
+        "file": "results/w7900/inkling-2-mini-sq-10-strata-w7900.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.inkling-2-mini-sq-10-strata-w7900",
+          "model": "models/catalog.yaml#models.inkling-2-mini-sq-10",
+          "launch": "launches/catalog.yaml#launches.strata-docker",
+          "device": "devices/w7900.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.inkling-2-mini-sq-10-strata-w7900",
+        "model_file": "models/catalog.yaml#models.inkling-2-mini-sq-10",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker",
+        "device_file": "devices/w7900.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Inkling-2-Mini",
+          "description": "Strata serving Inkling-2-Mini SQ-10 on one Radeon PRO W7900",
+          "metadata": {
+            "quantization": "SQ-10"
+          },
+          "model": "/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata",
+          "source": "strata-engine/Inkling-2-Mini-Strata",
+          "model_revision": null,
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": 4096,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize",
+            "api": "chat"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 57.1,
+              "decode_toks_per_s_per_req": 74.99,
+              "prefill_toks_per_s": 958.61,
+              "prompt_tokens": 713,
+              "prompt_tokens_min": 713,
+              "prompt_tokens_max": 713,
+              "ttft_ms": 547.44,
+              "tpot_ms": 13.34,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 88.96,
+              "decode_toks_per_s_per_req": 33.94,
+              "prefill_toks_per_s": 420.65,
+              "prompt_tokens": 713,
+              "prompt_tokens_min": 712,
+              "prompt_tokens_max": 714,
+              "ttft_ms": 1823.17,
+              "tpot_ms": 30.2,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 67.24,
+              "decode_toks_per_s_per_req": 11.51,
+              "prefill_toks_per_s": 143.8,
+              "prompt_tokens": 711.75,
+              "prompt_tokens_min": 710,
+              "prompt_tokens_max": 715,
+              "ttft_ms": 9975.89,
+              "tpot_ms": 102.6,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 65.47,
+              "decode_toks_per_s_per_req": 10.0,
+              "prefill_toks_per_s": 83.81,
+              "prompt_tokens": 711.44,
+              "prompt_tokens_min": 709,
+              "prompt_tokens_max": 714,
+              "ttft_ms": 22379.04,
+              "tpot_ms": 158.13,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096,
+          "meta": {
+            "recipe": "Inkling-2-Mini",
+            "model": "/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.inkling-2-mini-sq-10-strata-w7900",
+              "model": "models/catalog.yaml#models.inkling-2-mini-sq-10",
+              "launch": "launches/catalog.yaml#launches.strata-docker",
+              "device": "devices/w7900.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "w7900",
+              "result_key": "w7900",
+              "image_device": "w7900",
+              "label": "Radeon PRO W7900",
+              "gpu": "Radeon PRO W7900",
+              "arch": "gfx1100",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1100"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 2
+              }
+            },
+            "model_spec": {
+              "path": "/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata",
+              "source": "strata-engine/Inkling-2-Mini-Strata",
+              "served_name": "strata-bench",
+              "quantization": "SQ-10",
+              "files": [
+                "Inkling-2-Mini-SQ-10.strata",
+                "tokenizer.json",
+                "chat_template.jinja"
+              ],
+              "strata": {
+                "family": "inkling-2-mini",
+                "model": "SQ-10",
+                "path": "/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata"
+              },
+              "cleanup": true,
+              "id": "inkling-2-mini-sq-10",
+              "name": "Inkling-2-Mini",
+              "description": "Strata serving Inkling-2-Mini SQ-10 on one Radeon PRO W7900"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "0"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+              "id": "strata-docker",
+              "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.inkling-2-mini-sq-10-strata-w7900",
+                "model": "models/catalog.yaml#models.inkling-2-mini-sq-10",
+                "launch": "launches/catalog.yaml#launches.strata-docker",
+                "device": "devices/w7900.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-02T06:35:21Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "w7900",
+          "result_key": "w7900",
+          "image_device": "w7900",
+          "label": "Radeon PRO W7900",
+          "gpu": "Radeon PRO W7900",
+          "arch": "gfx1100",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1100"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 2
+          }
+        },
+        "model": {
+          "path": "/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata",
+          "source": "strata-engine/Inkling-2-Mini-Strata",
+          "served_name": "strata-bench",
+          "quantization": "SQ-10",
+          "files": [
+            "Inkling-2-Mini-SQ-10.strata",
+            "tokenizer.json",
+            "chat_template.jinja"
+          ],
+          "strata": {
+            "family": "inkling-2-mini",
+            "model": "SQ-10",
+            "path": "/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata"
+          },
+          "cleanup": true,
+          "id": "inkling-2-mini-sq-10",
+          "name": "Inkling-2-Mini",
+          "description": "Strata serving Inkling-2-Mini SQ-10 on one Radeon PRO W7900"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+          "id": "strata-docker",
+          "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.inkling-2-mini-sq-10-strata-w7900",
+            "model": "models/catalog.yaml#models.inkling-2-mini-sq-10",
+            "launch": "launches/catalog.yaml#launches.strata-docker",
+            "device": "devices/w7900.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096
         }
       },
       {
@@ -65004,6 +65443,11 @@
           "source": "strata-engine/Inkling-2-Mini-Strata",
           "served_name": "strata-bench",
           "quantization": "SQ-10",
+          "files": [
+            "Inkling-2-Mini-SQ-10.strata",
+            "tokenizer.json",
+            "chat_template.jinja"
+          ],
           "strata": {
             "family": "inkling-2-mini",
             "model": "SQ-10",
@@ -65433,6 +65877,11 @@
           "source": "strata-engine/Inkling-2-Mini-Strata",
           "served_name": "strata-bench",
           "quantization": "SQ-15",
+          "files": [
+            "Inkling-2-Mini-SQ-15.strata",
+            "tokenizer.json",
+            "chat_template.jinja"
+          ],
           "strata": {
             "family": "inkling-2-mini",
             "model": "SQ-15",
@@ -65862,6 +66311,11 @@
           "source": "strata-engine/Inkling-2-Mini-Strata",
           "served_name": "strata-bench",
           "quantization": "SQ-20",
+          "files": [
+            "Inkling-2-Mini-SQ-20.strata",
+            "tokenizer.json",
+            "chat_template.jinja"
+          ],
           "strata": {
             "family": "inkling-2-mini",
             "model": "SQ-20",
