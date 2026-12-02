@@ -1836,30 +1836,6 @@ matrices:
     device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
-  inkling-2-mini-gsq-rco-iq3-s-strata:
-    name: "Inkling-2-Mini"
-    description: "Strata serving Inkling-2-Mini GSQ-RCO IQ3_S on Strix Halo"
-    model: inkling-2-mini-gsq-rco-iq3-s
-    launch: strata-docker
-    device: halo
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  inkling-2-mini-gsq-rco-iq3-s-strata-r9700:
-    name: "Inkling-2-Mini"
-    description: "Strata serving Inkling-2-Mini GSQ-RCO IQ3_S on one Radeon AI PRO R9700"
-    model: inkling-2-mini-gsq-rco-iq3-s
-    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
-    device: r9700
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  inkling-2-mini-gsq-rco-iq3-s-strata-w7900:
-    name: "Inkling-2-Mini"
-    description: "Strata serving Inkling-2-Mini GSQ-RCO IQ3_S on one Radeon PRO W7900"
-    model: inkling-2-mini-gsq-rco-iq3-s
-    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
-    device: w7900
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
   inkling-2-mini-ud-q4-k-xl-strata:
     name: "Inkling-2-Mini"
     description: "Strata serving Inkling-2-Mini UD-Q4_K_XL on Strix Halo"

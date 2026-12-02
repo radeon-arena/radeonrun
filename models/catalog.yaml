@@ -299,13 +299,6 @@ models:
     files: [Inkling-2-Mini-SQv2-20.strata, tokenizer.json, chat_template.jinja]
     strata: {family: inkling-2-mini, model: SQv2-20, path: /models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQv2-20.strata}
     cleanup: true
-  inkling-2-mini-gsq-rco-iq3-s:
-    path: /models/Inkling-2-Mini-GSQ-RCO/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf
-    source: ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF
-    served_name: strata-bench
-    quantization: "GSQ-RCO IQ3_S"
-    strata: {family: inkling-2-mini, model: IQ3_S, path: /models/Inkling-2-Mini-GSQ-RCO/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf}
-    cleanup: true
   inkling-2-mini-ud-q4-k-xl:
     path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf
     source: unsloth/Inkling-2-Mini-GGUF

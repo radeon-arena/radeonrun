@@ -123,11 +123,8 @@ RUNS = [
     (inkling_sq("SQ-15"), [H, R, W], []),
     (inkling_sq("SQ-20"), [H, R, W], []),
     (inkling_sq("SQv2-20"), [H, R, W], []),
-    (dict(slug="inkling-2-mini-gsq-rco-iq3-s", name="Inkling-2-Mini", quant="GSQ-RCO IQ3_S",
-          source="ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-          path="/models/Inkling-2-Mini-GSQ-RCO/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
-          strata=dict(family="inkling-2-mini", model="IQ3_S",
-                      path="/models/Inkling-2-Mini-GSQ-RCO/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf")), [H, R, W], []),
+    # Strata 0.2.22 has no Inkling-2-Mini GSQ-RCO IQ3_S size ("It offers: SQ-20, SQ-15, SQ-10,
+    # UD-..."), so that ISTA-DASLab file is not benchmarked.
     (dict(slug="inkling-2-mini-ud-q4-k-xl", name="Inkling-2-Mini", quant="UD-Q4_K_XL",
           source="unsloth/Inkling-2-Mini-GGUF", path="/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf",
           strata=dict(family="inkling-2-mini", model="UD-Q4_K_XL",
