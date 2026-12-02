@@ -172,8 +172,8 @@ shard), may be `.strata` files, and set `cleanup: true` so the runner deletes th
   used (user, host or container, samples seen, VRAM). If there was one, the job fails and the
   result is not committed to the leaderboard; re-run it when the card is free.
 
-Each job also prints disk usage first and prunes caches that are rebuilt on demand (dangling image
-layers, build cache, the hf_xet chunk cache).
+Each job also prints disk usage first and clears the runner user's hf_xet chunk cache. Docker
+images and build cache are shared with other users on these hosts and are not pruned.
 
 ## Device and result keys
 

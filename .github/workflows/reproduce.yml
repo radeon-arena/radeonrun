@@ -94,10 +94,8 @@ jobs:
           "${docker_cmd[@]}" system df || true
           du -xsh "$HOME"/.cache/huggingface "$HOME"/radeonrun-models-* "${RUNNER_TEMP}"/models 2>/dev/null || true
           du -xh --max-depth=1 "$HOME" 2>/dev/null | sort -h | tail -n 12 || true
-          # Only caches that are rebuilt on demand: dangling image layers, build cache,
-          # and the hf_xet chunk cache. Tagged images and model directories are kept.
-          "${docker_cmd[@]}" image prune -f || true
-          "${docker_cmd[@]}" builder prune -f || true
+          # Docker is shared with other users on these hosts, so its images and build cache are
+          # left alone; only this runner user's hf_xet chunk cache is cleared.
           rm -rf "$HOME/.cache/huggingface/xet" || true
           echo "== after"; df -h / "$HOME" 2>/dev/null | sort -u
 
