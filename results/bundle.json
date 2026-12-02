@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-02T04:04:12.839361+00:00",
+  "generated_at": "2026-12-02T04:09:06.265637+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "17c40b880e21308b44d71efb03c7e40d92fe4115",
-  "short_commit": "17c40b8",
+  "commit": "26b4e9cd18a9157a5baf3989b7b682aeb78e0128",
+  "short_commit": "26b4e9c",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -89,6 +89,7 @@
       "qwen3.8-27b-bf16-vllm.json",
       "qwen3.8-27b-q8-0-llamacpp.json",
       "qwen3.8-27b-ud-q4-k-m-llamacpp.json",
+      "qwen3.8-flash-next-gsq-rco-iq2-xs-strata.json",
       "qwen3.8-flash-next-gsq-rco-q2-0-strata.json",
       "qwen3.8-flash-next-ud-q3-k-xl-llamacpp.json",
       "step-3.5-flash-q4-k-s-llamacpp.json"
@@ -27409,6 +27410,420 @@
           "failed_points": 0,
           "skipped_points": 0,
           "max_context": null
+        }
+      },
+      {
+        "file": "results/strix/qwen3.8-flash-next-gsq-rco-iq2-xs-strata.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-gsq-rco-iq2-xs-strata",
+          "model": "models/catalog.yaml#models.qwen3.8-flash-next-gsq-rco-iq2-xs",
+          "launch": "launches/catalog.yaml#launches.strata-docker",
+          "device": "devices/halo.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-gsq-rco-iq2-xs-strata",
+        "model_file": "models/catalog.yaml#models.qwen3.8-flash-next-gsq-rco-iq2-xs",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker",
+        "device_file": "devices/halo.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen3.8-Flash-Next",
+          "description": "Strata serving Qwen3.8-Flash-Next GSQ-RCO IQ2_XS on Strix Halo",
+          "metadata": {
+            "quantization": "GSQ-RCO IQ2_XS"
+          },
+          "model": "/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf",
+          "source": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+          "model_revision": null,
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": 4096,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {},
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS FAMILY=qwen MODEL=IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize",
+            "api": "chat"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 44.93,
+              "decode_toks_per_s_per_req": 73.36,
+              "prefill_toks_per_s": 464.57,
+              "prompt_tokens": 641,
+              "prompt_tokens_min": 641,
+              "prompt_tokens_max": 641,
+              "ttft_ms": 1115.72,
+              "tpot_ms": 13.63,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 40.91,
+              "decode_toks_per_s_per_req": 63.57,
+              "prefill_toks_per_s": 175.13,
+              "prompt_tokens": 640.5,
+              "prompt_tokens_min": 639,
+              "prompt_tokens_max": 642,
+              "ttft_ms": 5859.55,
+              "tpot_ms": 15.74,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 40.65,
+              "decode_toks_per_s_per_req": 63.61,
+              "prefill_toks_per_s": 56.44,
+              "prompt_tokens": 639.88,
+              "prompt_tokens_min": 635,
+              "prompt_tokens_max": 642,
+              "ttft_ms": 24877.43,
+              "tpot_ms": 15.82,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 41.14,
+              "decode_toks_per_s_per_req": 64.62,
+              "prefill_toks_per_s": 31.68,
+              "prompt_tokens": 639.41,
+              "prompt_tokens_min": 636,
+              "prompt_tokens_max": 642,
+              "ttft_ms": 49313.55,
+              "tpot_ms": 15.58,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096,
+          "meta": {
+            "recipe": "Qwen3.8-Flash-Next",
+            "model": "/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS FAMILY=qwen MODEL=IQ2_XS PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-gsq-rco-iq2-xs-strata",
+              "model": "models/catalog.yaml#models.qwen3.8-flash-next-gsq-rco-iq2-xs",
+              "launch": "launches/catalog.yaml#launches.strata-docker",
+              "device": "devices/halo.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "halo",
+              "result_key": "strix",
+              "image_device": "halo",
+              "label": "Strix Halo",
+              "gpu": "Radeon 8060S (Strix Halo)",
+              "arch": "gfx1151",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1151"
+              ],
+              "topology": {
+                "kind": "single-gpu",
+                "default_gpu_count": 1,
+                "runner_capacity": 1
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf",
+              "source": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+              "served_name": "strata-bench",
+              "quantization": "GSQ-RCO IQ2_XS",
+              "strata": {
+                "family": "qwen",
+                "model": "IQ2_XS",
+                "path": "/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS"
+              },
+              "cleanup": true,
+              "id": "qwen3.8-flash-next-gsq-rco-iq2-xs",
+              "name": "Qwen3.8-Flash-Next",
+              "description": "Strata serving Qwen3.8-Flash-Next GSQ-RCO IQ2_XS on Strix Halo"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768
+              },
+              "env": {},
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS FAMILY=qwen MODEL=IQ2_XS PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+              "id": "strata-docker",
+              "image_tag": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-gsq-rco-iq2-xs-strata",
+                "model": "models/catalog.yaml#models.qwen3.8-flash-next-gsq-rco-iq2-xs",
+                "launch": "launches/catalog.yaml#launches.strata-docker",
+                "device": "devices/halo.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+              "image_id": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+              "image_resolved": "ghcr.io/niko1221/strata@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+              "image_digest": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+            "image_tag": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+            "image_id": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+            "image_resolved": "ghcr.io/niko1221/strata@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+            "image_digest": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+          },
+          "generated_at": "2026-12-02T04:08:59Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "halo",
+          "result_key": "strix",
+          "image_device": "halo",
+          "label": "Strix Halo",
+          "gpu": "Radeon 8060S (Strix Halo)",
+          "arch": "gfx1151",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1151"
+          ],
+          "topology": {
+            "kind": "single-gpu",
+            "default_gpu_count": 1,
+            "runner_capacity": 1
+          }
+        },
+        "model": {
+          "path": "/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf",
+          "source": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+          "served_name": "strata-bench",
+          "quantization": "GSQ-RCO IQ2_XS",
+          "strata": {
+            "family": "qwen",
+            "model": "IQ2_XS",
+            "path": "/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS"
+          },
+          "cleanup": true,
+          "id": "qwen3.8-flash-next-gsq-rco-iq2-xs",
+          "name": "Qwen3.8-Flash-Next",
+          "description": "Strata serving Qwen3.8-Flash-Next GSQ-RCO IQ2_XS on Strix Halo"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {},
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS FAMILY=qwen MODEL=IQ2_XS PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+          "id": "strata-docker",
+          "image_tag": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-gsq-rco-iq2-xs-strata",
+            "model": "models/catalog.yaml#models.qwen3.8-flash-next-gsq-rco-iq2-xs",
+            "launch": "launches/catalog.yaml#launches.strata-docker",
+            "device": "devices/halo.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+          "image_id": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+          "image_resolved": "ghcr.io/niko1221/strata@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+          "image_digest": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096
         }
       },
       {
