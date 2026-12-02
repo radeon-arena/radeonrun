@@ -81,6 +81,11 @@ run=("${docker_cmd[@]}" run --rm $DOCKER_TTY --name "$CONTAINER" "${AMD_DEVICES[
      -v "$MODELS_DIR:/models" -v "$HF_CACHE_DIR:/root/.cache/huggingface")
 
 [[ -n "$PORT_MAP" ]] && run+=(-p "$PORT_MAP")
+# Extra `docker run` options a launch needs (e.g. Strata's `--ulimit memlock=-1:-1`), space separated.
+if [[ -n "${DOCKER_EXTRA_ARGS:-}" ]]; then
+  read -r -a extra <<< "$DOCKER_EXTRA_ARGS"
+  run+=("${extra[@]}")
+fi
 [[ -n "${HIP_VISIBLE_DEVICES:-}" ]] && run+=(-e "HIP_VISIBLE_DEVICES=${HIP_VISIBLE_DEVICES}")
 [[ -n "${ROCR_VISIBLE_DEVICES:-}" ]] && run+=(-e "ROCR_VISIBLE_DEVICES=${ROCR_VISIBLE_DEVICES}")
 

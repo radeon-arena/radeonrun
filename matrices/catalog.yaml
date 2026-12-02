@@ -946,3 +946,20 @@ matrices:
     launch: w7900-llamacpp-hip-2611
     device: w7900
     benchmark: halo-arena-v1
+
+  # Strata vs llama.cpp on the same Qwen3.6-35B-A3B UD-Q4_K_XL (MTP) file, one GPU per device.
+  qwen3.6-35b-a3b-ud-q4-k-xl-strata:
+    description: Strata serving Qwen3.6-35B-A3B UD-Q4_K_XL (Unsloth MTP GGUF)
+    model: qwen3.6-35b-a3b-mtp-ud-q4-k-xl
+    launch: strata-docker
+    device: halo
+    benchmark: halo-arena-v2
+  qwen3.6-35b-a3b-ud-q4-k-xl-llamacpp:
+    description: llama.cpp HIP serving the same Qwen3.6-35B-A3B UD-Q4_K_XL (MTP) file
+    model: qwen3.6-35b-a3b-mtp-ud-q4-k-xl
+    launch: {ref: llamacpp-hip, defaults: {ctx: 131072}}
+    device: halo
+    benchmark: halo-arena-v2
+    by_device:
+      r9700: {launch: {ref: r9700-llamacpp-hip-2611, defaults: {ctx: 131072}}}
+      w7900: {launch: {ref: w7900-llamacpp-hip-2611, defaults: {ctx: 131072}}}

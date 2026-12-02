@@ -37,6 +37,17 @@ from typing import Any
 
 
 _PROMPT_CACHE: dict[tuple[str, str, int, str], str] = {}
+# Client settings: "completions" (POST /v1/completions with a raw prompt) for llama.cpp and vLLM;
+# "chat" (POST /v1/chat/completions, one user message) for servers without the completions
+# endpoint, such as Strata. An API key, when set, is sent as a Bearer token on every request.
+_CLIENT: dict[str, Any] = {"api": "completions", "api_key": None}
+
+
+def _headers() -> dict[str, str]:
+    h = {"Content-Type": "application/json"}
+    if _CLIENT.get("api_key"):
+        h["Authorization"] = f"Bearer {_CLIENT['api_key']}"
+    return h
 BENCHMARK_METHODOLOGY = {
     "version": 2,
     "prompt_policy": "server-tokenized-distinct-prefix",
@@ -67,7 +78,7 @@ def _token_count(base_url: str, model: str, prompt: str) -> int | None:
     req = urllib.request.Request(
         base_url.rstrip("/") + "/tokenize",
         data=body,
-        headers={"Content-Type": "application/json"},
+        headers=_headers(),
     )
     try:
         with urllib.request.urlopen(req, timeout=120) as resp:
@@ -154,19 +165,24 @@ def _post_stream_text(base_url: str, model: str, prompt: str, max_tokens: int):
     prompt_tokens: the server's reported prompt_tokens when available.
     These definitions match reproduce/bench_stream.py so results are comparable.
     """
-    body = json.dumps({
+    chat = _CLIENT.get("api") == "chat"
+    payload_in: dict[str, Any] = {
         "model": model,
-        "prompt": prompt,
         "max_tokens": max_tokens,
         "stream": True,
         "temperature": 0.0,
         "ignore_eos": True,                          # force exactly max_tokens of decode
         "stream_options": {"include_usage": True},   # get exact completion_tokens
-    }).encode()
+    }
+    if chat:
+        payload_in["messages"] = [{"role": "user", "content": prompt}]
+    else:
+        payload_in["prompt"] = prompt
+    body = json.dumps(payload_in).encode()
     req = urllib.request.Request(
-        base_url.rstrip("/") + "/v1/completions",
+        base_url.rstrip("/") + ("/v1/chat/completions" if chat else "/v1/completions"),
         data=body,
-        headers={"Content-Type": "application/json"},
+        headers=_headers(),
     )
     t0 = time.perf_counter()
     t_first = None
@@ -186,7 +202,10 @@ def _post_stream_text(base_url: str, model: str, prompt: str, max_tokens: int):
             except ValueError:
                 continue
             choices = chunk.get("choices") or []
-            if choices and choices[0].get("text"):
+            delta = (choices[0].get("delta") or {}) if choices else {}
+            piece = (choices[0].get("text") if choices else None) or delta.get("content") \
+                or delta.get("reasoning_content") or delta.get("reasoning")
+            if piece:
                 now = time.perf_counter()
                 if t_first is None:
                     t_first = now
@@ -358,7 +377,7 @@ def run_profile(base_url: str, model: str, profile: dict[str, Any], max_context:
     return {
         "profile": (profile.get("metadata") or {}).get("name", "unknown"),
         "framework": profile.get("framework", "halo-arena"),
-        "methodology": BENCHMARK_METHODOLOGY,
+        "methodology": {**BENCHMARK_METHODOLOGY, "api": _CLIENT.get("api", "completions")},
         "measurements": measurements,
         "failed_points": failed_points,
         "skipped_points": skipped_points,
@@ -373,9 +392,17 @@ def main() -> int:
     ap.add_argument("--profile", required=True, help="benchmark profile YAML")
     ap.add_argument("--out", help="output JSON path (default: stdout)")
     ap.add_argument("--meta", help="extra JSON merged into the result (recipe/gpu info)")
+    ap.add_argument("--api", choices=("completions", "chat"), default="completions",
+                    help="completions: POST /v1/completions; chat: POST /v1/chat/completions")
+    ap.add_argument("--api-key-env", default=None,
+                    help="name of an environment variable holding the server's API key (sent as Bearer)")
     ap.add_argument("--max-context", type=int,
                     help="Skip profile points whose depth+pp+tg+cushion exceeds this context limit")
     args = ap.parse_args()
+    _CLIENT["api"] = args.api
+    if args.api_key_env:
+        import os
+        _CLIENT["api_key"] = os.environ.get(args.api_key_env) or None
 
     import yaml
     profile = yaml.safe_load(Path(args.profile).read_text())

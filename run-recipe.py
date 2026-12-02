@@ -56,6 +56,7 @@ _ENGINE_ALIASES = {
     "vllm": "vllm",
     "vllm-main": "vllm-main",
     "llamacpp": "llamacpp",
+    "strata": "strata",
 }
 
 
@@ -87,7 +88,7 @@ def _docker(*args: str) -> list[str]:
 def _engine_of(recipe, container):
     """Logical engine for a recipe: explicit `runtime`, else its container name."""
     rt = str(recipe.get("runtime") or "").strip().lower()
-    if rt in ("vllm", "vllm-main", "llamacpp"):
+    if rt in ("vllm", "vllm-main", "llamacpp", "strata"):
         return rt
     base = container.split("/")[-1].split(":")[0]  # strip registry path + tag
     if base in _ENGINE_ALIASES:
@@ -96,6 +97,8 @@ def _engine_of(recipe, container):
         return "vllm"
     if "llamacpp" in base or "llama-cpp" in base:
         return "llamacpp"
+    if "strata" in base:
+        return "strata"
     return None
 
 
@@ -767,7 +770,9 @@ def main() -> int:
     # Own the container name so teardown removes the exact container we launched
     # (and distinct recipes don't collide on a shared default name).
     container_name = os.environ.get("CONTAINER") or f"radeonrun_{args.recipe}"
-    full = f'CONTAINER={container_name} IMAGE={container} {launch} --solo -p {port}:{port} exec {inner}'
+    docker_args = (recipe.get("_launch") or {}).get("docker_args") or recipe.get("docker_args") or []
+    extra = f"DOCKER_EXTRA_ARGS={shlex.quote(' '.join(str(a) for a in docker_args))} " if docker_args else ""
+    full = f'{extra}CONTAINER={container_name} IMAGE={container} {launch} --solo -p {port}:{port} exec {inner}'
 
     if args.hf_token:
         os.environ["HF_TOKEN"] = args.hf_token
@@ -872,18 +877,27 @@ def _benchmark(recipe: dict, serve_cmd: str, args, container: str,
     port = int(port or args.port or (recipe.get("defaults") or {}).get("port", 8000))
     base_url = args.base_url if args.base_url != "http://localhost:8000" else f"http://localhost:{port}"
 
+    # Client settings from the launch spec: `client: {api: chat, api_key: ...}` for servers that
+    # only speak chat completions or always require a key (Strata's container does both).
+    client = recipe.get("client") or (recipe.get("_launch") or {}).get("client") or {}
+    api = str(client.get("api") or "completions")
+    api_key = str(client.get("api_key") or "") or None
+    ready_timeout = int(client.get("ready_timeout_s") or 1800)
+    auth = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+
     _free_page_cache(args.device)
     print(f"[benchmark] starting server: {recipe.get('name', args.recipe)}")
     server = subprocess.Popen(serve_cmd, shell=True)
     try:
-        # Wait for /v1/models to come up (up to ~30 min for large BF16 GGUFs).
+        # Wait for /v1/models to come up (up to ~30 min for large BF16 GGUFs by default).
         ready = False
-        for _ in range(1800):
+        for _ in range(ready_timeout):
             if server.poll() is not None:
                 print("[benchmark] server exited before becoming ready")
                 return 1
             try:
-                with urllib.request.urlopen(base_url.rstrip('/') + "/v1/models", timeout=3):
+                req = urllib.request.Request(base_url.rstrip('/') + "/v1/models", headers=auth)
+                with urllib.request.urlopen(req, timeout=3):
                     ready = True
                     break
             except Exception:  # noqa: BLE001
@@ -928,7 +942,13 @@ def _benchmark(recipe: dict, serve_cmd: str, args, container: str,
         ]
         if max_context is not None:
             bench_cmd.extend(["--max-context", str(max_context)])
-        rc = subprocess.call(bench_cmd)
+        bench_env = dict(os.environ)
+        if api != "completions":
+            bench_cmd.extend(["--api", api])
+        if api_key:
+            bench_env["RADEONRUN_BENCH_API_KEY"] = api_key
+            bench_cmd.extend(["--api-key-env", "RADEONRUN_BENCH_API_KEY"])
+        rc = subprocess.call(bench_cmd, env=bench_env)
         if rc != 0:
             return rc
         try:

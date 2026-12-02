@@ -555,3 +555,31 @@ launches:
     command: >-
       llama-server -m {model.path} -ngl 999 -fa off --load-mode none --host {host} --port {port} -c {ctx} -np {nseq}
       --cache-ram 0
+
+  # Strata (github.com/Niko1221/Strata): its own engine; the published ROCm images bundle the HIP
+  # runtime, so the host only needs the amdgpu driver. The image entrypoint reads its settings from
+  # environment variables and always requires an API key; the server speaks chat completions only
+  # (no /v1/completions or /tokenize), so the client uses `api: chat` with the key below. The key
+  # lives only for the benchmark container. Images pinned to 0.2.22 (the newest ROCm images on
+  # 2026-12-02); Strata ships almost daily, so bump the pins together.
+  strata-docker:
+    runtime: strata
+    backend: ROCm/HIP (Strata engine)
+    container: strata
+    image:
+      by_device:
+        halo: {ref: "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"}
+        r9700: {ref: "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"}
+        w7900: {ref: "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec"}
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 8}
+    env: {}
+    client: {api: chat, api_key: radeonrun-local-bench, ready_timeout_s: 7200}
+    # As in Strata's docs/DOCKER.md: pinned host memory for the experts kept in RAM.
+    docker_args: ["--ulimit", "memlock=-1:-1", "--shm-size", "2g"]
+    mods: []
+    command: >-
+      env MODEL_PATH={model.path} FAMILY={model.strata.family} MODEL={model.strata.model}
+      PORT={port} CONTEXT={ctx} PARALLEL={nseq} API_KEY=radeonrun-local-bench VISION=off TUNE=quick
+      /opt/strata/entrypoint.sh run

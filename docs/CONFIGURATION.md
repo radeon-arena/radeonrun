@@ -121,6 +121,30 @@ loaded. Runtime placeholders such as `{port}`, `{nseq}` and `{ctx}` are resolved
 later after CLI overrides and benchmark context limits have been applied.
 The final rendered command—not only the template—is saved in new result files.
 
+## Client settings and extra container options
+
+Most runtimes (llama.cpp, vLLM) are benchmarked through `POST /v1/completions` with no key. A launch
+can change that with `client`, and pass extra `docker run` options with `docker_args`:
+
+```yaml
+strata-docker:
+  runtime: strata
+  client: {api: chat, api_key: radeonrun-local-bench, ready_timeout_s: 7200}
+  docker_args: ["--ulimit", "memlock=-1:-1", "--shm-size", "2g"]
+```
+
+- `client.api: chat` sends each request to `POST /v1/chat/completions` as one user message (the
+  prompt text is the same; the chat template adds a few prompt tokens, and decode tokens include
+  reasoning tokens). The result records it in `methodology.api`.
+- `client.api_key` is sent as `Authorization: Bearer` on the readiness check and every request.
+- `client.ready_timeout_s` raises the default 30-minute wait for `/v1/models` (Strata prepares and
+  tunes on its first start).
+- Strata ([github.com/Niko1221/Strata](https://github.com/Niko1221/Strata)) runs from its own
+  digest-pinned ROCm images (`ghcr.io/niko1221/strata:<version>-rocm-gfx1151|gfx120x|gfx110x`),
+  configured by environment variables and started with `/opt/strata/entrypoint.sh run`; it has no
+  `/v1/completions` or `/tokenize`, so prompts are sized by the built-in estimate and prompt tokens
+  come from the server's usage report.
+
 ## Device and result keys
 
 The CLI device IDs and result directories intentionally differ for Halo:

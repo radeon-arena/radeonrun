@@ -41,6 +41,7 @@ _ENGINE_ALIASES = {
     "vllm": "vllm",
     "vllm-main": "vllm-main",
     "llamacpp": "llamacpp",
+    "strata": "strata",
 }
 
 
@@ -167,6 +168,8 @@ def _runtime_of(config: Mapping[str, Any]) -> str:
         return "vllm-main"
     if "vllm" in base:
         return "vllm"
+    if "strata" in base:
+        return "strata"
     if "llamacpp" in base or "llama-cpp" in base:
         return "llamacpp"
     return raw or "vllm"
