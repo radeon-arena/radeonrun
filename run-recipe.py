@@ -270,8 +270,10 @@ def _fetch_plan(recipe: dict):
     files = list(((recipe.get("_model") or {}).get("files")) or [])
     if files:
         # A model directory made of several named repo files (e.g. a Strata pack plus its
-        # Engram file): fetch exactly those into the directory.
-        return (source, files, host_path, revision)
+        # Engram file, or a .strata pack plus its tokenizer files): fetch exactly those into the
+        # directory (the model's own folder when `path` names one file).
+        dest = host_path.parent if model.endswith((".gguf", ".strata")) else host_path
+        return (source, files, dest, revision)
     if model.endswith((".gguf", ".strata")):
         include, dest_dir = _gguf_fetch_shape(host_path)
         return (source, include, dest_dir, revision)

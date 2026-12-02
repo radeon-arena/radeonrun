@@ -272,6 +272,7 @@ models:
     source: strata-engine/Inkling-2-Mini-Strata
     served_name: strata-bench
     quantization: "SQ-10"
+    files: [Inkling-2-Mini-SQ-10.strata, tokenizer.json, chat_template.jinja]
     strata: {family: inkling-2-mini, model: SQ-10, path: /models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata}
     cleanup: true
   inkling-2-mini-sq-15:
@@ -279,6 +280,7 @@ models:
     source: strata-engine/Inkling-2-Mini-Strata
     served_name: strata-bench
     quantization: "SQ-15"
+    files: [Inkling-2-Mini-SQ-15.strata, tokenizer.json, chat_template.jinja]
     strata: {family: inkling-2-mini, model: SQ-15, path: /models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-15.strata}
     cleanup: true
   inkling-2-mini-sq-20:
@@ -286,6 +288,7 @@ models:
     source: strata-engine/Inkling-2-Mini-Strata
     served_name: strata-bench
     quantization: "SQ-20"
+    files: [Inkling-2-Mini-SQ-20.strata, tokenizer.json, chat_template.jinja]
     strata: {family: inkling-2-mini, model: SQ-20, path: /models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-20.strata}
     cleanup: true
   inkling-2-mini-sqv2-20:
@@ -293,6 +296,7 @@ models:
     source: strata-engine/Inkling-2-Mini-Strata
     served_name: strata-bench
     quantization: "SQv2-20"
+    files: [Inkling-2-Mini-SQv2-20.strata, tokenizer.json, chat_template.jinja]
     strata: {family: inkling-2-mini, model: SQv2-20, path: /models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQv2-20.strata}
     cleanup: true
   inkling-2-mini-gsq-rco-iq3-s:

@@ -67,8 +67,11 @@ def ornith(q):
 
 def inkling_sq(q):
     p = f"/models/Inkling-2-Mini-Strata/Inkling-2-Mini-{q}.strata"
+    # Strata builds the tokenizer from the companion files next to the pack; without them it
+    # fetches them at start, which fails on hosts that cannot reach huggingface.co.
     return dict(slug=f"inkling-2-mini-{q.lower()}", name="Inkling-2-Mini", quant=q,
                 source="strata-engine/Inkling-2-Mini-Strata", path=p,
+                files=[f"Inkling-2-Mini-{q}.strata", "tokenizer.json", "chat_template.jinja"],
                 strata=dict(family="inkling-2-mini", model=q, path=p))
 
 
