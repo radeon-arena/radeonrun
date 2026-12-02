@@ -223,7 +223,9 @@ effective image is not pinned with `@sha256:`. Models are retained under
 not downloaded/compiled again for every run (a runner can move this with
 `RADEONRUN_MODELS_DIR` in its `.env`). When that disk has under 160 GB free, the job
 first removes the least recently used model folders in this directory, and nothing
-else, until 160 GB is free. The runner user may lack direct
+else, until 160 GB is free. On every host, `run-recipe.py` first asks `hf download --dry-run` how
+much the model download needs; if that plus 20 GB is more than the free space it exits with
+code 75 and the job ends as not run, so a shared disk is never filled. The runner user may lack direct
 Docker socket access; scripts automatically fall back to `sudo -n docker`, or
 accept an explicit `RADEONRUN_DOCKER` command.
 

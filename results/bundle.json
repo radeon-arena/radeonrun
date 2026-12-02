@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-02T21:25:05.647524+00:00",
+  "generated_at": "2026-12-02T21:47:48.995044+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "ab739381545747647695bdf2adc5eb6c3b42216d",
-  "short_commit": "ab73938",
+  "commit": "dc7a7e40fd794de79168cdeabaa0736502aea130",
+  "short_commit": "dc7a7e4",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -72295,14 +72295,14 @@
           },
           "measurements": [
             {
-              "decode_toks_per_s": 63.64,
-              "decode_toks_per_s_per_req": 89.04,
-              "prefill_toks_per_s": 894.6,
-              "prompt_tokens": 641,
-              "prompt_tokens_min": 641,
-              "prompt_tokens_max": 641,
-              "ttft_ms": 583.55,
-              "tpot_ms": 11.23,
+              "decode_toks_per_s": 61.68,
+              "decode_toks_per_s_per_req": 84.89,
+              "prefill_toks_per_s": 904.31,
+              "prompt_tokens": 640,
+              "prompt_tokens_min": 640,
+              "prompt_tokens_max": 640,
+              "ttft_ms": 577.96,
+              "tpot_ms": 11.78,
               "requests_ok": 1,
               "requests_total": 1,
               "depth": 0,
@@ -72311,14 +72311,14 @@
               "tg": 128
             },
             {
-              "decode_toks_per_s": 61.38,
-              "decode_toks_per_s_per_req": 85.61,
-              "prefill_toks_per_s": 312.45,
+              "decode_toks_per_s": 60.69,
+              "decode_toks_per_s_per_req": 83.53,
+              "prefill_toks_per_s": 311.43,
               "prompt_tokens": 640.5,
               "prompt_tokens_min": 639,
               "prompt_tokens_max": 642,
-              "ttft_ms": 3733.41,
-              "tpot_ms": 11.7,
+              "ttft_ms": 3803.79,
+              "tpot_ms": 11.99,
               "requests_ok": 4,
               "requests_total": 4,
               "depth": 0,
@@ -72327,14 +72327,14 @@
               "tg": 128
             },
             {
-              "decode_toks_per_s": 61.68,
-              "decode_toks_per_s_per_req": 86.03,
-              "prefill_toks_per_s": 98.51,
+              "decode_toks_per_s": 61.28,
+              "decode_toks_per_s_per_req": 85.0,
+              "prefill_toks_per_s": 86.72,
               "prompt_tokens": 640.25,
               "prompt_tokens_min": 639,
               "prompt_tokens_max": 642,
-              "ttft_ms": 16225.69,
-              "tpot_ms": 11.66,
+              "ttft_ms": 16309.42,
+              "tpot_ms": 11.78,
               "requests_ok": 16,
               "requests_total": 16,
               "depth": 0,
@@ -72343,14 +72343,14 @@
               "tg": 128
             },
             {
-              "decode_toks_per_s": 61.85,
-              "decode_toks_per_s_per_req": 85.86,
-              "prefill_toks_per_s": 50.63,
-              "prompt_tokens": 639.41,
+              "decode_toks_per_s": 61.82,
+              "decode_toks_per_s_per_req": 86.05,
+              "prefill_toks_per_s": 46.43,
+              "prompt_tokens": 639.53,
               "prompt_tokens_min": 636,
               "prompt_tokens_max": 642,
-              "ttft_ms": 32637.78,
-              "tpot_ms": 11.7,
+              "ttft_ms": 32801.8,
+              "tpot_ms": 11.66,
               "requests_ok": 32,
               "requests_total": 32,
               "depth": 0,
@@ -72497,7 +72497,7 @@
             "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
             "served_by": "remote"
           },
-          "generated_at": "2026-12-02T09:33:24Z"
+          "generated_at": "2026-12-02T21:28:38Z"
         },
         "device": {
           "spec_version": "1",

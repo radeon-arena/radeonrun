@@ -214,6 +214,10 @@ jobs:
           if [ "$watch_rc" -eq 3 ]; then
             skip "another process used our card during the run; result discarded"
           fi
+          # 75: the model does not fit on this host's disk (run-recipe.py checks before downloading).
+          if [ "$rc" -eq 75 ]; then
+            skip "not enough free disk on this host for the model download"
+          fi
           if [ "$rc" -ne 0 ]; then exit "$rc"; fi
           echo "published=true" >> "$GITHUB_OUTPUT"
 

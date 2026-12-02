@@ -395,6 +395,10 @@ def ensure_image(container: str, recipe: dict, device: str,
     return subprocess.call(cmd)
 
 
+# Exit code for "the model does not fit on this disk"; the workflow reports it as not run.
+EXIT_NO_DISK = 75
+
+
 def setup_model(recipe: dict, force: bool = False) -> int:
     """Stage a recipe's model from its HF `source` into the host MODELS_DIR.
 
@@ -442,6 +446,21 @@ def setup_model(recipe: dict, force: bool = False) -> int:
     if revision:
         cmd += ["--revision", revision]
     env = dict(os.environ)
+    # Refuse to start a download that cannot fit: on shared hosts a full disk breaks every
+    # other user too. `hf download --dry-run` prints "... totalling 14.3G."; keep 20 GB spare.
+    try:
+        dry = subprocess.run(cmd + ["--dry-run"], env=env, capture_output=True, text=True, timeout=300)
+        m = re.search(r"totalling ([0-9.]+)\s*([KMGT]?)B?", (dry.stdout or "") + (dry.stderr or ""))
+        if m:
+            need = float(m.group(1)) * {"": 1e-9, "K": 1e-6, "M": 1e-3, "G": 1.0, "T": 1e3}[m.group(2)]
+            free = _sh.disk_usage(dest_dir).free / 1e9
+            print(f"[setup] download needs {need:.1f} GB, {free:.0f} GB free")
+            if need + 20 > free:
+                print(f"[setup] not enough disk: need {need:.1f} GB + 20 GB spare, {free:.0f} GB free",
+                      file=sys.stderr)
+                return EXIT_NO_DISK
+    except (OSError, subprocess.SubprocessError, NameError):
+        pass
     print(f"[setup] {' '.join(cmd)}")
     rc = subprocess.call(cmd, env=env)
     if rc != 0:
