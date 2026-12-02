@@ -90,6 +90,13 @@ jobs:
         run: |
           docker_cmd=(docker)
           docker info >/dev/null 2>&1 || docker_cmd=(sudo -n docker)
+          # A cancelled job does not stop its server container; remove leftovers of earlier
+          # RadeonRun jobs on this runner (named radeonrun_<recipe>) before measuring anything.
+          leftovers="$("${docker_cmd[@]}" ps -a --filter 'name=^/radeonrun_' --format '{{.Names}}' || true)"
+          if [ -n "$leftovers" ]; then
+            echo "removing leftover RadeonRun containers: $leftovers"
+            "${docker_cmd[@]}" rm -f $leftovers || true
+          fi
           echo "== before"; df -h / "$HOME" "${RUNNER_TEMP}" 2>/dev/null | sort -u
           "${docker_cmd[@]}" system df || true
           du -xsh "$HOME"/.cache/huggingface "$HOME"/radeonrun-models-* "${RUNNER_TEMP}"/models 2>/dev/null || true
@@ -143,7 +150,9 @@ jobs:
           pin=()
           if [ "$device" = "r9700" ] || [ "$device" = "w7900" ]; then
             need="$(python3 -c 'import sys; from radeonrun_config import load_run_config; c = load_run_config(sys.argv[1]); print(int(((c.get("_launch") or {}).get("topology") or {}).get("gpu_count") or 1))' "${{ inputs.recipe }}")"
-            gpus="$(python3 scripts/check_gpu_idle.py --pick "$need" --max-use 10 --max-vram 5 | tail -n 1)"
+            # No pipe here: a failed pick must abort the job (bash -e).
+            gpus="$(python3 scripts/check_gpu_idle.py --pick "$need" --max-use 10 --max-vram 5)"
+            test -n "$gpus"
             pin=(--visible-devices "$gpus")
           fi
           mkdir -p "$MODELS_DIR" results
@@ -183,6 +192,13 @@ jobs:
             echo "::error::another process used the GPU during the run; result not published"
             exit 1
           fi
+
+      - name: Stop the server container (also when the job is cancelled)
+        if: always()
+        run: |
+          docker_cmd=(docker)
+          docker info >/dev/null 2>&1 || docker_cmd=(sudo -n docker)
+          "${docker_cmd[@]}" rm -f "radeonrun_${{ inputs.recipe }}" >/dev/null 2>&1 || true
 
       - name: Commit reproduced result and bundle
         env:

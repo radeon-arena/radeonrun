@@ -35,7 +35,7 @@ def smi() -> subprocess.CompletedProcess:
     )
 
 
-def kfd_held(min_mib: int = 256) -> dict[int, int]:
+def kfd_held(min_mib: int = 1024) -> dict[int, int]:
     """GPU index -> MiB held by processes, from /sys/class/kfd (sees every user's processes).
 
     GPU indices follow the order of the KFD topology nodes that have a gpu_id, as rocm-smi does.
