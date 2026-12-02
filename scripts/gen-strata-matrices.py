@@ -36,6 +36,29 @@ def unsloth38(q, shards):
                 strata=dict(family="unsloth", model=q, path=d))
 
 
+# Unsloth's "Dynamic v3.1" sets (re-published 2026-11-04). Strata pins them at their own commit,
+# not the HF_REVISIONS one; the v3.1 UD-IQ4_XS reuses the old file names, so all v3.1 sets live
+# in their own folder.
+UNSLOTH_V31_REVISION = "d96201194f103c906994f283f504209dc8d2a10c"
+
+
+def unsloth38_v31(q, shards, model=None):
+    model = model or q
+    d = f"/models/Qwen3.8-Flash-Next-v31/{q}"
+    return dict(slug=f"qwen3.8-flash-next-{model.lower().replace('_', '-')}", name="Qwen3.8-Flash-Next",
+                quant=f"{q} (Unsloth Dynamic v3.1)", source="unsloth/Qwen3.8-Flash-Next-GGUF",
+                revision=UNSLOTH_V31_REVISION,
+                path=f"{d}/Qwen3.8-Flash-Next-{q}-00001-of-{shards:05d}.gguf",
+                strata=dict(family="unsloth", model=model, path=d))
+
+
+def inkling_gguf(q):
+    p = f"/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-{q}.gguf"
+    return dict(slug=f"inkling-2-mini-{q.lower().replace('_', '-')}", name="Inkling-2-Mini", quant=q,
+                source="unsloth/Inkling-2-Mini-GGUF", path=p,
+                strata=dict(family="inkling-2-mini", model=q, path=p))
+
+
 def swift(q):
     d = f"/models/Swift-1.5-Qwen3.8-Flash-Next-{q}"
     return dict(slug=f"swift-1.5-qwen3.8-flash-next-{q.lower().replace('_', '-')}", name="Swift 1.5 (Qwen3.8-Flash-Next)",
@@ -98,11 +121,19 @@ RUNS = [
           path="/models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf",
           strata=dict(family="coder", model="IQ1_M", path="/models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M")), [H, R, W], []),
     # Qwen3.8-Flash-Next, Unsloth (all experts in RAM: 72 / 88 / 108 / 118 / 136 GB)
-    (unsloth38("UD-IQ4_XS", 4), [H, R, W], [H, R, W]),
+    (unsloth38("UD-IQ4_XS", 3), [H, R, W], [H, R, W]),  # the pinned (pre-v3.1) file: three shards
     (unsloth38("UD-Q4_K_XL", 4), [H, R, W], [R, W]),  # llama.cpp on halo already on the board
     (unsloth38("UD-Q5_K_XL", 6), [H, R, W], [R, W]),
     (unsloth38("UD-Q6_K_XL", 6), [R, W], [R, W]),
     (unsloth38("Q8_0", 6), [R, W], [R, W]),
+    # Unsloth Dynamic v3.1 sets (Strata 0.2.22 offers all of them; NVFP4 sets are NVIDIA-only)
+    (unsloth38_v31("UD-IQ1_M", 3), [H, R, W], [H, R, W]),
+    (unsloth38_v31("UD-Q2_0", 3), [H, R, W], [H, R, W]),
+    (unsloth38_v31("UD-IQ2_XS", 3), [H, R, W], [H, R, W]),
+    (unsloth38_v31("UD-Q2_K_XL", 4), [H, R, W], [H, R, W]),
+    (unsloth38_v31("UD-IQ3_XXS", 4), [H, R, W], [H, R, W]),
+    (unsloth38_v31("UD-Q3_K_XL", 4), [H, R, W], [H, R, W]),
+    (unsloth38_v31("UD-IQ4_XS", 4, model="UD-IQ4_XS-v31"), [H, R, W], [H, R, W]),
     # Swift 1.5 fine-tune, Gyro trellis packs (AMD experimental in Strata)
     (swift("Q2_0"), [H, R, W], []),
     (swift("IQ2_XS"), [H, R, W], []),
@@ -122,10 +153,17 @@ RUNS = [
     # SQv2-20 is on the Hugging Face repo but not a size Strata 0.2.22 knows ("no model called 'SQv2-20'").
     # Strata 0.2.22 has no Inkling-2-Mini GSQ-RCO IQ3_S size ("It offers: SQ-20, SQ-15, SQ-10,
     # UD-..."), so that ISTA-DASLab file is not benchmarked.
-    (dict(slug="inkling-2-mini-ud-q4-k-xl", name="Inkling-2-Mini", quant="UD-Q4_K_XL",
-          source="unsloth/Inkling-2-Mini-GGUF", path="/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf",
-          strata=dict(family="inkling-2-mini", model="UD-Q4_K_XL",
-                      path="/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf")), [H, R, W], []),
+    # Inkling-2-Mini Unsloth GGUFs: every size Strata offers (Strata only, as before)
+    (inkling_gguf("UD-Q8_K_XL"), [H, R, W], []),
+    (inkling_gguf("UD-Q4_K_XL"), [H, R, W], []),
+    (inkling_gguf("UD-Q4_K_M"), [H, R, W], []),
+    (inkling_gguf("UD-IQ4_XS"), [H, R, W], []),
+    (inkling_gguf("UD-Q3_K_XL"), [H, R, W], []),
+    (inkling_gguf("UD-IQ3_XXS"), [H, R, W], []),
+    (inkling_gguf("UD-Q2_K_XL"), [H, R, W], []),
+    (inkling_gguf("UD-IQ2_XXS"), [H, R, W], []),
+    (inkling_gguf("UD-IQ1_M"), [H, R, W], []),
+    (inkling_gguf("UD-IQ1_S"), [H, R, W], []),
     # Tencent Hy4-Flash: Strata only (64 / 96 / 128 GB of RAM plus the Engram shard)
     (hy4("SQ-64"), [H, R, W], []),
     (hy4("SQ-96"), [H, R, W], []),
@@ -173,8 +211,9 @@ def models_block() -> str:
         out.append(f"  {m['slug']}:\n")
         out.append(f"    path: {m['path']}\n    source: {m['source']}\n    served_name: strata-bench\n")
         out.append(f"    quantization: {yaml_str(m['quant'])}\n")
-        if m["source"] in HF_REVISIONS:
-            out.append(f"    revision: {HF_REVISIONS[m['source']]}\n")
+        rev = m.get("revision") or HF_REVISIONS.get(m["source"])
+        if rev:
+            out.append(f"    revision: {rev}\n")
         if m.get("files"):
             out.append(f"    files: [{', '.join(m['files'])}]\n")
         out.append(f"    strata: {{family: {st['family']}, model: {st['model']}, path: {st['path']}}}\n")

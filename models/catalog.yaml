@@ -147,7 +147,7 @@ models:
     strata: {family: coder, model: IQ1_M, path: /models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M}
     cleanup: true
   qwen3.8-flash-next-ud-iq4-xs:
-    path: /models/Qwen3.8-Flash-Next/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf
+    path: /models/Qwen3.8-Flash-Next/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf
     source: unsloth/Qwen3.8-Flash-Next-GGUF
     served_name: strata-bench
     quantization: "UD-IQ4_XS"
@@ -185,6 +185,62 @@ models:
     quantization: "Q8_0"
     revision: 38bb39ee97821de2c9009abb7e93950eec396e66
     strata: {family: unsloth, model: Q8_0, path: /models/Qwen3.8-Flash-Next/Q8_0}
+    cleanup: true
+  qwen3.8-flash-next-ud-iq1-m:
+    path: /models/Qwen3.8-Flash-Next-v31/UD-IQ1_M/Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf
+    source: unsloth/Qwen3.8-Flash-Next-GGUF
+    served_name: strata-bench
+    quantization: "UD-IQ1_M (Unsloth Dynamic v3.1)"
+    revision: d96201194f103c906994f283f504209dc8d2a10c
+    strata: {family: unsloth, model: UD-IQ1_M, path: /models/Qwen3.8-Flash-Next-v31/UD-IQ1_M}
+    cleanup: true
+  qwen3.8-flash-next-ud-q2-0:
+    path: /models/Qwen3.8-Flash-Next-v31/UD-Q2_0/Qwen3.8-Flash-Next-UD-Q2_0-00001-of-00003.gguf
+    source: unsloth/Qwen3.8-Flash-Next-GGUF
+    served_name: strata-bench
+    quantization: "UD-Q2_0 (Unsloth Dynamic v3.1)"
+    revision: d96201194f103c906994f283f504209dc8d2a10c
+    strata: {family: unsloth, model: UD-Q2_0, path: /models/Qwen3.8-Flash-Next-v31/UD-Q2_0}
+    cleanup: true
+  qwen3.8-flash-next-ud-iq2-xs:
+    path: /models/Qwen3.8-Flash-Next-v31/UD-IQ2_XS/Qwen3.8-Flash-Next-UD-IQ2_XS-00001-of-00003.gguf
+    source: unsloth/Qwen3.8-Flash-Next-GGUF
+    served_name: strata-bench
+    quantization: "UD-IQ2_XS (Unsloth Dynamic v3.1)"
+    revision: d96201194f103c906994f283f504209dc8d2a10c
+    strata: {family: unsloth, model: UD-IQ2_XS, path: /models/Qwen3.8-Flash-Next-v31/UD-IQ2_XS}
+    cleanup: true
+  qwen3.8-flash-next-ud-q2-k-xl:
+    path: /models/Qwen3.8-Flash-Next-v31/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf
+    source: unsloth/Qwen3.8-Flash-Next-GGUF
+    served_name: strata-bench
+    quantization: "UD-Q2_K_XL (Unsloth Dynamic v3.1)"
+    revision: d96201194f103c906994f283f504209dc8d2a10c
+    strata: {family: unsloth, model: UD-Q2_K_XL, path: /models/Qwen3.8-Flash-Next-v31/UD-Q2_K_XL}
+    cleanup: true
+  qwen3.8-flash-next-ud-iq3-xxs:
+    path: /models/Qwen3.8-Flash-Next-v31/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf
+    source: unsloth/Qwen3.8-Flash-Next-GGUF
+    served_name: strata-bench
+    quantization: "UD-IQ3_XXS (Unsloth Dynamic v3.1)"
+    revision: d96201194f103c906994f283f504209dc8d2a10c
+    strata: {family: unsloth, model: UD-IQ3_XXS, path: /models/Qwen3.8-Flash-Next-v31/UD-IQ3_XXS}
+    cleanup: true
+  qwen3.8-flash-next-ud-q3-k-xl:
+    path: /models/Qwen3.8-Flash-Next-v31/UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf
+    source: unsloth/Qwen3.8-Flash-Next-GGUF
+    served_name: strata-bench
+    quantization: "UD-Q3_K_XL (Unsloth Dynamic v3.1)"
+    revision: d96201194f103c906994f283f504209dc8d2a10c
+    strata: {family: unsloth, model: UD-Q3_K_XL, path: /models/Qwen3.8-Flash-Next-v31/UD-Q3_K_XL}
+    cleanup: true
+  qwen3.8-flash-next-ud-iq4-xs-v31:
+    path: /models/Qwen3.8-Flash-Next-v31/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf
+    source: unsloth/Qwen3.8-Flash-Next-GGUF
+    served_name: strata-bench
+    quantization: "UD-IQ4_XS (Unsloth Dynamic v3.1)"
+    revision: d96201194f103c906994f283f504209dc8d2a10c
+    strata: {family: unsloth, model: UD-IQ4_XS-v31, path: /models/Qwen3.8-Flash-Next-v31/UD-IQ4_XS}
     cleanup: true
   swift-1.5-qwen3.8-flash-next-q2-0:
     path: /models/Swift-1.5-Qwen3.8-Flash-Next-Q2_0/Swift-Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf
@@ -273,12 +329,75 @@ models:
     files: [Inkling-2-Mini-SQ-20.strata, tokenizer.json, chat_template.jinja]
     strata: {family: inkling-2-mini, model: SQ-20, path: /models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-20.strata}
     cleanup: true
+  inkling-2-mini-ud-q8-k-xl:
+    path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q8_K_XL.gguf
+    source: unsloth/Inkling-2-Mini-GGUF
+    served_name: strata-bench
+    quantization: "UD-Q8_K_XL"
+    strata: {family: inkling-2-mini, model: UD-Q8_K_XL, path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q8_K_XL.gguf}
+    cleanup: true
   inkling-2-mini-ud-q4-k-xl:
     path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf
     source: unsloth/Inkling-2-Mini-GGUF
     served_name: strata-bench
     quantization: "UD-Q4_K_XL"
     strata: {family: inkling-2-mini, model: UD-Q4_K_XL, path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf}
+    cleanup: true
+  inkling-2-mini-ud-q4-k-m:
+    path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_M.gguf
+    source: unsloth/Inkling-2-Mini-GGUF
+    served_name: strata-bench
+    quantization: "UD-Q4_K_M"
+    strata: {family: inkling-2-mini, model: UD-Q4_K_M, path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_M.gguf}
+    cleanup: true
+  inkling-2-mini-ud-iq4-xs:
+    path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ4_XS.gguf
+    source: unsloth/Inkling-2-Mini-GGUF
+    served_name: strata-bench
+    quantization: "UD-IQ4_XS"
+    strata: {family: inkling-2-mini, model: UD-IQ4_XS, path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ4_XS.gguf}
+    cleanup: true
+  inkling-2-mini-ud-q3-k-xl:
+    path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q3_K_XL.gguf
+    source: unsloth/Inkling-2-Mini-GGUF
+    served_name: strata-bench
+    quantization: "UD-Q3_K_XL"
+    strata: {family: inkling-2-mini, model: UD-Q3_K_XL, path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q3_K_XL.gguf}
+    cleanup: true
+  inkling-2-mini-ud-iq3-xxs:
+    path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ3_XXS.gguf
+    source: unsloth/Inkling-2-Mini-GGUF
+    served_name: strata-bench
+    quantization: "UD-IQ3_XXS"
+    strata: {family: inkling-2-mini, model: UD-IQ3_XXS, path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ3_XXS.gguf}
+    cleanup: true
+  inkling-2-mini-ud-q2-k-xl:
+    path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q2_K_XL.gguf
+    source: unsloth/Inkling-2-Mini-GGUF
+    served_name: strata-bench
+    quantization: "UD-Q2_K_XL"
+    strata: {family: inkling-2-mini, model: UD-Q2_K_XL, path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q2_K_XL.gguf}
+    cleanup: true
+  inkling-2-mini-ud-iq2-xxs:
+    path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ2_XXS.gguf
+    source: unsloth/Inkling-2-Mini-GGUF
+    served_name: strata-bench
+    quantization: "UD-IQ2_XXS"
+    strata: {family: inkling-2-mini, model: UD-IQ2_XXS, path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ2_XXS.gguf}
+    cleanup: true
+  inkling-2-mini-ud-iq1-m:
+    path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_M.gguf
+    source: unsloth/Inkling-2-Mini-GGUF
+    served_name: strata-bench
+    quantization: "UD-IQ1_M"
+    strata: {family: inkling-2-mini, model: UD-IQ1_M, path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_M.gguf}
+    cleanup: true
+  inkling-2-mini-ud-iq1-s:
+    path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_S.gguf
+    source: unsloth/Inkling-2-Mini-GGUF
+    served_name: strata-bench
+    quantization: "UD-IQ1_S"
+    strata: {family: inkling-2-mini, model: UD-IQ1_S, path: /models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_S.gguf}
     cleanup: true
   hy4-flash-sq-64:
     path: /models/Hy4-Flash-Strata-SQ-64
