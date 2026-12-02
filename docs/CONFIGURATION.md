@@ -163,13 +163,13 @@ shard), may be `.strata` files, and set `cleanup: true` so the runner deletes th
 
 - before the run, on the shared dGPU hosts (R9700, W7900) `scripts/check_gpu_idle.py --pick N`
   chooses as many idle cards as the launch needs (in five readings 2 s apart: `rocm-smi` use at
-  most 10%, VRAM allocated at most 5%, and no process holding memory on the card in
+  most 10%, VRAM allocated at most 5%, and no process holding 256 MiB or more on the card in
   `/sys/class/kfd`), taking the highest-numbered cards first, and the run is pinned to them with
   `--visible-devices`, so other users on other cards do not block it; on Halo `scripts/gpu_watch.py check` requires that no process holds the GPU;
 - during the run, `scripts/gpu_watch.py run` samples every 15 s which processes hold the GPU
   (`/sys/class/kfd/kfd/proc`) and the busy percentage; processes in containers this job created
   are ours;
-- afterwards `gpu_watch.py report` lists any other process that held memory on a card the run
+- afterwards `gpu_watch.py report` lists any other process that held 256 MiB or more on a card the run
   used (user, host or container, samples seen, VRAM). If there was one, the result is discarded.
 
 A run that finds no idle card, or whose card another process used, ends as skipped rather than

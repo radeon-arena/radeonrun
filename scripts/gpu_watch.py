@@ -175,7 +175,7 @@ def main() -> int:
     r.add_argument("--interval", type=float, default=15)
     p = sub.add_parser("report")
     p.add_argument("--out", required=True)
-    p.add_argument("--min-mib", type=int, default=1024,
+    p.add_argument("--min-mib", type=int, default=256,
                    help="ignore other processes holding less memory than this (small helpers)")
     sub.add_parser("check")
     args = parser.parse_args()
