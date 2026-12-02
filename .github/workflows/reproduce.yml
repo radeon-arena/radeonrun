@@ -80,6 +80,22 @@ jobs:
           docker info >/dev/null 2>&1 || docker_cmd=(sudo -n docker)
           echo "${{ secrets.GITHUB_TOKEN }}" | "${docker_cmd[@]}" login ghcr.io -u "${{ github.actor }}" --password-stdin
 
+      - name: Disk report and safe cache cleanup
+        continue-on-error: true
+        run: |
+          docker_cmd=(docker)
+          docker info >/dev/null 2>&1 || docker_cmd=(sudo -n docker)
+          echo "== before"; df -h / "$HOME" "${RUNNER_TEMP}" 2>/dev/null | sort -u
+          "${docker_cmd[@]}" system df || true
+          du -xsh "$HOME"/.cache/huggingface "$HOME"/radeonrun-models-* "${RUNNER_TEMP}"/models 2>/dev/null || true
+          du -xh --max-depth=1 "$HOME" 2>/dev/null | sort -h | tail -n 12 || true
+          # Only caches that are rebuilt on demand: dangling image layers, build cache,
+          # and the hf_xet chunk cache. Tagged images and model directories are kept.
+          "${docker_cmd[@]}" image prune -f || true
+          "${docker_cmd[@]}" builder prune -f || true
+          rm -rf "$HOME/.cache/huggingface/xet" || true
+          echo "== after"; df -h / "$HOME" 2>/dev/null | sort -u
+
       - name: Reproduce — setup (build+push image, download model) → serve → bench → teardown
         run: |
           device="${{ inputs.device }}"
