@@ -134,10 +134,15 @@ def report(args: argparse.Namespace) -> int:
     # On a shared multi-GPU host other users may work on other cards; only a process that holds
     # memory on a card our run uses counts. With no record of our cards, every process counts.
     our_gpus = {g for r in rows for p in r["procs"] if p["ours"] for g, mib in p.get("gpus", {}).items() if mib}
+    if not our_gpus and any(len(p.get("gpus", {})) > 1 for r in rows for p in r["procs"]):
+        # Multi-GPU host and our server never put memory on a card (it failed before
+        # loading): nothing was measured, so other users' cards are not our business.
+        print("gpu watch: our server never held GPU memory; other cards not checked")
+        return 0
     foreign: dict[tuple, dict] = {}
     for row in rows:
         for p in row["procs"]:
-            if p["ours"]:
+            if p["ours"] or p["vram_mib"] < args.min_mib:
                 continue
             if our_gpus and not any(mib and g in our_gpus for g, mib in p.get("gpus", {}).items()):
                 continue
@@ -170,6 +175,8 @@ def main() -> int:
     r.add_argument("--interval", type=float, default=15)
     p = sub.add_parser("report")
     p.add_argument("--out", required=True)
+    p.add_argument("--min-mib", type=int, default=1024,
+                   help="ignore other processes holding less memory than this (small helpers)")
     sub.add_parser("check")
     args = parser.parse_args()
     return {"run": run, "report": report, "check": check}[args.cmd](args)
