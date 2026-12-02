@@ -4,15 +4,19 @@
 Default: fail when any of the first --expected-gpus GPUs is busy (use above --max-use %).
 
 --pick N: shared hosts have other users on some cards; choose N GPUs that are idle (use at or
-below --max-use % and VRAM allocated at or below --max-vram %), print them as the last line
-(e.g. "4,5"), and fail when fewer than N are free.
+below --max-use %, VRAM allocated at or below --max-vram %, no process holding memory on it, in
+every one of --samples readings 2 s apart), print them as the last line (e.g. "6,7"), and fail
+when fewer than N are free. Cards are taken from the highest index down.
 """
 from __future__ import annotations
 
 import argparse
+import glob
+import os
 import re
 import subprocess
 import sys
+import time
 
 
 def gpu_use_values(text: str) -> list[int]:
@@ -24,35 +28,84 @@ def indexed(text: str, label: str) -> dict[int, int]:
     return {int(i): int(v) for i, v in re.findall(pattern, text)}
 
 
+def smi() -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["rocm-smi", "--showuse", "--showmemuse"], capture_output=True, text=True, timeout=60,
+        check=False,
+    )
+
+
+def kfd_held(min_mib: int = 256) -> dict[int, int]:
+    """GPU index -> MiB held by processes, from /sys/class/kfd (sees every user's processes).
+
+    GPU indices follow the order of the KFD topology nodes that have a gpu_id, as rocm-smi does.
+    """
+    nodes = []
+    for path in glob.glob("/sys/class/kfd/kfd/topology/nodes/*/gpu_id"):
+        try:
+            gid = open(path).read().strip()
+        except OSError:
+            continue
+        if gid and gid != "0":
+            nodes.append((int(path.split("/")[-2]), gid))
+    index = {gid: i for i, (_n, gid) in enumerate(sorted(nodes))}
+    held: dict[int, int] = {}
+    for path in glob.glob("/sys/class/kfd/kfd/proc/*/vram_*"):
+        gid = os.path.basename(path)[5:]
+        try:
+            mib = int(open(path).read().strip() or 0) >> 20
+        except (OSError, ValueError):
+            continue
+        if gid in index and mib >= min_mib:
+            held[index[gid]] = held.get(index[gid], 0) + mib
+    return held
+
+
+def pick(args: argparse.Namespace) -> int:
+    """Choose idle GPUs: low use and VRAM in every one of several samples, no process holding
+    memory on them, taken from the highest index down (other users tend to start at GPU0)."""
+    busy: set[int] = set()
+    seen: set[int] = set()
+    for attempt in range(args.samples):
+        probe = smi()
+        if probe.returncode != 0:
+            print(probe.stderr.strip() or "rocm-smi failed", file=sys.stderr)
+            return 2
+        use = indexed(probe.stdout, "GPU use (%)")
+        vram = indexed(probe.stdout, "GPU Memory Allocated (VRAM%)")
+        held = kfd_held()
+        seen |= set(use)
+        status = ", ".join(f"GPU{i}={use[i]}%/{vram.get(i, '?')}%vram/{held.get(i, 0)}MiB" for i in sorted(use))
+        print(f"GPU state (use/vram/held by processes): {status}", file=sys.stderr)
+        busy |= {i for i in use if use[i] > args.max_use or vram.get(i, 0) > args.max_vram or i in held}
+        if attempt + 1 < args.samples:
+            time.sleep(2)
+    free = sorted(seen - busy, reverse=True)
+    if len(free) < args.pick:
+        print(f"need {args.pick} free GPU(s), only {len(free)} free: {sorted(free)}", file=sys.stderr)
+        return 1
+    chosen = sorted(free[:args.pick])
+    print(f"picked GPU(s) {chosen}", file=sys.stderr)
+    print(",".join(map(str, chosen)))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-use", type=int, default=10)
     parser.add_argument("--max-vram", type=int, default=5)
     parser.add_argument("--expected-gpus", type=int, default=1)
     parser.add_argument("--pick", type=int, default=0)
+    parser.add_argument("--samples", type=int, default=5)
     args = parser.parse_args()
 
-    probe = subprocess.run(
-        ["rocm-smi", "--showuse", "--showmemuse"], capture_output=True, text=True, timeout=60,
-        check=False,
-    )
+    if args.pick:
+        return pick(args)
+
+    probe = smi()
     if probe.returncode != 0:
         print(probe.stderr.strip() or "rocm-smi --showuse failed", file=sys.stderr)
         return 2
-
-    if args.pick:
-        use = indexed(probe.stdout, "GPU use (%)")
-        vram = indexed(probe.stdout, "GPU Memory Allocated (VRAM%)")
-        status = ", ".join(f"GPU{i}={use[i]}%/{vram.get(i, '?')}%vram" for i in sorted(use))
-        print(f"GPU state: {status}", file=sys.stderr)
-        free = [i for i in sorted(use) if use[i] <= args.max_use and vram.get(i, 0) <= args.max_vram]
-        if len(free) < args.pick:
-            print(f"need {args.pick} free GPU(s), only {len(free)} free: {free}", file=sys.stderr)
-            return 1
-        chosen = free[:args.pick]
-        print(f"picked GPU(s) {chosen}", file=sys.stderr)
-        print(",".join(map(str, chosen)))
-        return 0
 
     values = gpu_use_values(probe.stdout)
     if len(values) < args.expected_gpus:
