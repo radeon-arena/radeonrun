@@ -185,6 +185,8 @@ def llama_launch(slug: str, device: str) -> str:
         if "qwen3.8" in slug:
             return "w7900-llamacpp-hip-cpumoe"
         return "{ref: w7900-llamacpp-hip-2611, defaults: {ctx: 8192}}"
+    if slug == "qwen3.8-flash-next-q8-0":  # dense weights alone fill the 32 GB card
+        return "r9700-llamacpp-hip-fit"
     if any(k in slug for k in BIG_FOR_R9700):
         return "r9700-llamacpp-hip-cpumoe"
     return "{ref: r9700-llamacpp-hip, defaults: {ctx: 8192}}"

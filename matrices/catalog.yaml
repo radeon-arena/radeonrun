@@ -1256,7 +1256,7 @@ matrices:
     name: "Qwen3.8-Flash-Next"
     description: "llama.cpp HIP serving Qwen3.8-Flash-Next Q8_0 on one Radeon AI PRO R9700"
     model: qwen3.8-flash-next-q8-0
-    launch: r9700-llamacpp-hip-cpumoe
+    launch: r9700-llamacpp-hip-fit
     device: r9700
     benchmark: halo-arena-v1
     benchmark_ctx: 4096

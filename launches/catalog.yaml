@@ -644,6 +644,26 @@ launches:
       llama-server -m {model.path} -ngl 999 --cpu-moe -fa on --host {host} --port {port} -c {ctx} -np {nseq}
       --cache-ram 0
 
+  # Same image on one R9700 without -ngl/--cpu-moe: llama.cpp's --fit (default) decides
+  # what stays on the card. Qwen3.8-Flash-Next Q8_0's non-expert weights alone fill the
+  # 32 GB card, so -ngl 999 --cpu-moe ran out of memory on the first request (12-03).
+  r9700-llamacpp-hip-fit:
+    runtime: llamacpp
+    backend: ROCm/HIP
+    container: llamacpp
+    image:
+      ref: ghcr.io/inferstation/llama-rocm-r9700@sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 8192}
+    env:
+      HIP_VISIBLE_DEVICES: "0"
+      ROCR_VISIBLE_DEVICES: "0"
+      LD_LIBRARY_PATH: /app:/opt/rocm/lib
+    mods: []
+    command: >-
+      llama-server -m {model.path} -fa on --host {host} --port {port} -c {ctx} -np {nseq}
+      --cache-ram 0
+
   # Same on one W7900 (48 GB), for the Qwen3.8-Flash-Next sizes that do not fit the card.
   w7900-llamacpp-hip-cpumoe:
     runtime: llamacpp
