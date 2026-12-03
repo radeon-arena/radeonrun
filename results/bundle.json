@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-03T07:58:23.107152+00:00",
+  "generated_at": "2026-12-03T08:50:13.672813+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "5d6b4ecb1c38e5d4d54c049a071bd19cfa4d42d7",
-  "short_commit": "5d6b4ec",
+  "commit": "9de3583425952e257faa2add2a02a2dbafd5eaa1",
+  "short_commit": "9de3583",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -260,6 +260,7 @@
       "granite-4.2-8b-q4-k-m-llamacpp-r9700.json",
       "granite-4.2-8b-q8-0-llamacpp-r9700.json",
       "hy4-flash-sq-64-strata-r9700.json",
+      "hy4-flash-sq-96-strata-r9700.json",
       "inkling-2-mini-sq-10-strata-r9700.json",
       "inkling-2-mini-sq-15-strata-r9700.json",
       "inkling-2-mini-sq-20-strata-r9700.json",
@@ -5660,7 +5661,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -6082,7 +6083,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -6501,7 +6502,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-15.strata FAMILY=inkling-2-mini MODEL=SQ-15 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-15.strata FAMILY=inkling-2-mini MODEL=SQ-15 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -6925,7 +6926,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-20.strata FAMILY=inkling-2-mini MODEL=SQ-20 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-20.strata FAMILY=inkling-2-mini MODEL=SQ-20 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -7349,7 +7350,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_M.gguf FAMILY=inkling-2-mini MODEL=UD-IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_M.gguf FAMILY=inkling-2-mini MODEL=UD-IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -7763,7 +7764,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_S.gguf FAMILY=inkling-2-mini MODEL=UD-IQ1_S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_S.gguf FAMILY=inkling-2-mini MODEL=UD-IQ1_S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -8177,7 +8178,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ2_XXS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ2_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ2_XXS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ2_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -8591,7 +8592,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ3_XXS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ3_XXS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -9005,7 +9006,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ4_XS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ4_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ4_XS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ4_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -9419,7 +9420,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q2_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q2_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q2_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q2_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -9833,7 +9834,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q3_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q3_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q3_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q3_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -10247,7 +10248,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_M.gguf FAMILY=inkling-2-mini MODEL=UD-Q4_K_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_M.gguf FAMILY=inkling-2-mini MODEL=UD-Q4_K_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -10661,7 +10662,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -11075,7 +11076,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q8_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q8_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q8_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q8_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -32975,7 +32976,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M FAMILY=coder MODEL=IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M FAMILY=coder MODEL=IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -33390,7 +33391,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS FAMILY=qwen MODEL=IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS FAMILY=qwen MODEL=IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -33805,7 +33806,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ3_XXS FAMILY=qwen MODEL=IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ3_XXS FAMILY=qwen MODEL=IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -34220,7 +34221,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/Q2_0 FAMILY=qwen MODEL=Q2_0 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/Q2_0 FAMILY=qwen MODEL=Q2_0 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -34635,7 +34636,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-Gyro/Qwen3.8-Flash-Next-Gyro-S-TQ1_0.gguf FAMILY=gyro MODEL=Gyro-S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-Gyro/Qwen3.8-Flash-Next-Gyro-S-TQ1_0.gguf FAMILY=gyro MODEL=Gyro-S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -35051,7 +35052,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-IQ1_M FAMILY=unsloth MODEL=UD-IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-IQ1_M FAMILY=unsloth MODEL=UD-IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -35467,7 +35468,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-IQ2_XS FAMILY=unsloth MODEL=UD-IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-IQ2_XS FAMILY=unsloth MODEL=UD-IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -35883,7 +35884,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-IQ4_XS FAMILY=unsloth MODEL=UD-IQ4_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-IQ4_XS FAMILY=unsloth MODEL=UD-IQ4_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -36299,7 +36300,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-Q2_0 FAMILY=unsloth MODEL=UD-Q2_0 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-Q2_0 FAMILY=unsloth MODEL=UD-Q2_0 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -37078,7 +37079,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-Q4_K_XL FAMILY=unsloth MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-Q4_K_XL FAMILY=unsloth MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -37744,7 +37745,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ2_XS FAMILY=swift MODEL=IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ2_XS FAMILY=swift MODEL=IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -38160,7 +38161,7 @@
             "ctx": 32768
           },
           "env": {},
-          "command": "env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS FAMILY=swift MODEL=IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS FAMILY=swift MODEL=IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -44275,7 +44276,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-128 FAMILY=hy4-flash MODEL=SQ-128 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-128 FAMILY=hy4-flash MODEL=SQ-128 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -44706,7 +44707,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-64 FAMILY=hy4-flash MODEL=SQ-64 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-64 FAMILY=hy4-flash MODEL=SQ-64 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -45137,7 +45138,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -45568,7 +45569,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -46001,7 +46002,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-15.strata FAMILY=inkling-2-mini MODEL=SQ-15 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-15.strata FAMILY=inkling-2-mini MODEL=SQ-15 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -46434,7 +46435,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-20.strata FAMILY=inkling-2-mini MODEL=SQ-20 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-20.strata FAMILY=inkling-2-mini MODEL=SQ-20 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -46867,7 +46868,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_M.gguf FAMILY=inkling-2-mini MODEL=UD-IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_M.gguf FAMILY=inkling-2-mini MODEL=UD-IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -47290,7 +47291,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_S.gguf FAMILY=inkling-2-mini MODEL=UD-IQ1_S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_S.gguf FAMILY=inkling-2-mini MODEL=UD-IQ1_S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -47713,7 +47714,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ2_XXS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ2_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ2_XXS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ2_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -48136,7 +48137,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ3_XXS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ3_XXS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -48559,7 +48560,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ4_XS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ4_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ4_XS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ4_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -48982,7 +48983,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q2_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q2_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q2_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q2_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -49405,7 +49406,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q3_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q3_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q3_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q3_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -49828,7 +49829,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_M.gguf FAMILY=inkling-2-mini MODEL=UD-Q4_K_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_M.gguf FAMILY=inkling-2-mini MODEL=UD-Q4_K_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -50251,7 +50252,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -50674,7 +50675,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q8_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q8_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q8_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q8_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -76571,7 +76572,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M FAMILY=coder MODEL=IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO-Coder/IQ1_M FAMILY=coder MODEL=IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -76996,7 +76997,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS FAMILY=qwen MODEL=IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS FAMILY=qwen MODEL=IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -77421,7 +77422,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ3_S FAMILY=qwen MODEL=IQ3_S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ3_S FAMILY=qwen MODEL=IQ3_S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -77846,7 +77847,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ3_XXS FAMILY=qwen MODEL=IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ3_XXS FAMILY=qwen MODEL=IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -78271,7 +78272,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/Q2_0 FAMILY=qwen MODEL=Q2_0 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/Q2_0 FAMILY=qwen MODEL=Q2_0 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -78696,7 +78697,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-Gyro/Qwen3.8-Flash-Next-Gyro-M-TQ2_0.gguf FAMILY=gyro MODEL=Gyro-M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-Gyro/Qwen3.8-Flash-Next-Gyro-M-TQ2_0.gguf FAMILY=gyro MODEL=Gyro-M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -79121,7 +79122,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-Gyro/Qwen3.8-Flash-Next-Gyro-S-TQ1_0.gguf FAMILY=gyro MODEL=Gyro-S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-Gyro/Qwen3.8-Flash-Next-Gyro-S-TQ1_0.gguf FAMILY=gyro MODEL=Gyro-S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -79944,7 +79945,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/Q8_0 FAMILY=unsloth MODEL=Q8_0 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/Q8_0 FAMILY=unsloth MODEL=Q8_0 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -80767,7 +80768,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-IQ1_M FAMILY=unsloth MODEL=UD-IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-IQ1_M FAMILY=unsloth MODEL=UD-IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -81590,7 +81591,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-IQ2_XS FAMILY=unsloth MODEL=UD-IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-IQ2_XS FAMILY=unsloth MODEL=UD-IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -82413,7 +82414,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-IQ3_XXS FAMILY=unsloth MODEL=UD-IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-IQ3_XXS FAMILY=unsloth MODEL=UD-IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -83236,7 +83237,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-IQ4_XS FAMILY=unsloth MODEL=UD-IQ4_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-IQ4_XS FAMILY=unsloth MODEL=UD-IQ4_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -84059,7 +84060,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-IQ4_XS FAMILY=unsloth MODEL=UD-IQ4_XS-v31 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-IQ4_XS FAMILY=unsloth MODEL=UD-IQ4_XS-v31 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -84882,7 +84883,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-Q2_0 FAMILY=unsloth MODEL=UD-Q2_0 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-Q2_0 FAMILY=unsloth MODEL=UD-Q2_0 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -85705,7 +85706,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-Q2_K_XL FAMILY=unsloth MODEL=UD-Q2_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-Q2_K_XL FAMILY=unsloth MODEL=UD-Q2_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -86908,7 +86909,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-Q3_K_XL FAMILY=unsloth MODEL=UD-Q3_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-v31/UD-Q3_K_XL FAMILY=unsloth MODEL=UD-Q3_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -88111,7 +88112,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-Q4_K_XL FAMILY=unsloth MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-Q4_K_XL FAMILY=unsloth MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -88934,7 +88935,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-Q5_K_XL FAMILY=unsloth MODEL=UD-Q5_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-Q5_K_XL FAMILY=unsloth MODEL=UD-Q5_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -89757,7 +89758,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-Q6_K_XL FAMILY=unsloth MODEL=UD-Q6_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-Q6_K_XL FAMILY=unsloth MODEL=UD-Q6_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -90182,7 +90183,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ2_XS FAMILY=swift MODEL=IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ2_XS FAMILY=swift MODEL=IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -90607,7 +90608,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_S FAMILY=swift MODEL=IQ3_S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_S FAMILY=swift MODEL=IQ3_S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -91032,7 +91033,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS FAMILY=swift MODEL=IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS FAMILY=swift MODEL=IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -94539,7 +94540,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-64 FAMILY=hy4-flash MODEL=SQ-64 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-64 FAMILY=hy4-flash MODEL=SQ-64 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -94917,6 +94918,443 @@
         }
       },
       {
+        "file": "results/r9700/hy4-flash-sq-96-strata-r9700.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-96-strata-r9700",
+          "model": "models/catalog.yaml#models.hy4-flash-sq-96",
+          "launch": "launches/catalog.yaml#launches.strata-docker",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.hy4-flash-sq-96-strata-r9700",
+        "model_file": "models/catalog.yaml#models.hy4-flash-sq-96",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Tencent Hy4-Flash",
+          "description": "Strata serving Tencent Hy4-Flash SQ-96 on one Radeon AI PRO R9700",
+          "metadata": {
+            "quantization": "SQ-96"
+          },
+          "model": "/models/Hy4-Flash-Strata-SQ-96",
+          "source": "strata-engine/Hy4-Flash-Strata",
+          "model_revision": null,
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": 4096,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize",
+            "api": "chat"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 10.32,
+              "decode_toks_per_s_per_req": 17.55,
+              "prefill_toks_per_s": 100.18,
+              "prompt_tokens": 603,
+              "prompt_tokens_min": 603,
+              "prompt_tokens_max": 603,
+              "ttft_ms": 5167.54,
+              "tpot_ms": 56.99,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 10.79,
+              "decode_toks_per_s_per_req": 17.33,
+              "prefill_toks_per_s": 43.86,
+              "prompt_tokens": 603.25,
+              "prompt_tokens_min": 602,
+              "prompt_tokens_max": 605,
+              "ttft_ms": 22643.09,
+              "tpot_ms": 58.03,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 10.52,
+              "decode_toks_per_s_per_req": 16.93,
+              "prefill_toks_per_s": 14.66,
+              "prompt_tokens": 604.19,
+              "prompt_tokens_min": 602,
+              "prompt_tokens_max": 606,
+              "ttft_ms": 95402.44,
+              "tpot_ms": 59.23,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 10.57,
+              "decode_toks_per_s_per_req": 16.95,
+              "prefill_toks_per_s": 8.03,
+              "prompt_tokens": 603.69,
+              "prompt_tokens_min": 601,
+              "prompt_tokens_max": 606,
+              "ttft_ms": 192509.15,
+              "tpot_ms": 59.13,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096,
+          "meta": {
+            "recipe": "Tencent Hy4-Flash",
+            "model": "/models/Hy4-Flash-Strata-SQ-96",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=7 env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-96-strata-r9700",
+              "model": "models/catalog.yaml#models.hy4-flash-sq-96",
+              "launch": "launches/catalog.yaml#launches.strata-docker",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/Hy4-Flash-Strata-SQ-96",
+              "source": "strata-engine/Hy4-Flash-Strata",
+              "served_name": "strata-bench",
+              "quantization": "SQ-96",
+              "files": [
+                "Hy4-Flash-SQ-96.strata",
+                "Hy4-Flash-Engram-Q8.strata"
+              ],
+              "strata": {
+                "family": "hy4-flash",
+                "model": "SQ-96",
+                "path": "/models/Hy4-Flash-Strata-SQ-96"
+              },
+              "cleanup": true,
+              "id": "hy4-flash-sq-96",
+              "name": "Tencent Hy4-Flash",
+              "description": "Strata serving Tencent Hy4-Flash SQ-96 on one Radeon AI PRO R9700"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "7"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=7 env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+              "id": "strata-docker",
+              "image_tag": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-96-strata-r9700",
+                "model": "models/catalog.yaml#models.hy4-flash-sq-96",
+                "launch": "launches/catalog.yaml#launches.strata-docker",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+              "image_resolved": "ghcr.io/niko1221/strata@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+              "image_digest": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+              "image_id": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+            "image_tag": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+            "image_resolved": "ghcr.io/niko1221/strata@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+            "image_digest": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+            "image_id": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+          },
+          "generated_at": "2026-12-03T08:49:40Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/Hy4-Flash-Strata-SQ-96",
+          "source": "strata-engine/Hy4-Flash-Strata",
+          "served_name": "strata-bench",
+          "quantization": "SQ-96",
+          "files": [
+            "Hy4-Flash-SQ-96.strata",
+            "Hy4-Flash-Engram-Q8.strata"
+          ],
+          "strata": {
+            "family": "hy4-flash",
+            "model": "SQ-96",
+            "path": "/models/Hy4-Flash-Strata-SQ-96"
+          },
+          "cleanup": true,
+          "id": "hy4-flash-sq-96",
+          "name": "Tencent Hy4-Flash",
+          "description": "Strata serving Tencent Hy4-Flash SQ-96 on one Radeon AI PRO R9700"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "7"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=7 env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+          "id": "strata-docker",
+          "image_tag": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-96-strata-r9700",
+            "model": "models/catalog.yaml#models.hy4-flash-sq-96",
+            "launch": "launches/catalog.yaml#launches.strata-docker",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+          "image_resolved": "ghcr.io/niko1221/strata@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+          "image_digest": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+          "image_id": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096
+        }
+      },
+      {
         "file": "results/r9700/inkling-2-mini-sq-10-strata-r9700.json",
         "config_source": "matrix",
         "spec_files": {
@@ -94976,7 +95414,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-10.strata FAMILY=inkling-2-mini MODEL=SQ-10 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -95410,7 +95848,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-15.strata FAMILY=inkling-2-mini MODEL=SQ-15 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-15.strata FAMILY=inkling-2-mini MODEL=SQ-15 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -95844,7 +96282,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-20.strata FAMILY=inkling-2-mini MODEL=SQ-20 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-20.strata FAMILY=inkling-2-mini MODEL=SQ-20 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -96278,7 +96716,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_M.gguf FAMILY=inkling-2-mini MODEL=UD-IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_M.gguf FAMILY=inkling-2-mini MODEL=UD-IQ1_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -96707,7 +97145,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_S.gguf FAMILY=inkling-2-mini MODEL=UD-IQ1_S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ1_S.gguf FAMILY=inkling-2-mini MODEL=UD-IQ1_S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -97136,7 +97574,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ2_XXS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ2_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ2_XXS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ2_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -97565,7 +98003,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ3_XXS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ3_XXS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -97994,7 +98432,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ4_XS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ4_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-IQ4_XS.gguf FAMILY=inkling-2-mini MODEL=UD-IQ4_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -98423,7 +98861,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q2_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q2_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q2_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q2_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -98852,7 +99290,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q3_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q3_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q3_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q3_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -99281,7 +99719,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_M.gguf FAMILY=inkling-2-mini MODEL=UD-Q4_K_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_M.gguf FAMILY=inkling-2-mini MODEL=UD-Q4_K_M PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -99710,7 +100148,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -100139,7 +100577,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q8_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q8_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Inkling-2-Mini-Unsloth/Inkling-2-Mini-UD-Q8_K_XL.gguf FAMILY=inkling-2-mini MODEL=UD-Q8_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -119444,7 +119882,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.6-35B-A3B-MTP/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf FAMILY=qwen36 MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.6-35B-A3B-MTP/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf FAMILY=qwen36 MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -121809,7 +122247,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS FAMILY=qwen MODEL=IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ2_XS FAMILY=qwen MODEL=IQ2_XS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -122240,7 +122678,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ3_S FAMILY=qwen MODEL=IQ3_S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/IQ3_S FAMILY=qwen MODEL=IQ3_S PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
@@ -122671,7 +123109,7 @@
             "HIP_VISIBLE_DEVICES": "0",
             "ROCR_VISIBLE_DEVICES": "0"
           },
-          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/Q2_0 FAMILY=qwen MODEL=Q2_0 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next-GSQ-RCO/Q2_0 FAMILY=qwen MODEL=Q2_0 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
         },
         "data": {
           "profile": "halo-arena-v1",
