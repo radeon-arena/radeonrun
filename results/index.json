@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-03T00:28:06.571344+00:00",
+  "generated_at": "2026-12-03T00:33:35.008205+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "71095da10b134ac33484e2ebab05235756ff6e4d",
-  "short_commit": "71095da",
+  "commit": "d8bac66dc9652d0b80a4abfee330e43ef5455aa9",
+  "short_commit": "d8bac66",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -23,6 +23,7 @@
       "granite-4.2-8b-q8-0-llamacpp.json",
       "inkling-2-mini-sq-10-strata.json",
       "inkling-2-mini-ud-iq1-m-strata.json",
+      "inkling-2-mini-ud-iq1-s-strata.json",
       "inkling-2-mini-ud-iq2-xxs-strata.json",
       "inkling-2-mini-ud-iq3-xxs-strata.json",
       "inkling-2-mini-ud-iq4-xs-strata.json",
