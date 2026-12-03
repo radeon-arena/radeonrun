@@ -957,8 +957,10 @@ def main() -> int:
         if args.cleanup or (recipe.get("_model") or {}).get("cleanup"):
             teardown_model(recipe)
         if rc == 0 and strata_volume:
-            subprocess.run(_docker("volume", "rm", "-f", strata_volume),
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+            # main() imports subprocess locally further down, so the name is local here.
+            import subprocess as _sp
+            _sp.run(_docker("volume", "rm", "-f", strata_volume),
+                    stdout=_sp.DEVNULL, stderr=_sp.DEVNULL, check=False)
         return rc
 
     print(full)
