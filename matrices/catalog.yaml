@@ -266,6 +266,14 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
 
+  qwen3.8-flash-next-ud-q3-k-xl-llamacpp-r9700-2gpu:
+    name: Qwen3.8-Flash-Next
+    description: llama.cpp HIP serving Qwen3.8-Flash-Next UD-Q3_K_XL on two Radeon AI PRO R9700 GPUs, part of the MoE weights in system RAM
+    model: qwen3.8-flash-next-ud-q3-k-xl-llamacpp
+    launch: r9700-llamacpp-hip-2gpu-fit-2611
+    device: r9700
+    benchmark: halo-arena-v1
+
   glm-5.3-flash-ud-iq2-xxs-llamacpp-r9700-4gpu:
     name: GLM-5.3-Flash
     description: llama.cpp HIP serving GLM-5.3-Flash UD-IQ2_XXS across four Radeon AI PRO R9700 GPUs
