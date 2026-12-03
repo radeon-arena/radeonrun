@@ -853,7 +853,15 @@ def main() -> int:
     # Own the container name so teardown removes the exact container we launched
     # (and distinct recipes don't collide on a shared default name).
     container_name = os.environ.get("CONTAINER") or f"radeonrun_{args.recipe}"
-    docker_args = (recipe.get("_launch") or {}).get("docker_args") or recipe.get("docker_args") or []
+    docker_args = list((recipe.get("_launch") or {}).get("docker_args") or recipe.get("docker_args") or [])
+    # Strata converts the GGUF into its own packs under /data on the first start, which on
+    # Strix Halo can outlast its start timeout for the large Qwen3.8 sets (12-03). A named
+    # volume per recipe keeps that work for the next attempt; it is removed once a run
+    # succeeds (`docker rm -v` only removes anonymous volumes).
+    strata_volume = None
+    if _engine_of(recipe, container) == "strata" and not os.environ.get("CONTAINER"):
+        strata_volume = re.sub(r"[^a-zA-Z0-9_.-]", "_", f"radeonrun_strata_{args.recipe}")
+        docker_args += ["-v", f"{strata_volume}:/data"]
     extra = f"DOCKER_EXTRA_ARGS={shlex.quote(' '.join(str(a) for a in docker_args))} " if docker_args else ""
     full = f'{extra}CONTAINER={container_name} IMAGE={container} {launch} --solo -p {port}:{port} exec {inner}'
 
@@ -905,6 +913,9 @@ def main() -> int:
         # model directory is persistent).
         if args.cleanup or (recipe.get("_model") or {}).get("cleanup"):
             teardown_model(recipe)
+        if rc == 0 and strata_volume:
+            subprocess.run(_docker("volume", "rm", "-f", strata_volume),
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
         return rc
 
     print(full)
