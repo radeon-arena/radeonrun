@@ -233,6 +233,12 @@ def matrices_block() -> str:
                 launch = "strata-docker" if runtime == "strata" else llama_launch(m["slug"], d)
                 if runtime == "strata" and d in (R, W):
                     launch = '{ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}'
+                    # Qwen3.8-family packs keep their dense layers on the GPU; with the default
+                    # 32k context the 32 GB R9700 runs out of memory while loading (Coder IQ1_M,
+                    # 12-03: "native dense upload ... out of memory"; Strata suggests 16k).
+                    if d == R and any(k in m["slug"] for k in ("qwen3.8", "swift")):
+                        launch = ('{ref: strata-docker, defaults: {ctx: 16384}, '
+                                  'env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}')
                 what = "Strata" if runtime == "strata" else "llama.cpp HIP"
                 card = {H: "Strix Halo", R: "one Radeon AI PRO R9700", W: "one Radeon PRO W7900"}[d]
                 out.append(f"  {name}:\n    name: {yaml_str(m['name'])}\n")

@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-03T04:08:26.683922+00:00",
+  "generated_at": "2026-12-03T04:48:19.442646+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "c0ed6844b359a92578cba3b154645ef127dea96c",
-  "short_commit": "c0ed684",
+  "commit": "70d155d44a6ff73afa2378d43e9b7b679b295988",
+  "short_commit": "70d155d",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -130,6 +130,9 @@
       "granite-4.2-8b-bf16-llamacpp-w7900.json",
       "granite-4.2-8b-q4-k-m-llamacpp-w7900.json",
       "granite-4.2-8b-q8-0-llamacpp-w7900.json",
+      "hy4-flash-sq-128-strata-w7900.json",
+      "hy4-flash-sq-64-strata-w7900.json",
+      "hy4-flash-sq-96-strata-w7900.json",
       "inkling-2-mini-sq-10-strata-w7900.json",
       "inkling-2-mini-sq-15-strata-w7900.json",
       "inkling-2-mini-sq-20-strata-w7900.json",
@@ -233,6 +236,8 @@
       "qwen3.8-flash-next-ud-q4-k-xl-llamacpp-vs-strata-w7900.json",
       "qwen3.8-flash-next-ud-q4-k-xl-llamacpp-w7900-4gpu.json",
       "qwen3.8-flash-next-ud-q4-k-xl-strata-w7900.json",
+      "qwen3.8-flash-next-ud-q5-k-xl-llamacpp-vs-strata-w7900.json",
+      "qwen3.8-flash-next-ud-q5-k-xl-strata-w7900.json",
       "qwen3.8-flash-next-ud-q6-k-xl-llamacpp-vs-strata-w7900.json",
       "qwen3.8-flash-next-ud-q6-k-xl-strata-w7900.json",
       "swift-1.5-qwen3.8-flash-next-iq2-xs-strata-w7900.json",
@@ -42956,6 +42961,1299 @@
         }
       },
       {
+        "file": "results/w7900/hy4-flash-sq-128-strata-w7900.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-128-strata-w7900",
+          "model": "models/catalog.yaml#models.hy4-flash-sq-128",
+          "launch": "launches/catalog.yaml#launches.strata-docker",
+          "device": "devices/w7900.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.hy4-flash-sq-128-strata-w7900",
+        "model_file": "models/catalog.yaml#models.hy4-flash-sq-128",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker",
+        "device_file": "devices/w7900.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Tencent Hy4-Flash",
+          "description": "Strata serving Tencent Hy4-Flash SQ-128 on one Radeon PRO W7900",
+          "metadata": {
+            "quantization": "SQ-128"
+          },
+          "model": "/models/Hy4-Flash-Strata-SQ-128",
+          "source": "strata-engine/Hy4-Flash-Strata",
+          "model_revision": null,
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": 4096,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-128 FAMILY=hy4-flash MODEL=SQ-128 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize",
+            "api": "chat"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 19.27,
+              "decode_toks_per_s_per_req": 30.42,
+              "prefill_toks_per_s": 210.44,
+              "prompt_tokens": 605,
+              "prompt_tokens_min": 605,
+              "prompt_tokens_max": 605,
+              "ttft_ms": 2465.82,
+              "tpot_ms": 32.88,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 19.68,
+              "decode_toks_per_s_per_req": 31.56,
+              "prefill_toks_per_s": 80.37,
+              "prompt_tokens": 603.25,
+              "prompt_tokens_min": 602,
+              "prompt_tokens_max": 604,
+              "ttft_ms": 12067.89,
+              "tpot_ms": 31.9,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 19.57,
+              "decode_toks_per_s_per_req": 31.31,
+              "prefill_toks_per_s": 27.06,
+              "prompt_tokens": 604.12,
+              "prompt_tokens_min": 602,
+              "prompt_tokens_max": 607,
+              "ttft_ms": 50838.63,
+              "tpot_ms": 32.15,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 19.48,
+              "decode_toks_per_s_per_req": 30.74,
+              "prefill_toks_per_s": 15.09,
+              "prompt_tokens": 603.78,
+              "prompt_tokens_min": 601,
+              "prompt_tokens_max": 606,
+              "ttft_ms": 103895.4,
+              "tpot_ms": 32.65,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096,
+          "meta": {
+            "recipe": "Tencent Hy4-Flash",
+            "model": "/models/Hy4-Flash-Strata-SQ-128",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-128 FAMILY=hy4-flash MODEL=SQ-128 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-128-strata-w7900",
+              "model": "models/catalog.yaml#models.hy4-flash-sq-128",
+              "launch": "launches/catalog.yaml#launches.strata-docker",
+              "device": "devices/w7900.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "w7900",
+              "result_key": "w7900",
+              "image_device": "w7900",
+              "label": "Radeon PRO W7900",
+              "gpu": "Radeon PRO W7900",
+              "arch": "gfx1100",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1100"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 2
+              }
+            },
+            "model_spec": {
+              "path": "/models/Hy4-Flash-Strata-SQ-128",
+              "source": "strata-engine/Hy4-Flash-Strata",
+              "served_name": "strata-bench",
+              "quantization": "SQ-128",
+              "files": [
+                "Hy4-Flash-SQ-128.strata",
+                "Hy4-Flash-Engram-Q8.strata"
+              ],
+              "strata": {
+                "family": "hy4-flash",
+                "model": "SQ-128",
+                "path": "/models/Hy4-Flash-Strata-SQ-128"
+              },
+              "cleanup": true,
+              "id": "hy4-flash-sq-128",
+              "name": "Tencent Hy4-Flash",
+              "description": "Strata serving Tencent Hy4-Flash SQ-128 on one Radeon PRO W7900"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "0"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-128 FAMILY=hy4-flash MODEL=SQ-128 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+              "id": "strata-docker",
+              "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-128-strata-w7900",
+                "model": "models/catalog.yaml#models.hy4-flash-sq-128",
+                "launch": "launches/catalog.yaml#launches.strata-docker",
+                "device": "devices/w7900.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-03T03:11:33Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "w7900",
+          "result_key": "w7900",
+          "image_device": "w7900",
+          "label": "Radeon PRO W7900",
+          "gpu": "Radeon PRO W7900",
+          "arch": "gfx1100",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1100"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 2
+          }
+        },
+        "model": {
+          "path": "/models/Hy4-Flash-Strata-SQ-128",
+          "source": "strata-engine/Hy4-Flash-Strata",
+          "served_name": "strata-bench",
+          "quantization": "SQ-128",
+          "files": [
+            "Hy4-Flash-SQ-128.strata",
+            "Hy4-Flash-Engram-Q8.strata"
+          ],
+          "strata": {
+            "family": "hy4-flash",
+            "model": "SQ-128",
+            "path": "/models/Hy4-Flash-Strata-SQ-128"
+          },
+          "cleanup": true,
+          "id": "hy4-flash-sq-128",
+          "name": "Tencent Hy4-Flash",
+          "description": "Strata serving Tencent Hy4-Flash SQ-128 on one Radeon PRO W7900"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-128 FAMILY=hy4-flash MODEL=SQ-128 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+          "id": "strata-docker",
+          "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-128-strata-w7900",
+            "model": "models/catalog.yaml#models.hy4-flash-sq-128",
+            "launch": "launches/catalog.yaml#launches.strata-docker",
+            "device": "devices/w7900.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096
+        }
+      },
+      {
+        "file": "results/w7900/hy4-flash-sq-64-strata-w7900.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-64-strata-w7900",
+          "model": "models/catalog.yaml#models.hy4-flash-sq-64",
+          "launch": "launches/catalog.yaml#launches.strata-docker",
+          "device": "devices/w7900.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.hy4-flash-sq-64-strata-w7900",
+        "model_file": "models/catalog.yaml#models.hy4-flash-sq-64",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker",
+        "device_file": "devices/w7900.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Tencent Hy4-Flash",
+          "description": "Strata serving Tencent Hy4-Flash SQ-64 on one Radeon PRO W7900",
+          "metadata": {
+            "quantization": "SQ-64"
+          },
+          "model": "/models/Hy4-Flash-Strata-SQ-64",
+          "source": "strata-engine/Hy4-Flash-Strata",
+          "model_revision": null,
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": 4096,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-64 FAMILY=hy4-flash MODEL=SQ-64 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize",
+            "api": "chat"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 17.61,
+              "decode_toks_per_s_per_req": 21.37,
+              "prefill_toks_per_s": 399.92,
+              "prompt_tokens": 603,
+              "prompt_tokens_min": 603,
+              "prompt_tokens_max": 603,
+              "ttft_ms": 1327.05,
+              "tpot_ms": 46.79,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 19.52,
+              "decode_toks_per_s_per_req": 24.15,
+              "prefill_toks_per_s": 131.56,
+              "prompt_tokens": 605.75,
+              "prompt_tokens_min": 605,
+              "prompt_tokens_max": 607,
+              "ttft_ms": 11278.28,
+              "tpot_ms": 41.47,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 18.99,
+              "decode_toks_per_s_per_req": 23.39,
+              "prefill_toks_per_s": 38.34,
+              "prompt_tokens": 604.19,
+              "prompt_tokens_min": 602,
+              "prompt_tokens_max": 606,
+              "ttft_ms": 51665.89,
+              "tpot_ms": 42.93,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 18.46,
+              "decode_toks_per_s_per_req": 22.65,
+              "prefill_toks_per_s": 19.96,
+              "prompt_tokens": 603.78,
+              "prompt_tokens_min": 601,
+              "prompt_tokens_max": 606,
+              "ttft_ms": 108310.21,
+              "tpot_ms": 44.39,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096,
+          "meta": {
+            "recipe": "Tencent Hy4-Flash",
+            "model": "/models/Hy4-Flash-Strata-SQ-64",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-64 FAMILY=hy4-flash MODEL=SQ-64 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-64-strata-w7900",
+              "model": "models/catalog.yaml#models.hy4-flash-sq-64",
+              "launch": "launches/catalog.yaml#launches.strata-docker",
+              "device": "devices/w7900.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "w7900",
+              "result_key": "w7900",
+              "image_device": "w7900",
+              "label": "Radeon PRO W7900",
+              "gpu": "Radeon PRO W7900",
+              "arch": "gfx1100",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1100"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 2
+              }
+            },
+            "model_spec": {
+              "path": "/models/Hy4-Flash-Strata-SQ-64",
+              "source": "strata-engine/Hy4-Flash-Strata",
+              "served_name": "strata-bench",
+              "quantization": "SQ-64",
+              "files": [
+                "Hy4-Flash-SQ-64.strata",
+                "Hy4-Flash-Engram-Q8.strata"
+              ],
+              "strata": {
+                "family": "hy4-flash",
+                "model": "SQ-64",
+                "path": "/models/Hy4-Flash-Strata-SQ-64"
+              },
+              "cleanup": true,
+              "id": "hy4-flash-sq-64",
+              "name": "Tencent Hy4-Flash",
+              "description": "Strata serving Tencent Hy4-Flash SQ-64 on one Radeon PRO W7900"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "0"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-64 FAMILY=hy4-flash MODEL=SQ-64 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+              "id": "strata-docker",
+              "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-64-strata-w7900",
+                "model": "models/catalog.yaml#models.hy4-flash-sq-64",
+                "launch": "launches/catalog.yaml#launches.strata-docker",
+                "device": "devices/w7900.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-03T04:16:39Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "w7900",
+          "result_key": "w7900",
+          "image_device": "w7900",
+          "label": "Radeon PRO W7900",
+          "gpu": "Radeon PRO W7900",
+          "arch": "gfx1100",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1100"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 2
+          }
+        },
+        "model": {
+          "path": "/models/Hy4-Flash-Strata-SQ-64",
+          "source": "strata-engine/Hy4-Flash-Strata",
+          "served_name": "strata-bench",
+          "quantization": "SQ-64",
+          "files": [
+            "Hy4-Flash-SQ-64.strata",
+            "Hy4-Flash-Engram-Q8.strata"
+          ],
+          "strata": {
+            "family": "hy4-flash",
+            "model": "SQ-64",
+            "path": "/models/Hy4-Flash-Strata-SQ-64"
+          },
+          "cleanup": true,
+          "id": "hy4-flash-sq-64",
+          "name": "Tencent Hy4-Flash",
+          "description": "Strata serving Tencent Hy4-Flash SQ-64 on one Radeon PRO W7900"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-64 FAMILY=hy4-flash MODEL=SQ-64 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+          "id": "strata-docker",
+          "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-64-strata-w7900",
+            "model": "models/catalog.yaml#models.hy4-flash-sq-64",
+            "launch": "launches/catalog.yaml#launches.strata-docker",
+            "device": "devices/w7900.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096
+        }
+      },
+      {
+        "file": "results/w7900/hy4-flash-sq-96-strata-w7900.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-96-strata-w7900",
+          "model": "models/catalog.yaml#models.hy4-flash-sq-96",
+          "launch": "launches/catalog.yaml#launches.strata-docker",
+          "device": "devices/w7900.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.hy4-flash-sq-96-strata-w7900",
+        "model_file": "models/catalog.yaml#models.hy4-flash-sq-96",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker",
+        "device_file": "devices/w7900.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Tencent Hy4-Flash",
+          "description": "Strata serving Tencent Hy4-Flash SQ-96 on one Radeon PRO W7900",
+          "metadata": {
+            "quantization": "SQ-96"
+          },
+          "model": "/models/Hy4-Flash-Strata-SQ-96",
+          "source": "strata-engine/Hy4-Flash-Strata",
+          "model_revision": null,
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": 4096,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize",
+            "api": "chat"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 19.48,
+              "decode_toks_per_s_per_req": 26.17,
+              "prefill_toks_per_s": 305.0,
+              "prompt_tokens": 605,
+              "prompt_tokens_min": 605,
+              "prompt_tokens_max": 605,
+              "ttft_ms": 1716.89,
+              "tpot_ms": 38.22,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 18.92,
+              "decode_toks_per_s_per_req": 25.28,
+              "prefill_toks_per_s": 104.34,
+              "prompt_tokens": 603.25,
+              "prompt_tokens_min": 602,
+              "prompt_tokens_max": 605,
+              "ttft_ms": 11768.78,
+              "tpot_ms": 39.6,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 19.02,
+              "decode_toks_per_s_per_req": 25.76,
+              "prefill_toks_per_s": 32.83,
+              "prompt_tokens": 604.19,
+              "prompt_tokens_min": 602,
+              "prompt_tokens_max": 606,
+              "ttft_ms": 51856.57,
+              "tpot_ms": 39.39,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 19.47,
+              "decode_toks_per_s_per_req": 26.25,
+              "prefill_toks_per_s": 17.92,
+              "prompt_tokens": 604.41,
+              "prompt_tokens_min": 602,
+              "prompt_tokens_max": 608,
+              "ttft_ms": 102714.51,
+              "tpot_ms": 38.41,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096,
+          "meta": {
+            "recipe": "Tencent Hy4-Flash",
+            "model": "/models/Hy4-Flash-Strata-SQ-96",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-96-strata-w7900",
+              "model": "models/catalog.yaml#models.hy4-flash-sq-96",
+              "launch": "launches/catalog.yaml#launches.strata-docker",
+              "device": "devices/w7900.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "w7900",
+              "result_key": "w7900",
+              "image_device": "w7900",
+              "label": "Radeon PRO W7900",
+              "gpu": "Radeon PRO W7900",
+              "arch": "gfx1100",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1100"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 2
+              }
+            },
+            "model_spec": {
+              "path": "/models/Hy4-Flash-Strata-SQ-96",
+              "source": "strata-engine/Hy4-Flash-Strata",
+              "served_name": "strata-bench",
+              "quantization": "SQ-96",
+              "files": [
+                "Hy4-Flash-SQ-96.strata",
+                "Hy4-Flash-Engram-Q8.strata"
+              ],
+              "strata": {
+                "family": "hy4-flash",
+                "model": "SQ-96",
+                "path": "/models/Hy4-Flash-Strata-SQ-96"
+              },
+              "cleanup": true,
+              "id": "hy4-flash-sq-96",
+              "name": "Tencent Hy4-Flash",
+              "description": "Strata serving Tencent Hy4-Flash SQ-96 on one Radeon PRO W7900"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "0"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+              "id": "strata-docker",
+              "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-96-strata-w7900",
+                "model": "models/catalog.yaml#models.hy4-flash-sq-96",
+                "launch": "launches/catalog.yaml#launches.strata-docker",
+                "device": "devices/w7900.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-03T04:38:31Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "w7900",
+          "result_key": "w7900",
+          "image_device": "w7900",
+          "label": "Radeon PRO W7900",
+          "gpu": "Radeon PRO W7900",
+          "arch": "gfx1100",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1100"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 2
+          }
+        },
+        "model": {
+          "path": "/models/Hy4-Flash-Strata-SQ-96",
+          "source": "strata-engine/Hy4-Flash-Strata",
+          "served_name": "strata-bench",
+          "quantization": "SQ-96",
+          "files": [
+            "Hy4-Flash-SQ-96.strata",
+            "Hy4-Flash-Engram-Q8.strata"
+          ],
+          "strata": {
+            "family": "hy4-flash",
+            "model": "SQ-96",
+            "path": "/models/Hy4-Flash-Strata-SQ-96"
+          },
+          "cleanup": true,
+          "id": "hy4-flash-sq-96",
+          "name": "Tencent Hy4-Flash",
+          "description": "Strata serving Tencent Hy4-Flash SQ-96 on one Radeon PRO W7900"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+          "id": "strata-docker",
+          "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-96-strata-w7900",
+            "model": "models/catalog.yaml#models.hy4-flash-sq-96",
+            "launch": "launches/catalog.yaml#launches.strata-docker",
+            "device": "devices/w7900.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096
+        }
+      },
+      {
         "file": "results/w7900/inkling-2-mini-sq-10-strata-w7900.json",
         "config_source": "matrix",
         "spec_files": {
@@ -84649,6 +85947,829 @@
         }
       },
       {
+        "file": "results/w7900/qwen3.8-flash-next-ud-q5-k-xl-llamacpp-vs-strata-w7900.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-ud-q5-k-xl-llamacpp-vs-strata-w7900",
+          "model": "models/catalog.yaml#models.qwen3.8-flash-next-ud-q5-k-xl",
+          "launch": "launches/catalog.yaml#launches.w7900-llamacpp-hip-cpumoe",
+          "device": "devices/w7900.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-ud-q5-k-xl-llamacpp-vs-strata-w7900",
+        "model_file": "models/catalog.yaml#models.qwen3.8-flash-next-ud-q5-k-xl",
+        "launch_file": "launches/catalog.yaml#launches.w7900-llamacpp-hip-cpumoe",
+        "device_file": "devices/w7900.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen3.8-Flash-Next",
+          "description": "llama.cpp HIP serving Qwen3.8-Flash-Next UD-Q5_K_XL on one Radeon PRO W7900",
+          "metadata": {
+            "quantization": "UD-Q5_K_XL"
+          },
+          "model": "/models/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf",
+          "source": "unsloth/Qwen3.8-Flash-Next-GGUF",
+          "model_revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "llamacpp",
+          "container": "llamacpp",
+          "image": {
+            "ref": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29"
+          },
+          "image_tag": null,
+          "benchmark_ctx": 4096,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 8192
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib",
+            "HSA_NO_SCRATCH_RECLAIM": "1",
+            "HIP_FORCE_DEV_KERNARG": "1"
+          },
+          "command": "llama-server -m /models/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf -ngl 999 --cpu-moe -fa on --host {host} --port {port} -c {ctx} -np {nseq} --cache-ram 0"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 6.4,
+              "decode_toks_per_s_per_req": 7.83,
+              "prefill_toks_per_s": 139.75,
+              "prompt_tokens": 588,
+              "prompt_tokens_min": 588,
+              "prompt_tokens_max": 588,
+              "ttft_ms": 3791.49,
+              "tpot_ms": 127.74,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 14.09,
+              "decode_toks_per_s_per_req": 5.37,
+              "prefill_toks_per_s": 41.07,
+              "prompt_tokens": 586.5,
+              "prompt_tokens_min": 584,
+              "prompt_tokens_max": 588,
+              "ttft_ms": 12660.22,
+              "tpot_ms": 186.19,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 15.85,
+              "decode_toks_per_s_per_req": 1.48,
+              "prefill_toks_per_s": 13.39,
+              "prompt_tokens": 587.88,
+              "prompt_tokens_min": 583,
+              "prompt_tokens_max": 590,
+              "ttft_ms": 42077.77,
+              "tpot_ms": 682.65,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 17.57,
+              "decode_toks_per_s_per_req": 0.81,
+              "prefill_toks_per_s": 9.41,
+              "prompt_tokens": 587.41,
+              "prompt_tokens_min": 584,
+              "prompt_tokens_max": 590,
+              "ttft_ms": 70506.65,
+              "tpot_ms": 1265.34,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096,
+          "meta": {
+            "recipe": "Qwen3.8-Flash-Next",
+            "model": "/models/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf",
+            "runtime": "llamacpp",
+            "container": "llamacpp",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf -ngl 999 --cpu-moe -fa on --host 0.0.0.0 --port 8000 -c 20480 -np 32 --cache-ram 0",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-ud-q5-k-xl-llamacpp-vs-strata-w7900",
+              "model": "models/catalog.yaml#models.qwen3.8-flash-next-ud-q5-k-xl",
+              "launch": "launches/catalog.yaml#launches.w7900-llamacpp-hip-cpumoe",
+              "device": "devices/w7900.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "w7900",
+              "result_key": "w7900",
+              "image_device": "w7900",
+              "label": "Radeon PRO W7900",
+              "gpu": "Radeon PRO W7900",
+              "arch": "gfx1100",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1100"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 2
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf",
+              "source": "unsloth/Qwen3.8-Flash-Next-GGUF",
+              "served_name": "strata-bench",
+              "quantization": "UD-Q5_K_XL",
+              "revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+              "strata": {
+                "family": "unsloth",
+                "model": "UD-Q5_K_XL",
+                "path": "/models/Qwen3.8-Flash-Next/UD-Q5_K_XL"
+              },
+              "cleanup": true,
+              "id": "qwen3.8-flash-next-ud-q5-k-xl",
+              "name": "Qwen3.8-Flash-Next",
+              "description": "llama.cpp HIP serving Qwen3.8-Flash-Next UD-Q5_K_XL on one Radeon PRO W7900"
+            },
+            "launch_spec": {
+              "runtime": "llamacpp",
+              "backend": "ROCm/HIP",
+              "container": "llamacpp",
+              "image": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 32,
+                "ctx": 8192
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "0",
+                "LD_LIBRARY_PATH": "/app:/opt/rocm/lib",
+                "HSA_NO_SCRATCH_RECLAIM": "1",
+                "HIP_FORCE_DEV_KERNARG": "1"
+              },
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf -ngl 999 --cpu-moe -fa on --host 0.0.0.0 --port 8000 -c 20480 -np 32 --cache-ram 0",
+              "id": "w7900-llamacpp-hip-cpumoe",
+              "image_tag": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-ud-q5-k-xl-llamacpp-vs-strata-w7900",
+                "model": "models/catalog.yaml#models.qwen3.8-flash-next-ud-q5-k-xl",
+                "launch": "launches/catalog.yaml#launches.w7900-llamacpp-hip-cpumoe",
+                "device": "devices/w7900.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+              "image_resolved": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+              "image_digest": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+            "image_requested": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+            "image_tag": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+            "image_resolved": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+            "image_digest": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-03T03:54:41Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "w7900",
+          "result_key": "w7900",
+          "image_device": "w7900",
+          "label": "Radeon PRO W7900",
+          "gpu": "Radeon PRO W7900",
+          "arch": "gfx1100",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1100"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 2
+          }
+        },
+        "model": {
+          "path": "/models/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf",
+          "source": "unsloth/Qwen3.8-Flash-Next-GGUF",
+          "served_name": "strata-bench",
+          "quantization": "UD-Q5_K_XL",
+          "revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+          "strata": {
+            "family": "unsloth",
+            "model": "UD-Q5_K_XL",
+            "path": "/models/Qwen3.8-Flash-Next/UD-Q5_K_XL"
+          },
+          "cleanup": true,
+          "id": "qwen3.8-flash-next-ud-q5-k-xl",
+          "name": "Qwen3.8-Flash-Next",
+          "description": "llama.cpp HIP serving Qwen3.8-Flash-Next UD-Q5_K_XL on one Radeon PRO W7900"
+        },
+        "launch": {
+          "runtime": "llamacpp",
+          "backend": "ROCm/HIP",
+          "container": "llamacpp",
+          "image": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 8192
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib",
+            "HSA_NO_SCRATCH_RECLAIM": "1",
+            "HIP_FORCE_DEV_KERNARG": "1"
+          },
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf -ngl 999 --cpu-moe -fa on --host 0.0.0.0 --port 8000 -c 20480 -np 32 --cache-ram 0",
+          "id": "w7900-llamacpp-hip-cpumoe",
+          "image_tag": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-ud-q5-k-xl-llamacpp-vs-strata-w7900",
+            "model": "models/catalog.yaml#models.qwen3.8-flash-next-ud-q5-k-xl",
+            "launch": "launches/catalog.yaml#launches.w7900-llamacpp-hip-cpumoe",
+            "device": "devices/w7900.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+          "image_resolved": "ghcr.io/inferstation/llama-rocm-w7900:commit-29b52d398b29@sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+          "image_digest": "sha256:6727af2e60a8a8d1b9df68328202a7a0fd2d6f992e54a85ae6282a7ee642cf3d",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096
+        }
+      },
+      {
+        "file": "results/w7900/qwen3.8-flash-next-ud-q5-k-xl-strata-w7900.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-ud-q5-k-xl-strata-w7900",
+          "model": "models/catalog.yaml#models.qwen3.8-flash-next-ud-q5-k-xl",
+          "launch": "launches/catalog.yaml#launches.strata-docker",
+          "device": "devices/w7900.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-ud-q5-k-xl-strata-w7900",
+        "model_file": "models/catalog.yaml#models.qwen3.8-flash-next-ud-q5-k-xl",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker",
+        "device_file": "devices/w7900.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen3.8-Flash-Next",
+          "description": "Strata serving Qwen3.8-Flash-Next UD-Q5_K_XL on one Radeon PRO W7900",
+          "metadata": {
+            "quantization": "UD-Q5_K_XL"
+          },
+          "model": "/models/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf",
+          "source": "unsloth/Qwen3.8-Flash-Next-GGUF",
+          "model_revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": 4096,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "command": "env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-Q5_K_XL FAMILY=unsloth MODEL=UD-Q5_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize",
+            "api": "chat"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 49.1,
+              "decode_toks_per_s_per_req": 76.59,
+              "prefill_toks_per_s": 547.77,
+              "prompt_tokens": 640,
+              "prompt_tokens_min": 640,
+              "prompt_tokens_max": 640,
+              "ttft_ms": 947.76,
+              "tpot_ms": 13.06,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 51.17,
+              "decode_toks_per_s_per_req": 79.07,
+              "prefill_toks_per_s": 218.28,
+              "prompt_tokens": 640.5,
+              "prompt_tokens_min": 639,
+              "prompt_tokens_max": 642,
+              "ttft_ms": 4777.83,
+              "tpot_ms": 12.74,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 50.97,
+              "decode_toks_per_s_per_req": 77.65,
+              "prefill_toks_per_s": 74.28,
+              "prompt_tokens": 639.88,
+              "prompt_tokens_min": 635,
+              "prompt_tokens_max": 642,
+              "ttft_ms": 19570.76,
+              "tpot_ms": 12.94,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 50.82,
+              "decode_toks_per_s_per_req": 77.34,
+              "prefill_toks_per_s": 40.1,
+              "prompt_tokens": 640.09,
+              "prompt_tokens_min": 638,
+              "prompt_tokens_max": 642,
+              "ttft_ms": 39826.84,
+              "tpot_ms": 12.98,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096,
+          "meta": {
+            "recipe": "Qwen3.8-Flash-Next",
+            "model": "/models/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-Q5_K_XL FAMILY=unsloth MODEL=UD-Q5_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-ud-q5-k-xl-strata-w7900",
+              "model": "models/catalog.yaml#models.qwen3.8-flash-next-ud-q5-k-xl",
+              "launch": "launches/catalog.yaml#launches.strata-docker",
+              "device": "devices/w7900.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "w7900",
+              "result_key": "w7900",
+              "image_device": "w7900",
+              "label": "Radeon PRO W7900",
+              "gpu": "Radeon PRO W7900",
+              "arch": "gfx1100",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1100"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 2
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf",
+              "source": "unsloth/Qwen3.8-Flash-Next-GGUF",
+              "served_name": "strata-bench",
+              "quantization": "UD-Q5_K_XL",
+              "revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+              "strata": {
+                "family": "unsloth",
+                "model": "UD-Q5_K_XL",
+                "path": "/models/Qwen3.8-Flash-Next/UD-Q5_K_XL"
+              },
+              "cleanup": true,
+              "id": "qwen3.8-flash-next-ud-q5-k-xl",
+              "name": "Qwen3.8-Flash-Next",
+              "description": "Strata serving Qwen3.8-Flash-Next UD-Q5_K_XL on one Radeon PRO W7900"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "0"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-Q5_K_XL FAMILY=unsloth MODEL=UD-Q5_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+              "id": "strata-docker",
+              "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-ud-q5-k-xl-strata-w7900",
+                "model": "models/catalog.yaml#models.qwen3.8-flash-next-ud-q5-k-xl",
+                "launch": "launches/catalog.yaml#launches.strata-docker",
+                "device": "devices/w7900.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-03T03:27:10Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "w7900",
+          "result_key": "w7900",
+          "image_device": "w7900",
+          "label": "Radeon PRO W7900",
+          "gpu": "Radeon PRO W7900",
+          "arch": "gfx1100",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1100"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 2
+          }
+        },
+        "model": {
+          "path": "/models/Qwen3.8-Flash-Next/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf",
+          "source": "unsloth/Qwen3.8-Flash-Next-GGUF",
+          "served_name": "strata-bench",
+          "quantization": "UD-Q5_K_XL",
+          "revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+          "strata": {
+            "family": "unsloth",
+            "model": "UD-Q5_K_XL",
+            "path": "/models/Qwen3.8-Flash-Next/UD-Q5_K_XL"
+          },
+          "cleanup": true,
+          "id": "qwen3.8-flash-next-ud-q5-k-xl",
+          "name": "Qwen3.8-Flash-Next",
+          "description": "Strata serving Qwen3.8-Flash-Next UD-Q5_K_XL on one Radeon PRO W7900"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 env MODEL_PATH=/models/Qwen3.8-Flash-Next/UD-Q5_K_XL FAMILY=unsloth MODEL=UD-Q5_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+          "id": "strata-docker",
+          "image_tag": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-ud-q5-k-xl-strata-w7900",
+            "model": "models/catalog.yaml#models.qwen3.8-flash-next-ud-q5-k-xl",
+            "launch": "launches/catalog.yaml#launches.strata-docker",
+            "device": "devices/w7900.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "image_resolved": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "image_digest": "sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096
+        }
+      },
+      {
         "file": "results/w7900/qwen3.8-flash-next-ud-q6-k-xl-llamacpp-vs-strata-w7900.json",
         "config_source": "matrix",
         "spec_files": {
@@ -116715,7 +118836,7 @@
             "port": 8000,
             "host": "0.0.0.0",
             "nseq": 4,
-            "ctx": 32768
+            "ctx": 16384
           },
           "env": {
             "HIP_VISIBLE_DEVICES": "0",
@@ -117146,7 +119267,7 @@
             "port": 8000,
             "host": "0.0.0.0",
             "nseq": 4,
-            "ctx": 32768
+            "ctx": 16384
           },
           "env": {
             "HIP_VISIBLE_DEVICES": "0",
@@ -117577,7 +119698,7 @@
             "port": 8000,
             "host": "0.0.0.0",
             "nseq": 4,
-            "ctx": 32768
+            "ctx": 16384
           },
           "env": {
             "HIP_VISIBLE_DEVICES": "0",
