@@ -172,6 +172,11 @@ RUNS = [
 ]
 
 # llama.cpp launch per device; models larger than the R9700's 32 GB keep the experts in RAM.
+HALO_16K = {
+    "swift-1.5-qwen3.8-flash-next-iq3-s", "qwen3.8-flash-next-gsq-rco-iq3-s",
+    "qwen3.8-flash-next-ud-q5-k-xl", "qwen3.8-flash-next-ud-q2-k-xl", "qwen3.8-flash-next-ud-iq3-xxs",
+    "qwen3.8-flash-next-ud-q3-k-xl", "qwen3.8-flash-next-ud-iq4-xs-v31", "qwen3.8-flash-next-gyro-m",
+}
 BIG_FOR_R9700 = ("qwen3.8", "swift", "gyro", "-q8-0")
 
 
@@ -243,9 +248,11 @@ def matrices_block() -> str:
                     if d == R and any(k in m["slug"] for k in ("qwen3.8", "swift")):
                         launch = ('{ref: strata-docker, defaults: {ctx: 16384}, '
                                   'env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}')
-                # Swift IQ3_S at 32k context ran the 128 GB Halo host out of memory during the
-                # benchmark (12-03, halo4: kernel OOM killed strata twice); 16k leaves headroom.
-                if runtime == "strata" and d == H and m["slug"] == "swift-1.5-qwen3.8-flash-next-iq3-s":
+                # The larger Qwen3.8-family packs at 32k context ran the 128 GB Halo out of memory
+                # (12-03: Swift IQ3_S killed by the kernel OOM killer; UD-Q3_K_XL "ExpertCache:
+                # cudaMalloc(52.32 GiB) failed", Strata suggests 16k). Runs already published at
+                # 32k keep it.
+                if runtime == "strata" and d == H and m["slug"] in HALO_16K:
                     launch = "{ref: strata-docker, defaults: {ctx: 16384}}"
                 what = "Strata" if runtime == "strata" else "llama.cpp HIP"
                 card = {H: "Strix Halo", R: "one Radeon AI PRO R9700", W: "one Radeon PRO W7900"}[d]
