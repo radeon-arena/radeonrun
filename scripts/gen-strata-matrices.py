@@ -241,6 +241,10 @@ def matrices_block() -> str:
                     if d == R and any(k in m["slug"] for k in ("qwen3.8", "swift")):
                         launch = ('{ref: strata-docker, defaults: {ctx: 16384}, '
                                   'env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}')
+                # Swift IQ3_S at 32k context ran the 128 GB Halo host out of memory during the
+                # benchmark (12-03, halo4: kernel OOM killed strata twice); 16k leaves headroom.
+                if runtime == "strata" and d == H and m["slug"] == "swift-1.5-qwen3.8-flash-next-iq3-s":
+                    launch = "{ref: strata-docker, defaults: {ctx: 16384}}"
                 what = "Strata" if runtime == "strata" else "llama.cpp HIP"
                 card = {H: "Strix Halo", R: "one Radeon AI PRO R9700", W: "one Radeon PRO W7900"}[d]
                 out.append(f"  {name}:\n    name: {yaml_str(m['name'])}\n")

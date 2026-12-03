@@ -1656,7 +1656,7 @@ matrices:
     name: "Swift 1.5 (Qwen3.8-Flash-Next)"
     description: "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO IQ3_S on Strix Halo"
     model: swift-1.5-qwen3.8-flash-next-iq3-s
-    launch: strata-docker
+    launch: {ref: strata-docker, defaults: {ctx: 16384}}
     device: halo
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
