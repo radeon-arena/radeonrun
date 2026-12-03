@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-03T05:34:16.359166+00:00",
+  "generated_at": "2026-12-03T05:44:14.440826+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "61bb31d933980321a2ca7c8560629d1bcc0cc26c",
-  "short_commit": "61bb31d",
+  "commit": "43874c0a6b8863c52efbf995ac4909542fd9e5e4",
+  "short_commit": "43874c0",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -213,6 +213,7 @@
       "qwen3.8-flash-next-coder-gsq-rco-iq1-m-strata-w7900.json",
       "qwen3.8-flash-next-gsq-rco-iq2-xs-strata-w7900.json",
       "qwen3.8-flash-next-gsq-rco-iq3-s-strata-w7900.json",
+      "qwen3.8-flash-next-gsq-rco-iq3-xxs-strata-w7900.json",
       "qwen3.8-flash-next-gsq-rco-q2-0-strata-w7900.json",
       "qwen3.8-flash-next-gyro-m-strata-w7900.json",
       "qwen3.8-flash-next-gyro-s-strata-w7900.json",
