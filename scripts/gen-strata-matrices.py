@@ -135,7 +135,8 @@ RUNS = [
     (unsloth38_v31("UD-Q3_K_XL", 4), [H, R, W], [H, R, W]),
     (unsloth38_v31("UD-IQ4_XS", 4, model="UD-IQ4_XS-v31"), [H, R, W], [H, R, W]),
     # Swift 1.5 fine-tune, Gyro trellis packs (AMD experimental in Strata)
-    (swift("Q2_0"), [H, R, W], []),
+    # No Swift Q2_0: Strata 0.2.22 offers Q2_0 for the ISTA-DASLab files only (families: qwen);
+    # Swift 1.5's Q2_0 splits one layer's experts across its two shards (Strata #171).
     (swift("IQ2_XS"), [H, R, W], []),
     (swift("IQ3_XXS"), [H, R, W], []),
     (swift("IQ3_S"), [H, R, W], []),

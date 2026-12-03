@@ -242,14 +242,6 @@ models:
     revision: d96201194f103c906994f283f504209dc8d2a10c
     strata: {family: unsloth, model: UD-IQ4_XS-v31, path: /models/Qwen3.8-Flash-Next-v31/UD-IQ4_XS}
     cleanup: true
-  swift-1.5-qwen3.8-flash-next-q2-0:
-    path: /models/Swift-1.5-Qwen3.8-Flash-Next-Q2_0/Swift-Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf
-    source: ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF
-    served_name: strata-bench
-    quantization: "GSQ-RCO Q2_0"
-    revision: 99bb8f7f95c7aa7b24a36a7786a4f657b30f5d3d
-    strata: {family: swift, model: Q2_0, path: /models/Swift-1.5-Qwen3.8-Flash-Next-Q2_0}
-    cleanup: true
   swift-1.5-qwen3.8-flash-next-iq2-xs:
     path: /models/Swift-1.5-Qwen3.8-Flash-Next-IQ2_XS/Swift-Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf
     source: ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF

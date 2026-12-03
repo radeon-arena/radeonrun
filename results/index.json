@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-03T01:03:55.894323+00:00",
+  "generated_at": "2026-12-03T01:24:13.773220+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "ec63074ef231c7e3e316f9cd6aa8968d0ec934e3",
-  "short_commit": "ec63074",
+  "commit": "65d3aa98f12165d64cd8e0b23b7c472889de51ef",
+  "short_commit": "65d3aa9",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -207,6 +207,8 @@
       "qwen3.8-27b-ud-q4-k-m-llamacpp-w7900.json",
       "qwen3.8-flash-next-coder-gsq-rco-iq1-m-strata-w7900.json",
       "qwen3.8-flash-next-gsq-rco-q2-0-strata-w7900.json",
+      "qwen3.8-flash-next-q8-0-llamacpp-vs-strata-w7900.json",
+      "qwen3.8-flash-next-q8-0-strata-w7900.json",
       "qwen3.8-flash-next-ud-iq1-m-llamacpp-vs-strata-w7900.json",
       "qwen3.8-flash-next-ud-iq1-m-strata-w7900.json",
       "qwen3.8-flash-next-ud-iq2-xs-llamacpp-vs-strata-w7900.json",
@@ -226,7 +228,9 @@
       "qwen3.8-flash-next-ud-q3-k-xl-strata-w7900.json",
       "qwen3.8-flash-next-ud-q4-k-xl-llamacpp-vs-strata-w7900.json",
       "qwen3.8-flash-next-ud-q4-k-xl-llamacpp-w7900-4gpu.json",
-      "qwen3.8-flash-next-ud-q4-k-xl-strata-w7900.json"
+      "qwen3.8-flash-next-ud-q4-k-xl-strata-w7900.json",
+      "qwen3.8-flash-next-ud-q6-k-xl-llamacpp-vs-strata-w7900.json",
+      "qwen3.8-flash-next-ud-q6-k-xl-strata-w7900.json"
     ],
     "r9700": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp-r9700-4gpu.json",

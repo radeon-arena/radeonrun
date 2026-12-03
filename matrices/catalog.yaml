@@ -1596,30 +1596,6 @@ matrices:
     device: w7900
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
-  swift-1.5-qwen3.8-flash-next-q2-0-strata:
-    name: "Swift 1.5 (Qwen3.8-Flash-Next)"
-    description: "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO Q2_0 on Strix Halo"
-    model: swift-1.5-qwen3.8-flash-next-q2-0
-    launch: strata-docker
-    device: halo
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  swift-1.5-qwen3.8-flash-next-q2-0-strata-r9700:
-    name: "Swift 1.5 (Qwen3.8-Flash-Next)"
-    description: "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO Q2_0 on one Radeon AI PRO R9700"
-    model: swift-1.5-qwen3.8-flash-next-q2-0
-    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
-    device: r9700
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
-  swift-1.5-qwen3.8-flash-next-q2-0-strata-w7900:
-    name: "Swift 1.5 (Qwen3.8-Flash-Next)"
-    description: "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO Q2_0 on one Radeon PRO W7900"
-    model: swift-1.5-qwen3.8-flash-next-q2-0
-    launch: {ref: strata-docker, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0"}}
-    device: w7900
-    benchmark: halo-arena-v1
-    benchmark_ctx: 4096
   swift-1.5-qwen3.8-flash-next-iq2-xs-strata:
     name: "Swift 1.5 (Qwen3.8-Flash-Next)"
     description: "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO IQ2_XS on Strix Halo"
