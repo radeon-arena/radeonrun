@@ -167,8 +167,8 @@ shard), may be `.strata` files, and set `cleanup: true` so the runner deletes th
   `/sys/class/kfd`), taking the highest-numbered cards first, and the run is pinned to them with
   `--visible-devices`, so other users on other cards do not block it; on Halo `scripts/gpu_watch.py check` requires that no process holds the GPU;
 - during the run, `scripts/gpu_watch.py run` samples every 15 s which processes hold the GPU
-  (`/sys/class/kfd/kfd/proc`) and the busy percentage; processes in containers this job created
-  are ours;
+  (`/sys/class/kfd/kfd/proc`) and the busy percentage; processes in the `radeonrun_<recipe>`
+  container this job created are ours (another user's container started during the run is not);
 - afterwards `gpu_watch.py report` lists any other process that held 256 MiB or more on a card the run
   used (user, host or container, samples seen, VRAM). If there was one, the result is discarded.
 

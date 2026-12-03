@@ -25,7 +25,7 @@ import time
 from datetime import datetime
 
 KFD = "/sys/class/kfd/kfd/proc"
-_created: dict[str, float | None] = {}
+_created: dict[str, tuple[float | None, str]] = {}
 
 
 def _read(path: str) -> str:
@@ -41,22 +41,23 @@ def _container_id(pid: str) -> str | None:
     return m.group(1) if m else None
 
 
-def _container_created(cid: str) -> float | None:
+def _container_created(cid: str) -> tuple[float | None, str]:
+    """(creation time, name) of a container."""
     if cid in _created:
         return _created[cid]
     docker = shlex.split(os.environ.get("RADEONRUN_DOCKER") or "docker")
-    value = None
+    value, name = None, ""
     try:
         out = subprocess.run(docker + ["inspect", "-f", "{{.Created}}|{{.Name}}", cid],
                              capture_output=True, text=True, timeout=20, check=False).stdout.strip()
-        stamp = out.split("|", 1)[0]
+        stamp, _, name = out.partition("|")
         if stamp:
             stamp = re.sub(r"\.(\d{6})\d*", r".\1", stamp).replace("Z", "+00:00")
             value = datetime.fromisoformat(stamp).timestamp()
     except (OSError, ValueError, subprocess.SubprocessError):
         value = None
-    _created[cid] = value
-    return value
+    _created[cid] = (value, name.lstrip("/"))
+    return _created[cid]
 
 
 def _user(pid: str) -> str:
@@ -76,8 +77,11 @@ def sample(since: float) -> dict:
         if not pid.isdigit():
             continue
         cid = _container_id(pid)
-        created = _container_created(cid) if cid else None
-        ours = bool(cid) and created is not None and created >= since - 5
+        created, name = _container_created(cid) if cid else (None, "")
+        # Our server container is named radeonrun_<recipe> (run-recipe.py). Another user's
+        # container started during the run is not ours: counting it once made its cards "our
+        # cards" and flagged everyone on them (12-03, R9700).
+        ours = bool(cid) and created is not None and created >= since - 5 and name.startswith("radeonrun_")
         gpus = {}
         for f in glob.glob(f"{path}/vram_*"):
             try:
@@ -144,7 +148,9 @@ def report(args: argparse.Namespace) -> int:
         for p in row["procs"]:
             if p["ours"] or p["vram_mib"] < args.min_mib:
                 continue
-            if our_gpus and not any(mib and g in our_gpus for g, mib in p.get("gpus", {}).items()):
+            # Only memory on our cards counts: a process on another card may keep a small
+            # context on every card it can see.
+            if our_gpus and sum(mib for g, mib in p.get("gpus", {}).items() if g in our_gpus) < args.min_mib:
                 continue
             key = (p["pid"], p["comm"], p["user"], p["container"])
             seen = foreign.setdefault(key, {"first": row["t"], "last": row["t"], "samples": 0, "vram_mib": 0})
