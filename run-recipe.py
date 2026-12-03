@@ -407,6 +407,49 @@ def ensure_image(container: str, recipe: dict, device: str,
 EXIT_NO_DISK = 75
 
 
+def _curl_download(repo: str, revision: str | None, files: list | None, include, dest_dir: Path) -> int:
+    """Fetch a repo's files (named, or matching `include`) with resumable curl into dest_dir."""
+    import fnmatch
+    import subprocess
+    import urllib.parse
+    rev = revision or "main"
+    names = list(files or [])
+    if not names:
+        try:
+            from huggingface_hub import HfApi
+            listed = HfApi().list_repo_files(repo, revision=rev)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[setup] could not list {repo}@{rev}: {exc}", file=sys.stderr)
+            return 1
+        pats = include if isinstance(include, list) else [include or "*"]
+        names = [n for n in listed if any(fnmatch.fnmatch(n, p) for p in pats)]
+    if not names:
+        print(f"[setup] no files in {repo}@{rev} match {include}", file=sys.stderr)
+        return 1
+    hdr = []
+    if os.environ.get("HF_TOKEN"):
+        hdr = ["-H", f"Authorization: Bearer {os.environ['HF_TOKEN']}"]
+    for name in names:
+        out = Path(dest_dir) / name
+        if out.is_file():
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        part = out.with_name(out.name + ".part")     # never leave a partial file under the real name
+        url = f"https://huggingface.co/{repo}/resolve/{urllib.parse.quote(rev, safe='')}/{urllib.parse.quote(name)}"
+        print(f"[setup] curl {repo}@{rev} {name}")
+        rc = subprocess.call(["curl", "-fL", "-C", "-", "--retry", "10", "--retry-delay", "15",
+                              "--retry-all-errors", "--connect-timeout", "30", "-sS",
+                              *hdr, "-o", str(part), url])
+        if rc != 0:
+            return rc
+        part.rename(out)
+    # The earlier hf attempt's partial blobs would make the directory look interrupted.
+    cache = Path(dest_dir) / ".cache" / "huggingface" / "download"
+    for p in cache.rglob("*.incomplete") if cache.is_dir() else []:
+        p.unlink(missing_ok=True)
+    return 0
+
+
 def setup_model(recipe: dict, force: bool = False) -> int:
     """Stage a recipe's model from its HF `source` into the host MODELS_DIR.
 
@@ -471,13 +514,13 @@ def setup_model(recipe: dict, force: bool = False) -> int:
         pass
     print(f"[setup] {' '.join(cmd)}")
     # Retry: large xet downloads sometimes fail part-way with a 401 from the xet CAS server
-    # (its short-lived token); a new attempt resumes from what is already on disk. A single
-    # file of tens of GB can hit that 401 every time (Gyro-M TQ2_0, 92 GB, 12-03: three
-    # failures), so the later attempts use plain resumable HTTP instead of xet.
+    # (its short-lived token). A file of tens of GB can hit that 401 every time (Gyro-M TQ2_0,
+    # 92 GB, 12-03), and hf 2.x refuses such files without xet ("too large to be downloaded
+    # using the regular download method"), so the later attempts fetch the files with curl
+    # from the resolve URL, which resumes a partial file.
     for attempt in range(1, 4):
-        if attempt > 1:
-            env["HF_HUB_DISABLE_XET"] = "1"
-        rc = subprocess.call(cmd, env=env)
+        rc = subprocess.call(cmd, env=env) if attempt == 1 else _curl_download(
+            repo, revision, files, include, dest_dir)
         if rc == 0:
             break
         print(f"[setup] download attempt {attempt} failed (rc={rc})", file=sys.stderr)
