@@ -177,7 +177,7 @@ failed: the job succeeds with a "Not run: …" warning and summary, and nothing 
 it when the card is free. Real failures (download, server start, benchmark) still fail the job.
 Runs are named "<recipe> on <runner or device>".
 
-Each job also prints disk usage first and clears the runner user's hf_xet chunk cache. Containers are always removed with their anonymous volumes (`docker rm -f -v`): the Strata image keeps its installs and converted packs in an anonymous `/data` volume, which otherwise stays behind after every run (12-02: 18 such volumes held about 190 GB on halo3). Docker
+Each job also prints disk usage first and clears the runner user's hf_xet chunk cache. A model download is tried three times; the second and third attempts set `HF_HUB_DISABLE_XET=1` (plain resumable HTTP), because xet can fail a very large single file with a 401 on every attempt. Containers are always removed with their anonymous volumes (`docker rm -f -v`): the Strata image keeps its installs and converted packs in an anonymous `/data` volume, which otherwise stays behind after every run (12-02: 18 such volumes held about 190 GB on halo3). Docker
 images and build cache are shared with other users on these hosts and are not pruned.
 
 ## Device and result keys
