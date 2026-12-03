@@ -63,7 +63,8 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf ./* ./.??* 2>/dev/null || true
-          curl -fL --connect-timeout 20 --max-time 120 \
+          # --retry-all-errors: a DNS lookup timeout on the lab network (curl 28) failed a run (12-03).
+          curl -fL --connect-timeout 20 --max-time 120 --retry 5 --retry-delay 15 --retry-all-errors \
             -o /tmp/radeonrun-${GITHUB_RUN_ID}.tgz \
             "https://codeload.github.com/${GITHUB_REPOSITORY}/tar.gz/${GITHUB_SHA}"
           tar -xzf /tmp/radeonrun-${GITHUB_RUN_ID}.tgz --strip-components=1
