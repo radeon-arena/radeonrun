@@ -252,8 +252,12 @@ def matrices_block() -> str:
                 # (12-03: Swift IQ3_S killed by the kernel OOM killer; UD-Q3_K_XL "ExpertCache:
                 # cudaMalloc(52.32 GiB) failed", Strata suggests 16k). Runs already published at
                 # 32k keep it (UD-Q5_K_XL passed at 32k on halo3, 12-03).
+                # Their tuning pass also ran the host out of memory or left the engine unable to
+                # start again in time (12-04, halo3 UD-IQ3_XXS: kernel OOM during tuning), so they
+                # start once with Strata's standard settings (TUNE=skip).
                 if runtime == "strata" and d == H and m["slug"] in HALO_16K:
-                    launch = "{ref: strata-docker, defaults: {ctx: 16384}}"
+                    tune = "quick" if m["slug"] == "qwen3.8-flash-next-gyro-m" else "skip"  # Gyro-M passed tuned
+                    launch = f"{{ref: strata-docker, defaults: {{ctx: 16384, tune: {tune}}}}}"
                 what = "Strata" if runtime == "strata" else "llama.cpp HIP"
                 card = {H: "Strix Halo", R: "one Radeon AI PRO R9700", W: "one Radeon PRO W7900"}[d]
                 out.append(f"  {name}:\n    name: {yaml_str(m['name'])}\n")

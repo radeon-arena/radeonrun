@@ -611,7 +611,7 @@ launches:
       build: {enabled: false}
     topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
     # PARALLEL is left to Strata ("fitted to the card"); a fixed 8 slots did not fit a 32 GB R9700.
-    defaults: {port: 8000, host: 0.0.0.0, nseq: 4, ctx: 32768}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 4, ctx: 32768, tune: quick}
     env: {}
     client: {api: chat, api_key: radeonrun-local-bench, ready_timeout_s: 7200}
     # As in Strata's docs/DOCKER.md: pinned host memory for the experts kept in RAM.
@@ -621,7 +621,7 @@ launches:
     mods: []
     command: >-
       env MODEL_PATH={model.strata.path} FAMILY={model.strata.family} MODEL={model.strata.model}
-      PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE=quick
+      PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune}
       STRATA_ENGINE_READY_S=3600
       /opt/strata/entrypoint.sh run
 
