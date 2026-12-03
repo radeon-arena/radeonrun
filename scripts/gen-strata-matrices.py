@@ -177,6 +177,8 @@ BIG_FOR_R9700 = ("qwen3.8", "swift", "gyro", "-q8-0")
 
 def llama_launch(slug: str, device: str) -> str:
     if device == H:
+        if "qwen3.8" in slug:  # needs a llama.cpp that knows qwen4exp
+            return "{ref: llamacpp-hip-2611, defaults: {ctx: 8192}}"
         return "{ref: llamacpp-hip, defaults: {ctx: 8192}}"
     if device == W:
         # 48 GB per card: only the Qwen3.8-Flash-Next sizes need the experts in RAM.
