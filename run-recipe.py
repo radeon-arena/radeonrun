@@ -471,8 +471,12 @@ def setup_model(recipe: dict, force: bool = False) -> int:
         pass
     print(f"[setup] {' '.join(cmd)}")
     # Retry: large xet downloads sometimes fail part-way with a 401 from the xet CAS server
-    # (its short-lived token); a new attempt resumes from what is already on disk.
+    # (its short-lived token); a new attempt resumes from what is already on disk. A single
+    # file of tens of GB can hit that 401 every time (Gyro-M TQ2_0, 92 GB, 12-03: three
+    # failures), so the later attempts use plain resumable HTTP instead of xet.
     for attempt in range(1, 4):
+        if attempt > 1:
+            env["HF_HUB_DISABLE_XET"] = "1"
         rc = subprocess.call(cmd, env=env)
         if rc == 0:
             break
