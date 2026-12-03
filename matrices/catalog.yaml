@@ -1032,7 +1032,7 @@ matrices:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next GSQ-RCO IQ3_S on Strix Halo"
     model: qwen3.8-flash-next-gsq-rco-iq3-s
-    launch: strata-docker
+    launch: {ref: strata-docker, defaults: {ctx: 16384}}
     device: halo
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
@@ -1168,7 +1168,7 @@ matrices:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next UD-Q5_K_XL on Strix Halo"
     model: qwen3.8-flash-next-ud-q5-k-xl
-    launch: strata-docker
+    launch: {ref: strata-docker, defaults: {ctx: 16384}}
     device: halo
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
@@ -1416,7 +1416,7 @@ matrices:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next UD-Q2_K_XL (Unsloth Dynamic v3.1) on Strix Halo"
     model: qwen3.8-flash-next-ud-q2-k-xl
-    launch: strata-docker
+    launch: {ref: strata-docker, defaults: {ctx: 16384}}
     device: halo
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
@@ -1464,7 +1464,7 @@ matrices:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next UD-IQ3_XXS (Unsloth Dynamic v3.1) on Strix Halo"
     model: qwen3.8-flash-next-ud-iq3-xxs
-    launch: strata-docker
+    launch: {ref: strata-docker, defaults: {ctx: 16384}}
     device: halo
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
@@ -1512,7 +1512,7 @@ matrices:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next UD-Q3_K_XL (Unsloth Dynamic v3.1) on Strix Halo"
     model: qwen3.8-flash-next-ud-q3-k-xl
-    launch: strata-docker
+    launch: {ref: strata-docker, defaults: {ctx: 16384}}
     device: halo
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
@@ -1560,7 +1560,7 @@ matrices:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next UD-IQ4_XS (Unsloth Dynamic v3.1) on Strix Halo"
     model: qwen3.8-flash-next-ud-iq4-xs-v31
-    launch: strata-docker
+    launch: {ref: strata-docker, defaults: {ctx: 16384}}
     device: halo
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
@@ -1704,7 +1704,7 @@ matrices:
     name: "Qwen3.8-Flash-Next"
     description: "Strata serving Qwen3.8-Flash-Next Gyro-M TQ2_0 on Strix Halo"
     model: qwen3.8-flash-next-gyro-m
-    launch: strata-docker
+    launch: {ref: strata-docker, defaults: {ctx: 16384}}
     device: halo
     benchmark: halo-arena-v1
     benchmark_ctx: 4096
