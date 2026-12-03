@@ -1,0 +1,216 @@
+{
+  "profile": "halo-arena-v1",
+  "framework": "llama-benchy",
+  "methodology": {
+    "version": 2,
+    "prompt_policy": "server-tokenized-distinct-prefix",
+    "timing_window": "completion-requests-only",
+    "prompt_tokens_source": "server-usage-or-preflight-tokenize",
+    "api": "chat"
+  },
+  "measurements": [
+    {
+      "decode_toks_per_s": 21.96,
+      "decode_toks_per_s_per_req": 26.98,
+      "prefill_toks_per_s": 472.09,
+      "prompt_tokens": 605,
+      "prompt_tokens_min": 605,
+      "prompt_tokens_max": 605,
+      "ttft_ms": 1121.61,
+      "tpot_ms": 37.06,
+      "requests_ok": 1,
+      "requests_total": 1,
+      "depth": 0,
+      "concurrency": 1,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 20.72,
+      "decode_toks_per_s_per_req": 25.22,
+      "prefill_toks_per_s": 149.65,
+      "prompt_tokens": 603.25,
+      "prompt_tokens_min": 602,
+      "prompt_tokens_max": 604,
+      "ttft_ms": 10478.38,
+      "tpot_ms": 39.67,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "depth": 0,
+      "concurrency": 4,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 21.22,
+      "decode_toks_per_s_per_req": 26.23,
+      "prefill_toks_per_s": 43.66,
+      "prompt_tokens": 604.19,
+      "prompt_tokens_min": 602,
+      "prompt_tokens_max": 606,
+      "ttft_ms": 45875.73,
+      "tpot_ms": 38.44,
+      "requests_ok": 16,
+      "requests_total": 16,
+      "depth": 0,
+      "concurrency": 16,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 21.78,
+      "decode_toks_per_s_per_req": 27.05,
+      "prefill_toks_per_s": 23.69,
+      "prompt_tokens": 603.78,
+      "prompt_tokens_min": 601,
+      "prompt_tokens_max": 606,
+      "ttft_ms": 91804.25,
+      "tpot_ms": 37.22,
+      "requests_ok": 32,
+      "requests_total": 32,
+      "depth": 0,
+      "concurrency": 32,
+      "pp": 512,
+      "tg": 128
+    }
+  ],
+  "failed_points": 0,
+  "skipped_points": 0,
+  "max_context": 4096,
+  "meta": {
+    "recipe": "Tencent Hy4-Flash",
+    "model": "/models/Hy4-Flash-Strata-SQ-96",
+    "runtime": "strata",
+    "container": "strata",
+    "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+    "config_source": "matrix",
+    "spec_files": {
+      "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-96-strata",
+      "model": "models/catalog.yaml#models.hy4-flash-sq-96",
+      "launch": "launches/catalog.yaml#launches.strata-docker",
+      "device": "devices/halo.yaml",
+      "benchmark": "benchmarking/halo-arena-v1.yaml",
+      "legacy_recipe": null
+    },
+    "device": {
+      "spec_version": "1",
+      "id": "halo",
+      "result_key": "strix",
+      "image_device": "halo",
+      "label": "Strix Halo",
+      "gpu": "Radeon 8060S (Strix Halo)",
+      "arch": "gfx1151",
+      "runner_labels": [
+        "self-hosted",
+        "gfx1151"
+      ],
+      "topology": {
+        "kind": "single-gpu",
+        "default_gpu_count": 1,
+        "runner_capacity": 1
+      }
+    },
+    "model_spec": {
+      "path": "/models/Hy4-Flash-Strata-SQ-96",
+      "source": "strata-engine/Hy4-Flash-Strata",
+      "served_name": "strata-bench",
+      "quantization": "SQ-96",
+      "files": [
+        "Hy4-Flash-SQ-96.strata",
+        "Hy4-Flash-Engram-Q8.strata"
+      ],
+      "strata": {
+        "family": "hy4-flash",
+        "model": "SQ-96",
+        "path": "/models/Hy4-Flash-Strata-SQ-96"
+      },
+      "cleanup": true,
+      "id": "hy4-flash-sq-96",
+      "name": "Tencent Hy4-Flash",
+      "description": "Strata serving Tencent Hy4-Flash SQ-96 on Strix Halo"
+    },
+    "launch_spec": {
+      "runtime": "strata",
+      "backend": "ROCm/HIP (Strata engine)",
+      "container": "strata",
+      "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+      "topology": {
+        "node_count": 1,
+        "gpu_count": 1,
+        "tensor_parallel_size": 1
+      },
+      "defaults": {
+        "port": 8000,
+        "host": "0.0.0.0",
+        "nseq": 4,
+        "ctx": 32768
+      },
+      "env": {},
+      "client": {
+        "api": "chat",
+        "api_key": "radeonrun-local-bench",
+        "ready_timeout_s": 7200
+      },
+      "docker_args": [
+        "--ulimit",
+        "memlock=-1:-1",
+        "--shm-size",
+        "2g"
+      ],
+      "mods": [],
+      "command": "env MODEL_PATH=/models/Hy4-Flash-Strata-SQ-96 FAMILY=hy4-flash MODEL=SQ-96 PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick /opt/strata/entrypoint.sh run",
+      "id": "strata-docker",
+      "image_tag": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+      "config_source": "matrix",
+      "spec_files": {
+        "matrix": "matrices/catalog.yaml#matrices.hy4-flash-sq-96-strata",
+        "model": "models/catalog.yaml#models.hy4-flash-sq-96",
+        "launch": "launches/catalog.yaml#launches.strata-docker",
+        "device": "devices/halo.yaml",
+        "benchmark": "benchmarking/halo-arena-v1.yaml",
+        "legacy_recipe": null
+      },
+      "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+      "image_resolved": "ghcr.io/niko1221/strata@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+      "image_digest": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+      "image_id": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+    },
+    "benchmark_spec": {
+      "framework": "llama-benchy",
+      "metadata": {
+        "name": "halo-arena-v1",
+        "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+        "version": "1"
+      },
+      "args": {
+        "depth": [
+          0
+        ],
+        "pp": [
+          512
+        ],
+        "tg": [
+          128
+        ],
+        "concurrency": [
+          1,
+          4,
+          16,
+          32
+        ],
+        "prefix_caching": true,
+        "warmup": 1,
+        "runs": 3
+      },
+      "id": "halo-arena-v1",
+      "file": "benchmarking/halo-arena-v1.yaml"
+    },
+    "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+    "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+    "image_tag": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+    "image_resolved": "ghcr.io/niko1221/strata@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+    "image_digest": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429",
+    "image_id": "sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+  },
+  "generated_at": "2026-12-03T02:14:02Z"
+}
