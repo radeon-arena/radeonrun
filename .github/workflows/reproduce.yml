@@ -173,8 +173,16 @@ jobs:
           pin=()
           if [ "$device" = "r9700" ] || [ "$device" = "w7900" ]; then
             need="$(python3 -c 'import sys; from radeonrun_config import load_run_config; c = load_run_config(sys.argv[1]); print(int(((c.get("_launch") or {}).get("topology") or {}).get("gpu_count") or 1))' "${{ inputs.recipe }}")"
-            gpus="$(python3 scripts/check_gpu_idle.py --pick "$need" --max-use 10 --max-vram 5)" \
-              || skip "no idle card on this host (other users hold them)"
+            # Wait up to 90 min for a card to free up (every 2 min) before skipping: on the
+            # eight-card host other users often hold all cards for a while, and a skip only
+            # sends the run to the back of the queue (12-03: many runs skipped within minutes).
+            gpus=""
+            for _ in $(seq 45); do
+              gpus="$(python3 scripts/check_gpu_idle.py --pick "$need" --max-use 10 --max-vram 5)" && break
+              gpus=""
+              sleep 120
+            done
+            test -n "$gpus" || skip "no idle card on this host (other users hold them)"
             test -n "$gpus" || skip "no idle card on this host"
             pin=(--visible-devices "$gpus")
           fi

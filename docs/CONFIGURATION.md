@@ -165,7 +165,8 @@ shard), may be `.strata` files, and set `cleanup: true` so the runner deletes th
   chooses as many idle cards as the launch needs (in five readings 2 s apart: `rocm-smi` use at
   most 10%, VRAM allocated at most 5%, and no process holding 256 MiB or more on the card in
   `/sys/class/kfd`), taking the highest-numbered cards first, and the run is pinned to them with
-  `--visible-devices`, so other users on other cards do not block it; on Halo `scripts/gpu_watch.py check` requires that no process holds the GPU;
+  `--visible-devices`, so other users on other cards do not block it. With no idle card the job
+  checks again every 2 minutes for up to 90 minutes before giving up; on Halo `scripts/gpu_watch.py check` requires that no process holds the GPU;
 - during the run, `scripts/gpu_watch.py run` samples every 15 s which processes hold the GPU
   (`/sys/class/kfd/kfd/proc`) and the busy percentage; processes in the `radeonrun_<recipe>`
   container this job created are ours (another user's container started during the run is not);
