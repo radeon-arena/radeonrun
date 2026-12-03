@@ -470,7 +470,13 @@ def setup_model(recipe: dict, force: bool = False) -> int:
     except (OSError, subprocess.SubprocessError, NameError):
         pass
     print(f"[setup] {' '.join(cmd)}")
-    rc = subprocess.call(cmd, env=env)
+    # Retry: large xet downloads sometimes fail part-way with a 401 from the xet CAS server
+    # (its short-lived token); a new attempt resumes from what is already on disk.
+    for attempt in range(1, 4):
+        rc = subprocess.call(cmd, env=env)
+        if rc == 0:
+            break
+        print(f"[setup] download attempt {attempt} failed (rc={rc})", file=sys.stderr)
     if rc != 0:
         return rc
     if not (staged() if files else _ensure_model_available(model)):
