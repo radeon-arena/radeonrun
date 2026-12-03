@@ -258,6 +258,8 @@ def matrices_block() -> str:
                 if runtime == "strata" and d == H and m["slug"] in HALO_16K:
                     tune = "quick" if m["slug"] == "qwen3.8-flash-next-gyro-m" else "skip"  # Gyro-M passed tuned
                     launch = f"{{ref: strata-docker, defaults: {{ctx: 16384, tune: {tune}}}}}"
+                    if tune == "skip":  # and a 30-minute start wait (see launches strata-docker-longload)
+                        launch = "strata-docker-longload"
                 what = "Strata" if runtime == "strata" else "llama.cpp HIP"
                 card = {H: "Strix Halo", R: "one Radeon AI PRO R9700", W: "one Radeon PRO W7900"}[d]
                 out.append(f"  {name}:\n    name: {yaml_str(m['name'])}\n")
