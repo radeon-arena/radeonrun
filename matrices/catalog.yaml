@@ -44,6 +44,8 @@ matrices:
   qwen3.8-27b-bf16-vllm: {model: qwen3.8-27b-bf16-vllm, launch: {ref: vllm-bf16, defaults: {ctx: 2304}}, device: halo, benchmark: halo-arena-v1}
   qwen3.8-27b-q8-0-llamacpp: {model: qwen3.8-27b-q8-0-llamacpp, launch: {ref: llamacpp-hip, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
   qwen3.8-27b-ud-q4-k-m-llamacpp: {model: qwen3.8-27b-ud-q4-k-m-llamacpp, launch: {ref: llamacpp-hip, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
+  qwen4-35b-a3b-ud-q4-k-m-llamacpp: {model: qwen4-35b-a3b-ud-q4-k-m-llamacpp, launch: {ref: llamacpp-hip-2611, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
+  qwen4-35b-a3b-q8-0-llamacpp: {model: qwen4-35b-a3b-q8-0-llamacpp, launch: {ref: llamacpp-hip-2611, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
   qwen3.8-flash-next-ud-q3-k-xl-llamacpp: {model: qwen3.8-flash-next-ud-q3-k-xl-llamacpp, launch: {ref: llamacpp-hip-no-mmap-2611, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
   qwen3.8-flash-next-ud-q4-k-xl-llamacpp: {model: qwen3.8-flash-next-ud-q4-k-xl-llamacpp, launch: {ref: llamacpp-hip-no-mmap-2611, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
   glm-5.3-flash-ud-iq2-xxs-llamacpp: {model: glm-5.3-flash-ud-iq2-xxs-llamacpp, launch: {ref: llamacpp-hip-no-mmap-2611, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
@@ -255,6 +257,23 @@ matrices:
     description: vLLM TP4 serving Qwen3.8-27B BF16 on four Radeon AI PRO R9700 GPUs
     model: qwen3.8-27b-bf16-vllm
     launch: r9700-vllm-tp4
+    device: r9700
+    benchmark: halo-arena-v1
+
+  # Qwen4-35B-A3B: UD-Q4_K_M is 35 GB (two 32 GB cards), Q8_0 60 GB (four).
+  qwen4-35b-a3b-ud-q4-k-m-llamacpp-r9700-2gpu:
+    name: Qwen4-35B-A3B
+    description: llama.cpp HIP serving Qwen4-35B-A3B UD-Q4_K_M across two Radeon AI PRO R9700 GPUs
+    model: qwen4-35b-a3b-ud-q4-k-m-llamacpp
+    launch: r9700-llamacpp-hip-2gpu-2611
+    device: r9700
+    benchmark: halo-arena-v1
+
+  qwen4-35b-a3b-q8-0-llamacpp-r9700-4gpu:
+    name: Qwen4-35B-A3B
+    description: llama.cpp HIP serving Qwen4-35B-A3B Q8_0 across four Radeon AI PRO R9700 GPUs
+    model: qwen4-35b-a3b-q8-0-llamacpp
+    launch: r9700-llamacpp-hip-4gpu-2611
     device: r9700
     benchmark: halo-arena-v1
 
@@ -616,6 +635,22 @@ matrices:
     description: llama.cpp HIP serving Qwen3.8-27B UD-Q4_K_M on one Radeon PRO W7900
     model: qwen3.8-27b-ud-q4-k-m-llamacpp
     launch: w7900-llamacpp-hip-2611
+    device: w7900
+    benchmark: halo-arena-v1
+
+  qwen4-35b-a3b-ud-q4-k-m-llamacpp-w7900:
+    name: Qwen4-35B-A3B
+    description: llama.cpp HIP serving Qwen4-35B-A3B UD-Q4_K_M on one Radeon PRO W7900
+    model: qwen4-35b-a3b-ud-q4-k-m-llamacpp
+    launch: w7900-llamacpp-hip-2611
+    device: w7900
+    benchmark: halo-arena-v1
+
+  qwen4-35b-a3b-q8-0-llamacpp-w7900-2gpu:
+    name: Qwen4-35B-A3B
+    description: llama.cpp HIP serving Qwen4-35B-A3B Q8_0 across two Radeon PRO W7900 GPUs
+    model: qwen4-35b-a3b-q8-0-llamacpp
+    launch: w7900-llamacpp-hip-2gpu-2611
     device: w7900
     benchmark: halo-arena-v1
 
