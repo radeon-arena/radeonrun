@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-04T13:49:00.508563+00:00",
+  "generated_at": "2026-12-04T13:54:35.572240+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "bce5a511ab53f57a58bb017c050d15cbd487edeb",
-  "short_commit": "bce5a51",
+  "commit": "99c2dae5c55b66d5300dabf0b82a24e4c3a5bdf0",
+  "short_commit": "99c2dae",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
