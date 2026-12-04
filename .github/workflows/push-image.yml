@@ -1,0 +1,48 @@
+# Publish an image that was built by hand on a self-hosted runner (for example a llama.cpp
+# build at a commit newer than any published image, needed for a new model architecture).
+# The job only tags the runner's local image and pushes it with the built-in GITHUB_TOKEN;
+# it never builds anything. The pushed digest is printed so recipes can pin it.
+name: Push local image
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Local image on the runner (docker image ref)"
+        required: true
+      target:
+        description: "Target ref under ghcr.io/radeon-arena/ (repo:tag)"
+        required: true
+      runner:
+        description: "Runner label that holds the local image"
+        required: true
+        default: halo3-gfx1151
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  push:
+    runs-on: ${{ fromJSON(format('["self-hosted","{0}"]', inputs.runner)) }}
+    steps:
+      - name: Tag and push
+        env:
+          SOURCE: ${{ inputs.source }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          case "$TARGET" in
+            ghcr.io/radeon-arena/*:*) ;;
+            *) echo "target must be ghcr.io/radeon-arena/<repo>:<tag>"; exit 1 ;;
+          esac
+          docker_cmd=(docker)
+          docker info >/dev/null 2>&1 || docker_cmd=(sudo -n docker)
+          "${docker_cmd[@]}" image inspect "$SOURCE" >/dev/null
+          echo "${{ secrets.GITHUB_TOKEN }}" | "${docker_cmd[@]}" login ghcr.io -u "${{ github.actor }}" --password-stdin
+          "${docker_cmd[@]}" tag "$SOURCE" "$TARGET"
+          "${docker_cmd[@]}" push "$TARGET"
+          digest="$("${docker_cmd[@]}" image inspect "$TARGET" --format '{{join .RepoDigests "\n"}}' | grep "^${TARGET%:*}@" | head -1)"
+          echo "pushed: $digest"
+          echo "pushed \`$digest\`" >> "$GITHUB_STEP_SUMMARY"
+          "${docker_cmd[@]}" logout ghcr.io || true
