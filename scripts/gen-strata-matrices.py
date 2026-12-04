@@ -177,6 +177,13 @@ HALO_16K = {
     "qwen3.8-flash-next-ud-q2-k-xl", "qwen3.8-flash-next-ud-iq3-xxs",
     "qwen3.8-flash-next-ud-q3-k-xl", "qwen3.8-flash-next-ud-iq4-xs-v31", "qwen3.8-flash-next-gyro-m",
 }
+# Not yet run on Halo when the 12-04 UD-Q3_K_XL run showed `--expert-cache auto` running the RAM
+# out: these start with a smaller expert cache (launches strata-docker-longload-uma). UD-Q2_K_XL
+# passed with the plain longload launch and keeps it.
+HALO_UMA_RESERVE = {
+    "swift-1.5-qwen3.8-flash-next-iq3-s", "qwen3.8-flash-next-gsq-rco-iq3-s",
+    "qwen3.8-flash-next-ud-iq3-xxs", "qwen3.8-flash-next-ud-q3-k-xl", "qwen3.8-flash-next-ud-iq4-xs-v31",
+}
 BIG_FOR_R9700 = ("qwen3.8", "swift", "gyro", "-q8-0")
 
 
@@ -260,6 +267,8 @@ def matrices_block() -> str:
                     launch = f"{{ref: strata-docker, defaults: {{ctx: 16384, tune: {tune}}}}}"
                     if tune == "skip":  # and a 30-minute start wait (see launches strata-docker-longload)
                         launch = "strata-docker-longload"
+                        if m["slug"] in HALO_UMA_RESERVE:
+                            launch = "strata-docker-longload-uma"
                 what = "Strata" if runtime == "strata" else "llama.cpp HIP"
                 card = {H: "Strix Halo", R: "one Radeon AI PRO R9700", W: "one Radeon PRO W7900"}[d]
                 out.append(f"  {name}:\n    name: {yaml_str(m['name'])}\n")

@@ -157,6 +157,12 @@ R9700 and one W7900 where the pack fits, plus llama.cpp on the same GGUF file wh
 for these can list several repo `files` for one model directory (a Hy4 pack plus its Engram
 shard), may be `.strata` files, and set `cleanup: true` so the runner deletes them after the run.
 
+On Strix Halo the larger Qwen3.8-Flash-Next sets start at 16k context with Strata's standard
+settings (`strata-docker-longload`: `TUNE=skip` and a 30-minute start wait). The ones that had not
+run yet use `strata-docker-longload-uma`, which also passes `STRATA_UMA_RESERVE_GIB=24`: the GPU's
+expert cache and the experts in RAM share the 128 GB, and `--expert-cache auto` left too little for
+the buffers allocated after it (UD-Q3_K_XL, 12-04).
+
 ## Other GPU users during a run
 
 `.github/workflows/reproduce.yml` makes sure a result is measured on a card nobody else is using:
