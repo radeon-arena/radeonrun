@@ -159,7 +159,7 @@ shard), may be `.strata` files, and set `cleanup: true` so the runner deletes th
 
 On Strix Halo the larger Qwen3.8-Flash-Next sets start at 16k context with Strata's standard
 settings (`strata-docker-longload`: `TUNE=skip` and a 30-minute start wait). The ones that had not
-run yet use `strata-docker-longload-uma`, which also passes `STRATA_UMA_RESERVE_GIB=24`: the GPU's
+run yet use `strata-docker-longload-uma`, which also passes `STRATA_UMA_RESERVE_GIB=24` and a 2 GiB conversation cache (`conversation-cache-mib=2048`, setup's default is 31 GiB): the GPU's
 expert cache and the experts in RAM share the 128 GB, and `--expert-cache auto` left too little for
 the buffers allocated after it (UD-Q3_K_XL, 12-04).
 

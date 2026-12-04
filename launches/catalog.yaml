@@ -655,7 +655,10 @@ launches:
   # the experts kept in RAM share the 128 GB; `--expert-cache auto` sizes the cache from what the
   # OS has left after the expert load less a 9.9 GiB reserve, and the buffers allocated after it
   # then ran the RAM out (12-04, UD-Q3_K_XL: 24.3 GiB cache, MemAvailable fell to 0 during the
-  # load). STRATA_UMA_RESERVE_GIB=24 (Strata's own setting) keeps 24 GiB out of the cache.
+  # load). STRATA_UMA_RESERVE_GIB=24 (Strata's own setting) keeps 24 GiB out of the cache. With
+  # that alone the engine still ran the RAM out right after the cache (12-04 second try, 10.9 GiB
+  # cache): setup also gives it a 31 GiB conversation (prompt) cache (--conversation-cache-mib
+  # 31488), allocated next; the benchmark sends distinct prompts, so 2 GiB is enough.
   strata-docker-longload-uma:
     runtime: strata
     backend: ROCm/HIP (Strata engine)
@@ -674,7 +677,7 @@ launches:
       bash -c "sed -i 's/max(600, 600 + (gb - 40\.0) \* 8\.0)/1800/' /opt/strata/terminal/strata_cli/launch/runner.py
       && exec env MODEL_PATH={model.strata.path} FAMILY={model.strata.family} MODEL={model.strata.model}
       PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune}
-      STRATA_ENGINE_READY_S=3600 STRATA_SET=STRATA_UMA_RESERVE_GIB=24
+      STRATA_ENGINE_READY_S=3600 STRATA_SET='STRATA_UMA_RESERVE_GIB=24 conversation-cache-mib=2048'
       /opt/strata/entrypoint.sh run"
 
   # llama.cpp on one R9700 with the MoE expert weights kept in system RAM (`--cpu-moe`), for models
