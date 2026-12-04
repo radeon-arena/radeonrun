@@ -4,7 +4,8 @@
 `run` samples the processes that hold the GPU (from /sys/class/kfd/kfd/proc, no rocm-smi needed)
 and the GPU busy percentage until it is killed. A process counts as ours when it lives in a
 container this job created; anything else (another user's llama-server, a host process, an older
-container) that holds memory on a card our run uses is foreign. `report` prints what was seen and exits 3 when a foreign process held the
+container) that holds memory on a card our run uses is foreign. `report` prints what was seen and exits 4 when the host CPU load was high while our server held
+the GPU (other jobs on a shared host), and 3 when a foreign process held the
 GPU, so the workflow does not publish a result measured on a shared card.
 
     python3 scripts/gpu_watch.py check          # before: fail if anyone holds the GPU
@@ -99,7 +100,8 @@ def sample(since: float) -> dict:
             busy.append(int(_read(f).strip()))
         except ValueError:
             pass
-    return {"t": time.time(), "busy": busy, "procs": procs}
+    return {"t": time.time(), "busy": busy, "procs": procs, "load1": os.getloadavg()[0],
+            "ncpu": os.cpu_count() or 1}
 
 
 def check(args: argparse.Namespace) -> int:
@@ -161,9 +163,26 @@ def report(args: argparse.Namespace) -> int:
             for i in range(max(len(r["busy"]) for r in rows))]
     span = rows[-1]["t"] - rows[0]["t"]
     print(f"gpu watch: {len(rows)} samples over {span / 60:.1f} min; peak busy % per GPU: {peak}")
-    if not foreign:
+    # Host CPU load while our server holds the GPU (serve + bench, not the download). On the
+    # shared eight-card R9700 host another team's jobs push the 1-min load from ~16 to 130-250
+    # for a few minutes at a time; llama.cpp concurrency results measured then dropped by up
+    # to half (12-04: Qwen4-35B-A3B two-GPU 32 requests 145-150 vs 311 on an idle host).
+    loaded = [r for r in rows if "load1" in r and any(p["ours"] and p["vram_mib"] for p in r["procs"])]
+    overload = []
+    if loaded and args.max_load > 0:
+        top = max(loaded, key=lambda r: r["load1"] / r["ncpu"])
+        ratio = top["load1"] / top["ncpu"]
+        print(f"gpu watch: host 1-min load while serving peaked at {top['load1']:.0f} "
+              f"on {top['ncpu']} CPUs ({ratio:.2f} per CPU; limit {args.max_load})")
+        if ratio > args.max_load:
+            overload = [r for r in loaded if r["load1"] / r["ncpu"] > args.max_load]
+    if not foreign and not overload:
         print("gpu watch: no other process used the GPU during the run")
         return 0
+    if not foreign:
+        print(f"::warning::host CPU load above {args.max_load} per CPU in {len(overload)}/{len(loaded)} "
+              "samples while serving; other jobs on this host may have slowed the benchmark")
+        return 4
     for (pid, comm, user, cid), s in foreign.items():
         where = f"container {cid}" if cid else "host"
         msg = (f"other GPU process during the run: pid {pid} {comm} (user {user}, {where}), "
@@ -183,6 +202,9 @@ def main() -> int:
     p.add_argument("--out", required=True)
     p.add_argument("--min-mib", type=int, default=256,
                    help="ignore other processes holding less memory than this (small helpers)")
+    p.add_argument("--max-load", type=float, default=0.5,
+                   help="exit 4 when the 1-min load per CPU exceeds this while our server holds the "
+                        "GPU (0 disables)")
     sub.add_parser("check")
     args = parser.parse_args()
     return {"run": run, "report": report, "check": check}[args.cmd](args)

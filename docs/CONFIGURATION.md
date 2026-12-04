@@ -173,13 +173,20 @@ the buffers allocated after it (UD-Q3_K_XL, 12-04).
   `/sys/class/kfd`), taking the highest-numbered cards first, and the run is pinned to them with
   `--visible-devices`, so other users on other cards do not block it. With no idle card the job
   checks again every 2 minutes for up to 90 minutes before giving up; on Halo `scripts/gpu_watch.py check` requires that no process holds the GPU;
+- on the shared dGPU hosts the job then waits (checking every minute, up to 60 minutes) until the
+  1-minute host load is below a quarter of the CPU count, because other jobs on the same host can
+  saturate the CPUs for minutes at a time;
 - during the run, `scripts/gpu_watch.py run` samples every 15 s which processes hold the GPU
-  (`/sys/class/kfd/kfd/proc`) and the busy percentage; processes in the `radeonrun_<recipe>`
-  container this job created are ours (another user's container started during the run is not);
+  (`/sys/class/kfd/kfd/proc`), the busy percentage and the 1-minute host load; processes in the
+  `radeonrun_<recipe>` container this job created are ours (another user's container started
+  during the run is not);
 - afterwards `gpu_watch.py report` lists any other process that held 256 MiB or more on a card the run
   used (user, host or container, samples seen, VRAM). If there was one, the result is discarded.
+  The result is also discarded when, while our server held the GPU, the 1-minute host load
+  exceeded half the CPU count (`--max-load 0.5`): on the eight-card R9700 host such load from
+  other jobs halved llama.cpp concurrency results.
 
-A run that finds no idle card, or whose card another process used, ends as skipped rather than
+A run that finds no idle card, whose card another process used, or that ran under high host load ends as skipped rather than
 failed: the job succeeds with a "Not run: …" warning and summary, and nothing is committed. Re-run
 it when the card is free. Real failures (download, server start, benchmark) still fail the job.
 Runs are named "<recipe> on <runner or device>".

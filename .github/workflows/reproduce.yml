@@ -210,6 +210,15 @@ jobs:
           if [ "$device" = "halo" ]; then
             python3 scripts/gpu_watch.py check || skip "the GPU is already in use by another process"
           fi
+          # Shared dGPU hosts: other jobs can saturate the CPUs for minutes at a time. Start only
+          # when the 1-min load is below a quarter of the CPUs (wait up to 60 min).
+          if [ "$device" = "r9700" ] || [ "$device" = "w7900" ]; then
+            for _ in $(seq 60); do
+              python3 -c 'import os,sys; sys.exit(0 if os.getloadavg()[0] < 0.25 * (os.cpu_count() or 1) else 1)' && break
+              echo "host load $(cut -d' ' -f1 /proc/loadavg) on $(nproc) CPUs; waiting"
+              sleep 60
+            done
+          fi
           watch_log="${RUNNER_TEMP}/gpu-watch-${GITHUB_RUN_ID}.jsonl"
           python3 scripts/gpu_watch.py run --out "$watch_log" --since "$(date +%s)" &
           watch_pid=$!
@@ -222,6 +231,9 @@ jobs:
           set -e
           if [ "$watch_rc" -eq 3 ]; then
             skip "another process used our card during the run; result discarded"
+          fi
+          if [ "$watch_rc" -eq 4 ]; then
+            skip "host CPU load from other jobs was high during the run; result discarded"
           fi
           # 75: the model does not fit on this host's disk (run-recipe.py checks before downloading).
           if [ "$rc" -eq 75 ]; then
