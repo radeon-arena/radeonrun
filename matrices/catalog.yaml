@@ -44,8 +44,8 @@ matrices:
   qwen3.8-27b-bf16-vllm: {model: qwen3.8-27b-bf16-vllm, launch: {ref: vllm-bf16, defaults: {ctx: 2304}}, device: halo, benchmark: halo-arena-v1}
   qwen3.8-27b-q8-0-llamacpp: {model: qwen3.8-27b-q8-0-llamacpp, launch: {ref: llamacpp-hip, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
   qwen3.8-27b-ud-q4-k-m-llamacpp: {model: qwen3.8-27b-ud-q4-k-m-llamacpp, launch: {ref: llamacpp-hip, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
-  qwen4-35b-a3b-ud-q4-k-m-llamacpp: {model: qwen4-35b-a3b-ud-q4-k-m-llamacpp, launch: {ref: llamacpp-hip-2611, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
-  qwen4-35b-a3b-q8-0-llamacpp: {model: qwen4-35b-a3b-q8-0-llamacpp, launch: {ref: llamacpp-hip-2611, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
+  qwen4-35b-a3b-ud-q4-k-m-llamacpp: {model: qwen4-35b-a3b-ud-q4-k-m-llamacpp, launch: {ref: llamacpp-hip-2611, defaults: {ctx: 32768}, image: {ref: "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"}}, device: halo, benchmark: halo-arena-v1}
+  qwen4-35b-a3b-q8-0-llamacpp: {model: qwen4-35b-a3b-q8-0-llamacpp, launch: {ref: llamacpp-hip-2611, defaults: {ctx: 32768}, image: {ref: "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"}}, device: halo, benchmark: halo-arena-v1}
   qwen3.8-flash-next-ud-q3-k-xl-llamacpp: {model: qwen3.8-flash-next-ud-q3-k-xl-llamacpp, launch: {ref: llamacpp-hip-no-mmap-2611, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
   qwen3.8-flash-next-ud-q4-k-xl-llamacpp: {model: qwen3.8-flash-next-ud-q4-k-xl-llamacpp, launch: {ref: llamacpp-hip-no-mmap-2611, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
   glm-5.3-flash-ud-iq2-xxs-llamacpp: {model: glm-5.3-flash-ud-iq2-xxs-llamacpp, launch: {ref: llamacpp-hip-no-mmap-2611, defaults: {ctx: 32768}}, device: halo, benchmark: halo-arena-v1}
@@ -260,12 +260,15 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
 
-  # Qwen4-35B-A3B: UD-Q4_K_M is 35 GB (two 32 GB cards), Q8_0 60 GB (four).
+  # Qwen4-35B-A3B: UD-Q4_K_M is 35 GB (two 32 GB cards), Q8_0 60 GB (four). llama.cpp learned the
+  # qwen4 architecture on 12-03 (ggml-org/llama.cpp 74e7f44), after every published InferStation
+  # build, so these runs use a ROCm 7.2.1 build of llama.cpp 59b7165 for gfx1151, gfx1100 and gfx1201
+  # in one image (published under the existing public halo-llamacpp package).
   qwen4-35b-a3b-ud-q4-k-m-llamacpp-r9700-2gpu:
     name: Qwen4-35B-A3B
     description: llama.cpp HIP serving Qwen4-35B-A3B UD-Q4_K_M across two Radeon AI PRO R9700 GPUs
     model: qwen4-35b-a3b-ud-q4-k-m-llamacpp
-    launch: r9700-llamacpp-hip-2gpu-2611
+    launch: {ref: r9700-llamacpp-hip-2gpu-2611, image: {ref: "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"}}
     device: r9700
     benchmark: halo-arena-v1
 
@@ -273,7 +276,7 @@ matrices:
     name: Qwen4-35B-A3B
     description: llama.cpp HIP serving Qwen4-35B-A3B Q8_0 across four Radeon AI PRO R9700 GPUs
     model: qwen4-35b-a3b-q8-0-llamacpp
-    launch: r9700-llamacpp-hip-4gpu-2611
+    launch: {ref: r9700-llamacpp-hip-4gpu-2611, image: {ref: "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"}}
     device: r9700
     benchmark: halo-arena-v1
 
@@ -642,7 +645,7 @@ matrices:
     name: Qwen4-35B-A3B
     description: llama.cpp HIP serving Qwen4-35B-A3B UD-Q4_K_M on one Radeon PRO W7900
     model: qwen4-35b-a3b-ud-q4-k-m-llamacpp
-    launch: w7900-llamacpp-hip-2611
+    launch: {ref: w7900-llamacpp-hip-2611, image: {ref: "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"}}
     device: w7900
     benchmark: halo-arena-v1
 
@@ -650,7 +653,7 @@ matrices:
     name: Qwen4-35B-A3B
     description: llama.cpp HIP serving Qwen4-35B-A3B Q8_0 across two Radeon PRO W7900 GPUs
     model: qwen4-35b-a3b-q8-0-llamacpp
-    launch: w7900-llamacpp-hip-2gpu-2611
+    launch: {ref: w7900-llamacpp-hip-2gpu-2611, image: {ref: "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"}}
     device: w7900
     benchmark: halo-arena-v1
 
