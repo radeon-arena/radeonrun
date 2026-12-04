@@ -61,9 +61,11 @@ models:
   qwen3.8-27b-bf16-vllm: {path: /models/Qwen3.8-27B, source: Qwen/Qwen3.8-27B, served_name: q38b, quantization: BF16}
   qwen3.8-27b-q8-0-llamacpp: {path: /models/Qwen3.8-27B/Qwen3.8-27B-Q8_0.gguf, source: unsloth/Qwen3.8-27B-GGUF, quantization: Q8_0}
   qwen3.8-27b-ud-q4-k-m-llamacpp: {path: /models/Qwen3.8-27B/Qwen3.8-27B-UD-Q4_K_M.gguf, source: unsloth/Qwen3.8-27B-GGUF, quantization: UD-Q4_K_M}
-  # Qwen4-35B-A3B (Qwen, 2026-12-03); GGUF architecture qwen4exp, as Qwen3.8-Flash-Next.
-  qwen4-35b-a3b-ud-q4-k-m-llamacpp: {path: /models/Qwen4-35B-A3B/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf, source: unsloth/Qwen4-35B-A3B-GGUF, revision: baa46a43ed24a6d0a8f058087cab2cae7f4e84cd, quantization: UD-Q4_K_M}
-  qwen4-35b-a3b-q8-0-llamacpp: {path: /models/Qwen4-35B-A3B/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf, source: unsloth/Qwen4-35B-A3B-GGUF, revision: baa46a43ed24a6d0a8f058087cab2cae7f4e84cd, quantization: Q8_0}
+  # Qwen4-35B-A3B (Qwen, 2026-12-03); GGUF architecture qwen4 (llama.cpp 74e7f44 or newer).
+  # Qwen4-35B-A3B GGUF: Unsloth rewrote the repo history on 12-04 (the first revision, baa46a4, no longer
+  # resolves); the UD-Q4_K_M and Q8_0 files are byte-identical at 85a5118 (same LFS SHA-256).
+  qwen4-35b-a3b-ud-q4-k-m-llamacpp: {path: /models/Qwen4-35B-A3B/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf, source: unsloth/Qwen4-35B-A3B-GGUF, revision: 85a51187d937d87d799be9a10fa30732ee31432c, quantization: UD-Q4_K_M}
+  qwen4-35b-a3b-q8-0-llamacpp: {path: /models/Qwen4-35B-A3B/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf, source: unsloth/Qwen4-35B-A3B-GGUF, revision: 85a51187d937d87d799be9a10fa30732ee31432c, quantization: Q8_0}
   qwen3.8-flash-next-ud-q3-k-xl-llamacpp: {path: /models/Qwen3.8-Flash-Next/UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf, source: unsloth/Qwen3.8-Flash-Next-GGUF, quantization: UD-Q3_K_XL}
   qwen3.8-flash-next-ud-q4-k-xl-llamacpp: {path: /models/Qwen3.8-Flash-Next/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf, source: unsloth/Qwen3.8-Flash-Next-GGUF, quantization: UD-Q4_K_XL}
   glm-5.3-flash-ud-iq2-xxs-llamacpp: {path: /models/GLM-5.3-Flash/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf, source: unsloth/GLM-5.3-Flash-GGUF, quantization: UD-IQ2_XXS}
