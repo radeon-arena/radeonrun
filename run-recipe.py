@@ -244,7 +244,7 @@ def _directory_model_complete(host_path: Path) -> bool:
         return False
     has_tokenizer = any(
         (host_path / name).is_file()
-        for name in ("tokenizer.json", "tokenizer.model", "vocab.json", "merges.txt")
+        for name in ("tokenizer.json", "tokenizer.model", "tiktoken.model", "vocab.json", "merges.txt")
     )
     if not has_tokenizer:
         return False
@@ -510,7 +510,8 @@ def setup_model(recipe: dict, force: bool = False) -> int:
     # other user too. `hf download --dry-run` prints "... totalling 14.3G."; keep 20 GB spare.
     try:
         dry = subprocess.run(cmd + ["--dry-run"], env=env, capture_output=True, text=True, timeout=300)
-        m = re.search(r"totalling ([0-9.]+)\s*([KMGT]?)B?", (dry.stdout or "") + (dry.stderr or ""))
+        # "totalling 0.0." when nothing is left to fetch: the number ends before a trailing dot.
+        m = re.search(r"totalling ([0-9]+(?:\.[0-9]+)?)\s*([KMGT]?)B?", (dry.stdout or "") + (dry.stderr or ""))
         if m:
             need = float(m.group(1)) * {"": 1e-9, "K": 1e-6, "M": 1e-3, "G": 1.0, "T": 1e3}[m.group(2)]
             free = _sh.disk_usage(dest_dir).free / 1e9
