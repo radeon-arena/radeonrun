@@ -68,6 +68,14 @@ models:
   qwen4-35b-a3b-q8-0-llamacpp: {path: /models/Qwen4-35B-A3B/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf, source: unsloth/Qwen4-35B-A3B-GGUF, revision: 85a51187d937d87d799be9a10fa30732ee31432c, quantization: Q8_0}
   # Radiance's own container (rotated int8 + the RadixArk DFlash2 drafter), 54.19 GiB; the build
   # Radiance's README links for Qwen4-35B-A3B and the one users ran on R9700 (r/ROCm, 12-05).
+  # Qwen's own block-FP8 release (the repo also ships tokenizer-compat/, a plain fast tokenizer the
+  # RDNA4 SGLang build loads instead of the remote-code one).
+  qwen4-35b-a3b-fp8-sglang:
+    path: /models/Qwen4-35B-A3B-FP8
+    source: Qwen/Qwen4-35B-A3B-FP8
+    revision: 4d35041fcd017a5608bd83bb65388757919d029c
+    served_name: qwen4
+    quantization: FP8
   qwen4-35b-a3b-iq8r-df2-radiance:
     path: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad
     source: StillDeadcode/qwen4-35b-a3b-iq8r-rtn

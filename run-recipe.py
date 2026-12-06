@@ -58,6 +58,7 @@ _ENGINE_ALIASES = {
     "llamacpp": "llamacpp",
     "strata": "strata",
     "radiance": "radiance",
+    "sglang": "sglang",
 }
 
 # Single-file model containers an engine reads as they stand (a Strata pack, a Radiance .rad).
@@ -92,7 +93,7 @@ def _docker(*args: str) -> list[str]:
 def _engine_of(recipe, container):
     """Logical engine for a recipe: explicit `runtime`, else its container name."""
     rt = str(recipe.get("runtime") or "").strip().lower()
-    if rt in ("vllm", "vllm-main", "llamacpp", "strata", "radiance"):
+    if rt in ("vllm", "vllm-main", "llamacpp", "strata", "radiance", "sglang"):
         return rt
     base = container.split("/")[-1].split(":")[0]  # strip registry path + tag
     if base in _ENGINE_ALIASES:
@@ -105,6 +106,8 @@ def _engine_of(recipe, container):
         return "strata"
     if "radiance" in base:
         return "radiance"
+    if "sglang" in base:
+        return "sglang"
     return None
 
 

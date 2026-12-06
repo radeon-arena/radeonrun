@@ -43,6 +43,7 @@ _ENGINE_ALIASES = {
     "llamacpp": "llamacpp",
     "strata": "strata",
     "radiance": "radiance",
+    "sglang": "sglang",
 }
 
 
@@ -173,6 +174,8 @@ def _runtime_of(config: Mapping[str, Any]) -> str:
         return "strata"
     if "radiance" in base:
         return "radiance"
+    if "sglang" in base:
+        return "sglang"
     if "llamacpp" in base or "llama-cpp" in base:
         return "llamacpp"
     return raw or "vllm"

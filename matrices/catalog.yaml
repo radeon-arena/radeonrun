@@ -282,6 +282,15 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
 
+  # SGLang with RDNA4 patches (mattbucci/2x-R9700-RDNA4-GFX1201-sglang-inference), its qwen4 preset.
+  qwen4-35b-a3b-fp8-sglang-rdna4-r9700-2gpu:
+    name: Qwen4-35B-A3B
+    description: SGLang v1.0.0 with RDNA4 patches (mattbucci 2x-R9700 build, 6e03d6b) serving Qwen4-35B-A3B FP8 across two Radeon AI PRO R9700 GPUs (tp 2), no speculative decoding
+    model: qwen4-35b-a3b-fp8-sglang
+    launch: {ref: r9700-sglang-rdna4-qwen4-2gpu}
+    device: r9700
+    benchmark: halo-arena-v1
+
   qwen4-35b-a3b-iq8r-dflash2-radiance-r9700-2gpu:
     name: Qwen4-35B-A3B
     description: Radiance serving Qwen4-35B-A3B IQ8R across two Radeon AI PRO R9700 GPUs (tp 2), DFlash2 speculative decoding (engine default)

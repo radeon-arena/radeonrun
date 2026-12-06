@@ -23,6 +23,32 @@ launches:
     command: >-
       sh -c 'mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 2, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: i8, num-speculative-tokens: {spec}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'
 
+  # SGLang v1.0.0 + RDNA4 patches, image built from mattbucci/2x-R9700-RDNA4-GFX1201-sglang-inference
+  # 6e03d6b (Dockerfile as is; /opt/conda re-layered for GHCR's 10 GB layer limit). Its launch.sh
+  # writes GPU_IDS into both HIP_VISIBLE_DEVICES and ROCR_VISIBLE_DEVICES, which drops a pinned
+  # pair such as 6,7; the wrapper starts it on 0,1 and restores the runner's physical ROCR list
+  # (HIP indexes into it) right before launch.sh execs the server. Preset qwen4 as shipped.
+  r9700-sglang-rdna4-qwen4-2gpu:
+    runtime: sglang
+    backend: ROCm/HIP (SGLang v1.0.0 + RDNA4 patches)
+    container: sglang
+    image:
+      ref: ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 2, tensor_parallel_size: 2}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      HIP_VISIBLE_DEVICES: "0,1"
+      ROCR_VISIBLE_DEVICES: "0,1"
+    client: {api: completions, ready_timeout_s: 5400}
+    mods: []
+    command: >-
+      bash -c 'phys="${ROCR_VISIBLE_DEVICES:-0,1}"; unset HIP_VISIBLE_DEVICES ROCR_VISIBLE_DEVICES;
+      export GPU_IDS=0,1 TP=2 SGLANG_SECURE_LAUNCH=0 MODEL={model.path}
+      EXTRA_ARGS="--served-model-name {model.served_name}";
+      exec() { export ROCR_VISIBLE_DEVICES="$phys" HIP_VISIBLE_DEVICES=0,1 GPU_DEVICE_ORDINAL=0,1 CUDA_VISIBLE_DEVICES=0,1; builtin exec "$@"; };
+      cd /opt/rdna4-inference && source scripts/launch.sh qwen4 --port {port} --context-length {ctx} --max-running {nseq}'
+
   r9700-radiance-2gpu-spec:
     runtime: radiance
     backend: ROCm/HIP (Radiance engine)

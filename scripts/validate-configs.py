@@ -84,6 +84,10 @@ def validate_configs(errors: list[str]) -> None:
             # Radiance has its own collectives (no NCCL/RCCL) and takes tp from its YAML file.
             if f"tp: {tp}," not in normalized_command(config):
                 error(f"{name}: topology TP{tp} does not match launch command", errors)
+        elif tp > 1 and runtime == "sglang":
+            # The RDNA4 SGLang build's launch.sh sets its own RCCL settings and takes TP from env.
+            if f"TP={tp} " not in normalized_command(config):
+                error(f"{name}: topology TP{tp} does not match launch command", errors)
         elif tp > 1:
             if env.get("NCCL_PROTO") != "Simple":
                 error(f"{name}: TP>1 requires NCCL_PROTO=Simple", errors)
