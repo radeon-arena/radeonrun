@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-06T10:22:18.783568+00:00",
+  "generated_at": "2026-12-06T10:27:55.441370+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "e3027091eab2e7fd780818cfb14488e09290f759",
-  "short_commit": "e302709",
+  "commit": "9085b9a4339e502b3733f91e2ef596316c2c31eb",
+  "short_commit": "9085b9a",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -380,7 +380,8 @@
       "qwen4-35b-a3b-q8-0-llamacpp-r9700-4gpu.json",
       "qwen4-35b-a3b-ud-q4-k-m-llamacpp-r9700-2gpu.json",
       "swift-1.5-qwen3.8-flash-next-iq2-xs-strata-r9700.json",
-      "swift-1.5-qwen3.8-flash-next-iq3-s-strata-r9700.json"
+      "swift-1.5-qwen3.8-flash-next-iq3-s-strata-r9700.json",
+      "swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-r9700.json"
     ]
   },
   "records": {
@@ -143481,6 +143482,440 @@
           "spec_files": {
             "matrix": "matrices/catalog.yaml#matrices.swift-1.5-qwen3.8-flash-next-iq3-s-strata-r9700",
             "model": "models/catalog.yaml#models.swift-1.5-qwen3.8-flash-next-iq3-s",
+            "launch": "launches/catalog.yaml#launches.strata-docker",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+          "image_resolved": "ghcr.io/niko1221/strata@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+          "image_digest": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+          "image_id": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096
+        }
+      },
+      {
+        "file": "results/r9700/swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-r9700.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-r9700",
+          "model": "models/catalog.yaml#models.swift-1.5-qwen3.8-flash-next-iq3-xxs",
+          "launch": "launches/catalog.yaml#launches.strata-docker",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-r9700",
+        "model_file": "models/catalog.yaml#models.swift-1.5-qwen3.8-flash-next-iq3-xxs",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Swift 1.5 (Qwen3.8-Flash-Next)",
+          "description": "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO IQ3_XXS on one Radeon AI PRO R9700",
+          "metadata": {
+            "quantization": "GSQ-RCO IQ3_XXS"
+          },
+          "model": "/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS/Swift-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+          "source": "ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+          "model_revision": "99bb8f7f95c7aa7b24a36a7786a4f657b30f5d3d",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": 4096,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 16384,
+            "tune": "quick"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "command": "env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS FAMILY=swift MODEL=IQ3_XXS PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize",
+            "api": "chat"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 73.04,
+              "decode_toks_per_s_per_req": 100.36,
+              "prefill_toks_per_s": 1075.98,
+              "prompt_tokens": 639,
+              "prompt_tokens_min": 639,
+              "prompt_tokens_max": 639,
+              "ttft_ms": 485.81,
+              "tpot_ms": 9.96,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 72.96,
+              "decode_toks_per_s_per_req": 42.9,
+              "prefill_toks_per_s": 460.63,
+              "prompt_tokens": 640.75,
+              "prompt_tokens_min": 639,
+              "prompt_tokens_max": 642,
+              "ttft_ms": 2220.49,
+              "tpot_ms": 27.23,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 77.44,
+              "decode_toks_per_s_per_req": 34.19,
+              "prefill_toks_per_s": 142.05,
+              "prompt_tokens": 639.94,
+              "prompt_tokens_min": 636,
+              "prompt_tokens_max": 642,
+              "ttft_ms": 11764.75,
+              "tpot_ms": 30.95,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 78.06,
+              "decode_toks_per_s_per_req": 31.99,
+              "prefill_toks_per_s": 73.52,
+              "prompt_tokens": 639.53,
+              "prompt_tokens_min": 636,
+              "prompt_tokens_max": 642,
+              "ttft_ms": 24802.6,
+              "tpot_ms": 31.64,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096,
+          "meta": {
+            "recipe": "Swift 1.5 (Qwen3.8-Flash-Next)",
+            "model": "/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS/Swift-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=2 env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS FAMILY=swift MODEL=IQ3_XXS PORT=54219 CONTEXT=16384 API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-r9700",
+              "model": "models/catalog.yaml#models.swift-1.5-qwen3.8-flash-next-iq3-xxs",
+              "launch": "launches/catalog.yaml#launches.strata-docker",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS/Swift-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+              "source": "ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+              "served_name": "strata-bench",
+              "quantization": "GSQ-RCO IQ3_XXS",
+              "revision": "99bb8f7f95c7aa7b24a36a7786a4f657b30f5d3d",
+              "strata": {
+                "family": "swift",
+                "model": "IQ3_XXS",
+                "path": "/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS"
+              },
+              "cleanup": true,
+              "id": "swift-1.5-qwen3.8-flash-next-iq3-xxs",
+              "name": "Swift 1.5 (Qwen3.8-Flash-Next)",
+              "description": "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO IQ3_XXS on one Radeon AI PRO R9700"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 16384,
+                "tune": "quick"
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "2"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=2 env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS FAMILY=swift MODEL=IQ3_XXS PORT=54219 CONTEXT=16384 API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+              "id": "strata-docker",
+              "image_tag": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-r9700",
+                "model": "models/catalog.yaml#models.swift-1.5-qwen3.8-flash-next-iq3-xxs",
+                "launch": "launches/catalog.yaml#launches.strata-docker",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+              "image_resolved": "ghcr.io/niko1221/strata@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+              "image_digest": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+              "image_id": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+            "image_tag": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+            "image_resolved": "ghcr.io/niko1221/strata@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+            "image_digest": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+            "image_id": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+          },
+          "generated_at": "2026-12-06T10:27:00Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS/Swift-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+          "source": "ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+          "served_name": "strata-bench",
+          "quantization": "GSQ-RCO IQ3_XXS",
+          "revision": "99bb8f7f95c7aa7b24a36a7786a4f657b30f5d3d",
+          "strata": {
+            "family": "swift",
+            "model": "IQ3_XXS",
+            "path": "/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS"
+          },
+          "cleanup": true,
+          "id": "swift-1.5-qwen3.8-flash-next-iq3-xxs",
+          "name": "Swift 1.5 (Qwen3.8-Flash-Next)",
+          "description": "Strata serving Swift 1.5 (Qwen3.8-Flash-Next) GSQ-RCO IQ3_XXS on one Radeon AI PRO R9700"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 16384,
+            "tune": "quick"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "2"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=2 env MODEL_PATH=/models/Swift-1.5-Qwen3.8-Flash-Next-IQ3_XXS FAMILY=swift MODEL=IQ3_XXS PORT=54219 CONTEXT=16384 API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+          "id": "strata-docker",
+          "image_tag": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-r9700",
+            "model": "models/catalog.yaml#models.swift-1.5-qwen3.8-flash-next-iq3-xxs",
             "launch": "launches/catalog.yaml#launches.strata-docker",
             "device": "devices/r9700.yaml",
             "benchmark": "benchmarking/halo-arena-v1.yaml",
