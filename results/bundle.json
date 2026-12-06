@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-06T10:05:00.386709+00:00",
+  "generated_at": "2026-12-06T10:22:18.783568+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "d75a5deb4f3dc2ac77797982b2b88758d25761ca",
-  "short_commit": "d75a5de",
+  "commit": "e3027091eab2e7fd780818cfb14488e09290f759",
+  "short_commit": "e302709",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -141080,14 +141080,14 @@
         "config_source": "matrix",
         "spec_files": {
           "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-dflash2-radiance-r9700-2gpu",
-          "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance-dflash2",
           "launch": "launches/catalog.yaml#launches.r9700-radiance-2gpu-spec",
           "device": "devices/r9700.yaml",
           "benchmark": "benchmarking/halo-arena-v1.yaml",
           "legacy_recipe": null
         },
         "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-dflash2-radiance-r9700-2gpu",
-        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance-dflash2",
         "launch_file": "launches/catalog.yaml#launches.r9700-radiance-2gpu-spec",
         "device_file": "devices/r9700.yaml",
         "benchmark_file": "benchmarking/halo-arena-v1.yaml",
@@ -141097,7 +141097,7 @@
           "name": "Qwen4-35B-A3B",
           "description": "Radiance serving Qwen4-35B-A3B IQ8R across two Radeon AI PRO R9700 GPUs (tp 2), DFlash2 speculative decoding (engine default)",
           "metadata": {
-            "quantization": "IQ8R"
+            "quantization": "IQ8R + DFlash2"
           },
           "model": "/models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad",
           "source": "StillDeadcode/qwen4-35b-a3b-iq8r-rtn",
@@ -141215,7 +141215,7 @@
             "config_source": "matrix",
             "spec_files": {
               "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-dflash2-radiance-r9700-2gpu",
-              "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance-dflash2",
               "launch": "launches/catalog.yaml#launches.r9700-radiance-2gpu-spec",
               "device": "devices/r9700.yaml",
               "benchmark": "benchmarking/halo-arena-v1.yaml",
@@ -141247,11 +141247,11 @@
               "source": "StillDeadcode/qwen4-35b-a3b-iq8r-rtn",
               "revision": "7e3f4bfd8a54687af4be6066ee30508b51b7e84b",
               "served_name": "qwen4",
-              "quantization": "IQ8R",
+              "quantization": "IQ8R + DFlash2",
               "files": [
                 "qwen4-35b-a3b-iq8r-df2.rad"
               ],
-              "id": "qwen4-35b-a3b-iq8r-df2-radiance",
+              "id": "qwen4-35b-a3b-iq8r-df2-radiance-dflash2",
               "name": "Qwen4-35B-A3B",
               "description": "Radiance serving Qwen4-35B-A3B IQ8R across two Radeon AI PRO R9700 GPUs (tp 2), DFlash2 speculative decoding (engine default)"
             },
@@ -141371,11 +141371,11 @@
           "source": "StillDeadcode/qwen4-35b-a3b-iq8r-rtn",
           "revision": "7e3f4bfd8a54687af4be6066ee30508b51b7e84b",
           "served_name": "qwen4",
-          "quantization": "IQ8R",
+          "quantization": "IQ8R + DFlash2",
           "files": [
             "qwen4-35b-a3b-iq8r-df2.rad"
           ],
-          "id": "qwen4-35b-a3b-iq8r-df2-radiance",
+          "id": "qwen4-35b-a3b-iq8r-df2-radiance-dflash2",
           "name": "Qwen4-35B-A3B",
           "description": "Radiance serving Qwen4-35B-A3B IQ8R across two Radeon AI PRO R9700 GPUs (tp 2), DFlash2 speculative decoding (engine default)"
         },

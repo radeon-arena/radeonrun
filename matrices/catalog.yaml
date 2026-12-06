@@ -285,7 +285,7 @@ matrices:
   qwen4-35b-a3b-iq8r-dflash2-radiance-r9700-2gpu:
     name: Qwen4-35B-A3B
     description: Radiance serving Qwen4-35B-A3B IQ8R across two Radeon AI PRO R9700 GPUs (tp 2), DFlash2 speculative decoding (engine default)
-    model: qwen4-35b-a3b-iq8r-df2-radiance
+    model: qwen4-35b-a3b-iq8r-df2-radiance-dflash2
     launch: {ref: r9700-radiance-2gpu-spec}
     device: r9700
     benchmark: halo-arena-v1
