@@ -81,9 +81,28 @@ def reserved_gpus() -> set[int]:
     return out
 
 
+def held_by_manual_run() -> str | None:
+    """A manual benchmark on this host (outside CI) can hold the whole host: it writes its PID
+    as the first word of /tmp/radeonrun-hold (RADEONRUN_HOLD_FILE). While that PID lives, CI
+    picks no card and waits, so the two never measure at the same time."""
+    path = os.environ.get("RADEONRUN_HOLD_FILE", "/tmp/radeonrun-hold")
+    try:
+        text = open(path, encoding="utf-8").read().strip()
+    except OSError:
+        return None
+    pid = text.split()[0] if text else ""
+    if pid.isdigit() and os.path.exists(f"/proc/{pid}"):
+        return text
+    return None
+
+
 def pick(args: argparse.Namespace) -> int:
     """Choose idle GPUs: low use and VRAM in every one of several samples, no process holding
     memory on them, taken from the highest index down (other users tend to start at GPU0)."""
+    hold = held_by_manual_run()
+    if hold:
+        print(f"host held by a manual benchmark ({hold}); not picking any card", file=sys.stderr)
+        return 1
     busy: set[int] = set()
     seen: set[int] = set()
     for attempt in range(args.samples):

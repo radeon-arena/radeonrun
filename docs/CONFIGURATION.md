@@ -170,7 +170,7 @@ the buffers allocated after it (UD-Q3_K_XL, 12-04).
 - before the run, on the shared dGPU hosts (R9700, W7900) `scripts/check_gpu_idle.py --pick N`
   chooses as many idle cards as the launch needs (in five readings 2 s apart: `rocm-smi` use at
   most 10%, VRAM allocated at most 5%, and no process holding 256 MiB or more on the card in
-  `/sys/class/kfd`), taking the highest-numbered cards first and never a card another team reserves (`RADEONRUN_EXCLUDE_GPUS`, or the card `/etc/ci-gpu-guard.conf` protects), and the run is pinned to them with
+  `/sys/class/kfd`), taking the highest-numbered cards first and never a card another team reserves (`RADEONRUN_EXCLUDE_GPUS`, or the card `/etc/ci-gpu-guard.conf` protects); while a manual benchmark holds the host (its live PID first in `/tmp/radeonrun-hold`) no card is picked and the job waits, and the run is pinned to them with
   `--visible-devices`, so other users on other cards do not block it. With no idle card the job
   checks again every 2 minutes for up to 90 minutes before giving up; on Halo `scripts/gpu_watch.py check` requires that no process holds the GPU;
 - on the shared dGPU hosts the job then waits (checking every minute, up to 60 minutes) until the
