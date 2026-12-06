@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-06T02:51:07.911983+00:00",
+  "generated_at": "2026-12-06T03:50:24.001490+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "e7647d7f2a4d92a887972c7fc70a34a886d549f3",
-  "short_commit": "e7647d7",
+  "commit": "eb574e097f1477e2ea22fa66c8b27a4c9d932afc",
+  "short_commit": "eb574e0",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -349,6 +349,7 @@
       "qwen3.8-flash-next-gsq-rco-iq3-s-strata-r9700.json",
       "qwen3.8-flash-next-gsq-rco-q2-0-strata-r9700.json",
       "qwen3.8-flash-next-gyro-m-strata-r9700.json",
+      "qwen3.8-flash-next-q8-0-llamacpp-vs-strata-r9700.json",
       "qwen3.8-flash-next-ud-iq1-m-llamacpp-vs-strata-r9700.json",
       "qwen3.8-flash-next-ud-iq1-m-strata-r9700.json",
       "qwen3.8-flash-next-ud-iq2-xs-llamacpp-vs-strata-r9700.json",
@@ -130165,6 +130166,407 @@
           "image_resolved": "ghcr.io/niko1221/strata@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
           "image_digest": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b",
           "image_id": "sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096
+        }
+      },
+      {
+        "file": "results/r9700/qwen3.8-flash-next-q8-0-llamacpp-vs-strata-r9700.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-q8-0-llamacpp-vs-strata-r9700",
+          "model": "models/catalog.yaml#models.qwen3.8-flash-next-q8-0",
+          "launch": "launches/catalog.yaml#launches.r9700-llamacpp-hip-fit",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-q8-0-llamacpp-vs-strata-r9700",
+        "model_file": "models/catalog.yaml#models.qwen3.8-flash-next-q8-0",
+        "launch_file": "launches/catalog.yaml#launches.r9700-llamacpp-hip-fit",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen3.8-Flash-Next",
+          "description": "llama.cpp HIP serving Qwen3.8-Flash-Next Q8_0 on one Radeon AI PRO R9700",
+          "metadata": {
+            "quantization": "Q8_0"
+          },
+          "model": "/models/Qwen3.8-Flash-Next/Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf",
+          "source": "unsloth/Qwen3.8-Flash-Next-GGUF",
+          "model_revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "llamacpp",
+          "container": "llamacpp",
+          "image": {
+            "ref": "ghcr.io/inferstation/llama-rocm-r9700@sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b"
+          },
+          "image_tag": null,
+          "benchmark_ctx": 4096,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 8192
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+          },
+          "command": "llama-server -m /models/Qwen3.8-Flash-Next/Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf -fa on --host {host} --port {port} -c {ctx} -np {nseq} --cache-ram 0"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 17.1,
+              "decode_toks_per_s_per_req": 27.09,
+              "prefill_toks_per_s": 185.58,
+              "prompt_tokens": 588,
+              "prompt_tokens_min": 588,
+              "prompt_tokens_max": 588,
+              "ttft_ms": 2795.77,
+              "tpot_ms": 36.91,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 31.0,
+              "decode_toks_per_s_per_req": 17.39,
+              "prefill_toks_per_s": 56.02,
+              "prompt_tokens": 586.5,
+              "prompt_tokens_min": 584,
+              "prompt_tokens_max": 588,
+              "ttft_ms": 9198.09,
+              "tpot_ms": 57.52,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 35.48,
+              "decode_toks_per_s_per_req": 4.88,
+              "prefill_toks_per_s": 18.56,
+              "prompt_tokens": 587.88,
+              "prompt_tokens_min": 583,
+              "prompt_tokens_max": 590,
+              "ttft_ms": 30103.31,
+              "tpot_ms": 216.37,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 26.86,
+              "decode_toks_per_s_per_req": 1.31,
+              "prefill_toks_per_s": 12.26,
+              "prompt_tokens": 587.53,
+              "prompt_tokens_min": 584,
+              "prompt_tokens_max": 590,
+              "ttft_ms": 51577.28,
+              "tpot_ms": 790.81,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": 4096,
+          "meta": {
+            "recipe": "Qwen3.8-Flash-Next",
+            "model": "/models/Qwen3.8-Flash-Next/Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf",
+            "runtime": "llamacpp",
+            "container": "llamacpp",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=2 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/Qwen3.8-Flash-Next/Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf -fa on --host 0.0.0.0 --port 51727 -c 20480 -np 32 --cache-ram 0",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-q8-0-llamacpp-vs-strata-r9700",
+              "model": "models/catalog.yaml#models.qwen3.8-flash-next-q8-0",
+              "launch": "launches/catalog.yaml#launches.r9700-llamacpp-hip-fit",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen3.8-Flash-Next/Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf",
+              "source": "unsloth/Qwen3.8-Flash-Next-GGUF",
+              "served_name": "strata-bench",
+              "quantization": "Q8_0",
+              "revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+              "strata": {
+                "family": "unsloth",
+                "model": "Q8_0",
+                "path": "/models/Qwen3.8-Flash-Next/Q8_0"
+              },
+              "cleanup": true,
+              "id": "qwen3.8-flash-next-q8-0",
+              "name": "Qwen3.8-Flash-Next",
+              "description": "llama.cpp HIP serving Qwen3.8-Flash-Next Q8_0 on one Radeon AI PRO R9700"
+            },
+            "launch_spec": {
+              "runtime": "llamacpp",
+              "backend": "ROCm/HIP",
+              "container": "llamacpp",
+              "image": "ghcr.io/inferstation/llama-rocm-r9700@sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 32,
+                "ctx": 8192
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "2",
+                "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+              },
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=2 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/Qwen3.8-Flash-Next/Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf -fa on --host 0.0.0.0 --port 51727 -c 20480 -np 32 --cache-ram 0",
+              "id": "r9700-llamacpp-hip-fit",
+              "image_tag": "sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-q8-0-llamacpp-vs-strata-r9700",
+                "model": "models/catalog.yaml#models.qwen3.8-flash-next-q8-0",
+                "launch": "launches/catalog.yaml#launches.r9700-llamacpp-hip-fit",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/inferstation/llama-rocm-r9700@sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+              "image_resolved": "ghcr.io/inferstation/llama-rocm-r9700@sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+              "image_digest": "sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+              "image_id": "sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+              "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/inferstation/llama-rocm-r9700@sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+            "image_requested": "ghcr.io/inferstation/llama-rocm-r9700@sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+            "image_tag": "sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+            "image_resolved": "ghcr.io/inferstation/llama-rocm-r9700@sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+            "image_digest": "sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+            "image_id": "sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+            "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213"
+          },
+          "generated_at": "2026-12-06T03:50:16Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/Qwen3.8-Flash-Next/Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf",
+          "source": "unsloth/Qwen3.8-Flash-Next-GGUF",
+          "served_name": "strata-bench",
+          "quantization": "Q8_0",
+          "revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+          "strata": {
+            "family": "unsloth",
+            "model": "Q8_0",
+            "path": "/models/Qwen3.8-Flash-Next/Q8_0"
+          },
+          "cleanup": true,
+          "id": "qwen3.8-flash-next-q8-0",
+          "name": "Qwen3.8-Flash-Next",
+          "description": "llama.cpp HIP serving Qwen3.8-Flash-Next Q8_0 on one Radeon AI PRO R9700"
+        },
+        "launch": {
+          "runtime": "llamacpp",
+          "backend": "ROCm/HIP",
+          "container": "llamacpp",
+          "image": "ghcr.io/inferstation/llama-rocm-r9700@sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 8192
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "2",
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+          },
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=2 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/Qwen3.8-Flash-Next/Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf -fa on --host 0.0.0.0 --port 51727 -c 20480 -np 32 --cache-ram 0",
+          "id": "r9700-llamacpp-hip-fit",
+          "image_tag": "sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen3.8-flash-next-q8-0-llamacpp-vs-strata-r9700",
+            "model": "models/catalog.yaml#models.qwen3.8-flash-next-q8-0",
+            "launch": "launches/catalog.yaml#launches.r9700-llamacpp-hip-fit",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/inferstation/llama-rocm-r9700@sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+          "image_resolved": "ghcr.io/inferstation/llama-rocm-r9700@sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+          "image_digest": "sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+          "image_id": "sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b",
+          "image_commit": "29b52d398b294509746ec0a3f28948a3107c0213"
         },
         "benchmark": {
           "framework": "llama-benchy",
