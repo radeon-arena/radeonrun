@@ -61,6 +61,26 @@ def kfd_held(min_mib: int = 256) -> dict[int, int]:
     return held
 
 
+def reserved_gpus() -> set[int]:
+    """GPUs another team reserves on this host and that must never be picked.
+
+    RADEONRUN_EXCLUDE_GPUS (comma-separated HIP indices) plus the card a host-level
+    ci-gpu-guard protects: on R9700-Workstation-SH (runner r9700x4) /etc/ci-gpu-guard.conf
+    reserves HIP 3 for FlyDSL CI and its daemon SIGKILLs any other process on that card,
+    while the card itself looks idle to rocm-smi.
+    """
+    out = {int(x) for x in re.findall(r"\d+", os.environ.get("RADEONRUN_EXCLUDE_GPUS", ""))}
+    try:
+        text = open("/etc/ci-gpu-guard.conf", encoding="utf-8").read()
+    except OSError:
+        text = ""
+    for key in ("allowed_hip", "fallback_hip"):
+        m = re.search(rf"^\s*{key}\s*=\s*([\d,\s]+)$", text, re.M)
+        if m:
+            out |= {int(x) for x in re.findall(r"\d+", m.group(1))}
+    return out
+
+
 def pick(args: argparse.Namespace) -> int:
     """Choose idle GPUs: low use and VRAM in every one of several samples, no process holding
     memory on them, taken from the highest index down (other users tend to start at GPU0)."""
@@ -80,7 +100,11 @@ def pick(args: argparse.Namespace) -> int:
         busy |= {i for i in use if use[i] > args.max_use or vram.get(i, 0) > args.max_vram or i in held}
         if attempt + 1 < args.samples:
             time.sleep(2)
-    free = sorted(seen - busy, reverse=True)
+    reserved = reserved_gpus()
+    if reserved & seen:
+        print(f"reserved by another team on this host, never picked: GPU{sorted(reserved & seen)}",
+              file=sys.stderr)
+    free = sorted(seen - busy - reserved, reverse=True)
     if len(free) < args.pick:
         print(f"need {args.pick} free GPU(s), only {len(free)} free: {sorted(free)}", file=sys.stderr)
         return 1
