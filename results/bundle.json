@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-06T11:41:32.584644+00:00",
+  "generated_at": "2026-12-06T15:33:23.107317+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "e2f785c50ea749367db72965e17f4eb4be62ffd4",
-  "short_commit": "e2f785c",
+  "commit": "f7dde8e54869ab73b777fa6ee22c6afb8e7cd744",
+  "short_commit": "f7dde8e",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-llamacpp.json",
@@ -378,6 +378,7 @@
       "qwen3.8-flash-next-ud-q5-k-xl-strata-r9700.json",
       "qwen3.8-flash-next-ud-q6-k-xl-llamacpp-vs-strata-r9700.json",
       "qwen3.8-flash-next-ud-q6-k-xl-strata-r9700.json",
+      "qwen4-35b-a3b-fp8-sglang-rdna4-r9700-2gpu.json",
       "qwen4-35b-a3b-iq8r-dflash2-radiance-r9700-2gpu.json",
       "qwen4-35b-a3b-iq8r-radiance-r9700-2gpu.json",
       "qwen4-35b-a3b-q8-0-llamacpp-r9700-4gpu.json",
@@ -142346,6 +142347,400 @@
           "failed_points": 0,
           "skipped_points": 0,
           "max_context": 4096
+        }
+      },
+      {
+        "file": "results/r9700/qwen4-35b-a3b-fp8-sglang-rdna4-r9700-2gpu.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-sglang-rdna4-r9700-2gpu",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-sglang",
+          "launch": "launches/catalog.yaml#launches.r9700-sglang-rdna4-qwen4-2gpu",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-sglang-rdna4-r9700-2gpu",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-sglang",
+        "launch_file": "launches/catalog.yaml#launches.r9700-sglang-rdna4-qwen4-2gpu",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "SGLang v1.0.0 with RDNA4 patches (mattbucci 2x-R9700 build, 6e03d6b) serving Qwen4-35B-A3B FP8 across two Radeon AI PRO R9700 GPUs (tp 2), no speculative decoding",
+          "metadata": {
+            "quantization": "FP8"
+          },
+          "model": "/models/Qwen4-35B-A3B-FP8",
+          "source": "Qwen/Qwen4-35B-A3B-FP8",
+          "model_revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+          "served_model_name": "qwen4",
+          "model_patches": [],
+          "runtime": "sglang",
+          "container": "sglang",
+          "image": {
+            "ref": "ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0,1",
+            "ROCR_VISIBLE_DEVICES": "0,1"
+          },
+          "command": "bash -c 'phys=\"${ROCR_VISIBLE_DEVICES:-0,1}\"; unset HIP_VISIBLE_DEVICES ROCR_VISIBLE_DEVICES; export GPU_IDS=0,1 TP=2 SGLANG_SECURE_LAUNCH=0 MODEL=/models/Qwen4-35B-A3B-FP8 EXTRA_ARGS=\"--served-model-name qwen4\"; exec() { export ROCR_VISIBLE_DEVICES=\"$phys\" HIP_VISIBLE_DEVICES=0,1 GPU_DEVICE_ORDINAL=0,1 CUDA_VISIBLE_DEVICES=0,1; builtin exec \"$@\"; }; cd /opt/rdna4-inference && source scripts/launch.sh qwen4 --port {port} --context-length {ctx} --max-running {nseq}'"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 63.97,
+              "decode_toks_per_s_per_req": 66.39,
+              "prefill_toks_per_s": 7093.63,
+              "prompt_tokens": 512,
+              "prompt_tokens_min": 512,
+              "prompt_tokens_max": 512,
+              "ttft_ms": 87.24,
+              "tpot_ms": 15.06,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 168.19,
+              "decode_toks_per_s_per_req": 45.03,
+              "prefill_toks_per_s": 2666.65,
+              "prompt_tokens": 512,
+              "prompt_tokens_min": 512,
+              "prompt_tokens_max": 512,
+              "ttft_ms": 222.28,
+              "tpot_ms": 22.21,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 336.15,
+              "decode_toks_per_s_per_req": 24.12,
+              "prefill_toks_per_s": 853.56,
+              "prompt_tokens": 512,
+              "prompt_tokens_min": 512,
+              "prompt_tokens_max": 512,
+              "ttft_ms": 819.38,
+              "tpot_ms": 41.49,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 364.72,
+              "decode_toks_per_s_per_req": 27.7,
+              "prefill_toks_per_s": 413.98,
+              "prompt_tokens": 512,
+              "prompt_tokens_min": 512,
+              "prompt_tokens_max": 512,
+              "ttft_ms": 3050.34,
+              "tpot_ms": 36.91,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B-FP8",
+            "runtime": "sglang",
+            "container": "sglang",
+            "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=1,2 bash -c 'phys=\"${ROCR_VISIBLE_DEVICES:-0,1}\"; unset HIP_VISIBLE_DEVICES ROCR_VISIBLE_DEVICES; export GPU_IDS=0,1 TP=2 SGLANG_SECURE_LAUNCH=0 MODEL=/models/Qwen4-35B-A3B-FP8 EXTRA_ARGS=\"--served-model-name qwen4\"; exec() { export ROCR_VISIBLE_DEVICES=\"$phys\" HIP_VISIBLE_DEVICES=0,1 GPU_DEVICE_ORDINAL=0,1 CUDA_VISIBLE_DEVICES=0,1; builtin exec \"$@\"; }; cd /opt/rdna4-inference && source scripts/launch.sh qwen4 --port 58493 --context-length 32768 --max-running 32'",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-sglang-rdna4-r9700-2gpu",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-sglang",
+              "launch": "launches/catalog.yaml#launches.r9700-sglang-rdna4-qwen4-2gpu",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B-FP8",
+              "source": "Qwen/Qwen4-35B-A3B-FP8",
+              "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+              "served_name": "qwen4",
+              "quantization": "FP8",
+              "id": "qwen4-35b-a3b-fp8-sglang",
+              "name": "Qwen4-35B-A3B",
+              "description": "SGLang v1.0.0 with RDNA4 patches (mattbucci 2x-R9700 build, 6e03d6b) serving Qwen4-35B-A3B FP8 across two Radeon AI PRO R9700 GPUs (tp 2), no speculative decoding"
+            },
+            "launch_spec": {
+              "runtime": "sglang",
+              "backend": "ROCm/HIP (SGLang v1.0.0 + RDNA4 patches)",
+              "container": "sglang",
+              "image": "ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 2,
+                "tensor_parallel_size": 2
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 32,
+                "ctx": 32768
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0,1",
+                "ROCR_VISIBLE_DEVICES": "1,2"
+              },
+              "client": {
+                "api": "completions",
+                "ready_timeout_s": 5400
+              },
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=1,2 bash -c 'phys=\"${ROCR_VISIBLE_DEVICES:-0,1}\"; unset HIP_VISIBLE_DEVICES ROCR_VISIBLE_DEVICES; export GPU_IDS=0,1 TP=2 SGLANG_SECURE_LAUNCH=0 MODEL=/models/Qwen4-35B-A3B-FP8 EXTRA_ARGS=\"--served-model-name qwen4\"; exec() { export ROCR_VISIBLE_DEVICES=\"$phys\" HIP_VISIBLE_DEVICES=0,1 GPU_DEVICE_ORDINAL=0,1 CUDA_VISIBLE_DEVICES=0,1; builtin exec \"$@\"; }; cd /opt/rdna4-inference && source scripts/launch.sh qwen4 --port 58493 --context-length 32768 --max-running 32'",
+              "id": "r9700-sglang-rdna4-qwen4-2gpu",
+              "image_tag": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-sglang-rdna4-r9700-2gpu",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-sglang",
+                "launch": "launches/catalog.yaml#launches.r9700-sglang-rdna4-qwen4-2gpu",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+              "image_resolved": "ghcr.io/radeon-arena/sglang-rdna4@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+              "image_digest": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+              "image_id": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+            "image_requested": "ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+            "image_tag": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+            "image_resolved": "ghcr.io/radeon-arena/sglang-rdna4@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+            "image_digest": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+            "image_id": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428"
+          },
+          "generated_at": "2026-12-06T15:33:19Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B-FP8",
+          "source": "Qwen/Qwen4-35B-A3B-FP8",
+          "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+          "served_name": "qwen4",
+          "quantization": "FP8",
+          "id": "qwen4-35b-a3b-fp8-sglang",
+          "name": "Qwen4-35B-A3B",
+          "description": "SGLang v1.0.0 with RDNA4 patches (mattbucci 2x-R9700 build, 6e03d6b) serving Qwen4-35B-A3B FP8 across two Radeon AI PRO R9700 GPUs (tp 2), no speculative decoding"
+        },
+        "launch": {
+          "runtime": "sglang",
+          "backend": "ROCm/HIP (SGLang v1.0.0 + RDNA4 patches)",
+          "container": "sglang",
+          "image": "ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 2,
+            "tensor_parallel_size": 2
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0,1",
+            "ROCR_VISIBLE_DEVICES": "1,2"
+          },
+          "client": {
+            "api": "completions",
+            "ready_timeout_s": 5400
+          },
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=1,2 bash -c 'phys=\"${ROCR_VISIBLE_DEVICES:-0,1}\"; unset HIP_VISIBLE_DEVICES ROCR_VISIBLE_DEVICES; export GPU_IDS=0,1 TP=2 SGLANG_SECURE_LAUNCH=0 MODEL=/models/Qwen4-35B-A3B-FP8 EXTRA_ARGS=\"--served-model-name qwen4\"; exec() { export ROCR_VISIBLE_DEVICES=\"$phys\" HIP_VISIBLE_DEVICES=0,1 GPU_DEVICE_ORDINAL=0,1 CUDA_VISIBLE_DEVICES=0,1; builtin exec \"$@\"; }; cd /opt/rdna4-inference && source scripts/launch.sh qwen4 --port 58493 --context-length 32768 --max-running 32'",
+          "id": "r9700-sglang-rdna4-qwen4-2gpu",
+          "image_tag": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-sglang-rdna4-r9700-2gpu",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-sglang",
+            "launch": "launches/catalog.yaml#launches.r9700-sglang-rdna4-qwen4-2gpu",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+          "image_resolved": "ghcr.io/radeon-arena/sglang-rdna4@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+          "image_digest": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+          "image_id": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
         }
       },
       {
