@@ -80,7 +80,11 @@ def validate_configs(errors: list[str]) -> None:
             error(f"{name}: topology gpu_count={gpu_count} must equal tensor_parallel_size={tp}", errors)
         if node_count != 1:
             error(f"{name}: only single-node launches are currently supported", errors)
-        if tp > 1:
+        if tp > 1 and runtime == "radiance":
+            # Radiance has its own collectives (no NCCL/RCCL) and takes tp from its YAML file.
+            if f"tp: {tp}," not in normalized_command(config):
+                error(f"{name}: topology TP{tp} does not match launch command", errors)
+        elif tp > 1:
             if env.get("NCCL_PROTO") != "Simple":
                 error(f"{name}: TP>1 requires NCCL_PROTO=Simple", errors)
             if str(env.get("NCCL_P2P_DISABLE")) != "1":

@@ -1,5 +1,47 @@
 catalog_version: "1"
 launches:
+  # Radiance (codeberg.org/StillDeadcode/radiance), an AMD-only C++/HIP server. The image has no
+  # bash (busybox sh) and reads one YAML file, written here in flow style on one line. Settings as
+  # on the model card for two R9700s (tp 2, int8 KV); docker flags as in its docs/DOCKER.md.
+  # num-speculative-tokens: auto uses the bundled DFlash2 drafter, 0 turns drafting off.
+  r9700-radiance-2gpu:
+    runtime: radiance
+    backend: ROCm/HIP (Radiance engine)
+    container: radiance
+    shell: /bin/sh
+    image:
+      ref: docker.io/stilldeadcode/radiance:2.6.0@sha256:b613c28243102b0f748582cd52a9bdac086789f50e0d5ff370016fd152a39c4e
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 2, tensor_parallel_size: 2}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768, spec: "0"}
+    env:
+      HIP_VISIBLE_DEVICES: "0,1"
+      ROCR_VISIBLE_DEVICES: "0,1"
+    client: {api: completions, ready_timeout_s: 5400}
+    docker_args: ["--init", "--ulimit", "memlock=-1:-1", "--security-opt", "seccomp=unconfined"]
+    mods: []
+    command: >-
+      sh -c 'mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 2, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: i8, num-speculative-tokens: {spec}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'
+
+  r9700-radiance-2gpu-spec:
+    runtime: radiance
+    backend: ROCm/HIP (Radiance engine)
+    container: radiance
+    shell: /bin/sh
+    image:
+      ref: docker.io/stilldeadcode/radiance:2.6.0@sha256:b613c28243102b0f748582cd52a9bdac086789f50e0d5ff370016fd152a39c4e
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 2, tensor_parallel_size: 2}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768, spec: auto}
+    env:
+      HIP_VISIBLE_DEVICES: "0,1"
+      ROCR_VISIBLE_DEVICES: "0,1"
+    client: {api: completions, ready_timeout_s: 5400}
+    docker_args: ["--init", "--ulimit", "memlock=-1:-1", "--security-opt", "seccomp=unconfined"]
+    mods: []
+    command: >-
+      sh -c 'mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 2, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: i8, num-speculative-tokens: {spec}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'
+
   llamacpp-hip:
     runtime: llamacpp
     container: llamacpp

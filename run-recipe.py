@@ -57,7 +57,11 @@ _ENGINE_ALIASES = {
     "vllm-main": "vllm-main",
     "llamacpp": "llamacpp",
     "strata": "strata",
+    "radiance": "radiance",
 }
+
+# Single-file model containers an engine reads as they stand (a Strata pack, a Radiance .rad).
+SINGLE_FILE_MODELS = (".strata", ".rad")
 
 
 @functools.lru_cache(maxsize=1)
@@ -88,7 +92,7 @@ def _docker(*args: str) -> list[str]:
 def _engine_of(recipe, container):
     """Logical engine for a recipe: explicit `runtime`, else its container name."""
     rt = str(recipe.get("runtime") or "").strip().lower()
-    if rt in ("vllm", "vllm-main", "llamacpp", "strata"):
+    if rt in ("vllm", "vllm-main", "llamacpp", "strata", "radiance"):
         return rt
     base = container.split("/")[-1].split(":")[0]  # strip registry path + tag
     if base in _ENGINE_ALIASES:
@@ -99,6 +103,8 @@ def _engine_of(recipe, container):
         return "llamacpp"
     if "strata" in base:
         return "strata"
+    if "radiance" in base:
+        return "radiance"
     return None
 
 
@@ -272,9 +278,9 @@ def _fetch_plan(recipe: dict):
         # A model directory made of several named repo files (e.g. a Strata pack plus its
         # Engram file, or a .strata pack plus its tokenizer files): fetch exactly those into the
         # directory (the model's own folder when `path` names one file).
-        dest = host_path.parent if model.endswith((".gguf", ".strata")) else host_path
+        dest = host_path.parent if model.endswith((".gguf", *SINGLE_FILE_MODELS)) else host_path
         return (source, files, dest, revision)
-    if model.endswith((".gguf", ".strata")):
+    if model.endswith((".gguf", *SINGLE_FILE_MODELS)):
         include, dest_dir = _gguf_fetch_shape(host_path)
         return (source, include, dest_dir, revision)
     return (source, None, host_path, revision)
@@ -286,7 +292,7 @@ def _model_present(model: str) -> bool:
     if not model:
         return False
     host_path = _host_model_path(model)
-    if model.endswith(".strata"):
+    if model.endswith(SINGLE_FILE_MODELS):
         return host_path.is_file() and not _download_interrupted(host_path.parent)
     if model.endswith(".gguf"):
         if _download_interrupted(host_path.parent):
@@ -309,7 +315,7 @@ def _model_present(model: str) -> bool:
 def _ensure_model_available(model: str) -> bool:
     """Validate a staged model path and create a convenience symlink for shards."""
     host_path = _host_model_path(model)
-    if model.endswith(".strata"):
+    if model.endswith(SINGLE_FILE_MODELS):
         return host_path.is_file()
     if not model.endswith(".gguf"):
         return _directory_model_complete(host_path)
@@ -543,7 +549,7 @@ def teardown_model(recipe: dict) -> int:
         return 0
     import shutil
     host_path = _host_model_path(model)
-    if model.endswith(".strata"):
+    if model.endswith(SINGLE_FILE_MODELS):
         try:
             host_path.unlink()
         except FileNotFoundError:
@@ -906,6 +912,10 @@ def main() -> int:
         strata_volume = re.sub(r"[^a-zA-Z0-9_.-]", "_", f"radeonrun_strata_{args.recipe}")
         docker_args += ["-v", f"{strata_volume}:/data"]
     extra = f"DOCKER_EXTRA_ARGS={shlex.quote(' '.join(str(a) for a in docker_args))} " if docker_args else ""
+    # Images without bash (Radiance ships a busybox sh only) name their shell in the launch.
+    shell = str((recipe.get("_launch") or {}).get("shell") or recipe.get("shell") or "").strip()
+    if shell:
+        extra += f"DOCKER_SHELL={shlex.quote(shell)} "
     full = f'{extra}CONTAINER={container_name} IMAGE={container} {launch} --solo -p {port}:{port} exec {inner}'
 
     if args.hf_token:

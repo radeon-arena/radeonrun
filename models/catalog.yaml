@@ -66,6 +66,15 @@ models:
   # resolves); the UD-Q4_K_M and Q8_0 files are byte-identical at 85a5118 (same LFS SHA-256).
   qwen4-35b-a3b-ud-q4-k-m-llamacpp: {path: /models/Qwen4-35B-A3B/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf, source: unsloth/Qwen4-35B-A3B-GGUF, revision: 85a51187d937d87d799be9a10fa30732ee31432c, quantization: UD-Q4_K_M}
   qwen4-35b-a3b-q8-0-llamacpp: {path: /models/Qwen4-35B-A3B/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf, source: unsloth/Qwen4-35B-A3B-GGUF, revision: 85a51187d937d87d799be9a10fa30732ee31432c, quantization: Q8_0}
+  # Radiance's own container (rotated int8 + the RadixArk DFlash2 drafter), 54.19 GiB; the build
+  # Radiance's README links for Qwen4-35B-A3B and the one users ran on R9700 (r/ROCm, 12-05).
+  qwen4-35b-a3b-iq8r-df2-radiance:
+    path: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad
+    source: StillDeadcode/qwen4-35b-a3b-iq8r-rtn
+    revision: 7e3f4bfd8a54687af4be6066ee30508b51b7e84b
+    served_name: qwen4
+    quantization: IQ8R
+    files: [qwen4-35b-a3b-iq8r-df2.rad]
   qwen3.8-flash-next-ud-q3-k-xl-llamacpp: {path: /models/Qwen3.8-Flash-Next/UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf, source: unsloth/Qwen3.8-Flash-Next-GGUF, quantization: UD-Q3_K_XL}
   qwen3.8-flash-next-ud-q4-k-xl-llamacpp: {path: /models/Qwen3.8-Flash-Next/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf, source: unsloth/Qwen3.8-Flash-Next-GGUF, quantization: UD-Q4_K_XL}
   glm-5.3-flash-ud-iq2-xxs-llamacpp: {path: /models/GLM-5.3-Flash/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf, source: unsloth/GLM-5.3-Flash-GGUF, quantization: UD-IQ2_XXS}

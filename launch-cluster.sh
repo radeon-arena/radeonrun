@@ -97,7 +97,12 @@ for a in "${args[@]}"; do
   printf -v q ' %q' "$a"
   cmd+="$q"
 done
-run+=(--entrypoint /bin/bash "$IMAGE" -lc "$cmd")
+# DOCKER_SHELL names another shell for images without bash (Radiance: busybox /bin/sh).
+if [[ -n "${DOCKER_SHELL:-}" ]]; then
+  run+=(--entrypoint "$DOCKER_SHELL" "$IMAGE" -c "$cmd")
+else
+  run+=(--entrypoint /bin/bash "$IMAGE" -lc "$cmd")
+fi
 
 echo "+ ${run[*]}"
 exec "${run[@]}"

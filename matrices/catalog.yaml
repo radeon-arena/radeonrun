@@ -272,6 +272,24 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
 
+  # Radiance on two R9700s, as suggested in the r/ROCm thread (12-05): the iq8r container, drafting
+  # off (same as every other Qwen4 row) and on (the engine's default, the drafter in the container).
+  qwen4-35b-a3b-iq8r-radiance-r9700-2gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ8R across two Radeon AI PRO R9700 GPUs (tp 2), no speculative decoding
+    model: qwen4-35b-a3b-iq8r-df2-radiance
+    launch: {ref: r9700-radiance-2gpu}
+    device: r9700
+    benchmark: halo-arena-v1
+
+  qwen4-35b-a3b-iq8r-dflash2-radiance-r9700-2gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ8R across two Radeon AI PRO R9700 GPUs (tp 2), DFlash2 speculative decoding (engine default)
+    model: qwen4-35b-a3b-iq8r-df2-radiance
+    launch: {ref: r9700-radiance-2gpu-spec}
+    device: r9700
+    benchmark: halo-arena-v1
+
   qwen4-35b-a3b-q8-0-llamacpp-r9700-4gpu:
     name: Qwen4-35B-A3B
     description: llama.cpp HIP serving Qwen4-35B-A3B Q8_0 across four Radeon AI PRO R9700 GPUs
