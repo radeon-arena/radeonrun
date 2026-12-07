@@ -28,7 +28,7 @@ on:
         required: true
         default: halo-arena-v1.yaml
         type: choice
-        options: [halo-arena-v1.yaml, halo-arena-v2.yaml]
+        options: [halo-arena-v1.yaml, halo-arena-v2.yaml, halo-arena-chat512-v1.yaml]
       image:
         description: "Optional full OCI image ref (Docker Hub, GHCR, Quay, private registry, etc.)"
         required: false

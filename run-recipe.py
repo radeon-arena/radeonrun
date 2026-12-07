@@ -459,7 +459,32 @@ def _curl_download(repo: str, revision: str | None, files: list | None, include,
     return 0
 
 
+def _draft_recipe(recipe: dict) -> dict | None:
+    """The model spec's `draft: {path, source?, revision?, files?}` (a speculative-decoding
+    drafter staged next to the model; `source` defaults to the model's repo) as a recipe."""
+    draft = (recipe.get("_model") or {}).get("draft")
+    if not isinstance(draft, dict) or not draft.get("path"):
+        return None
+    # A draft from the model's own repo follows the model's pinned revision unless it says otherwise.
+    if "revision" in draft:
+        revision = draft["revision"]
+    else:
+        revision = None if draft.get("source") else recipe.get("model_revision")
+    return {"model": draft["path"], "source": draft.get("source") or recipe.get("source"),
+            "model_revision": revision, "_model": {"files": list(draft.get("files") or [])}}
+
+
 def setup_model(recipe: dict, force: bool = False) -> int:
+    """Stage the model and, when the model spec names one, its draft model."""
+    rc = _setup_one(recipe, force)
+    draft = _draft_recipe(recipe)
+    if rc != 0 or draft is None:
+        return rc
+    print(f"[setup] draft model: {draft['model']}")
+    return _setup_one(draft, force)
+
+
+def _setup_one(recipe: dict, force: bool = False) -> int:
     """Stage a recipe's model from its HF `source` into the host MODELS_DIR.
 
     Idempotent: skips when the model is already present unless `force`. This is
@@ -543,6 +568,13 @@ def setup_model(recipe: dict, force: bool = False) -> int:
 
 
 def teardown_model(recipe: dict) -> int:
+    draft = _draft_recipe(recipe)
+    if draft is not None:
+        _teardown_one(draft)
+    return _teardown_one(recipe)
+
+
+def _teardown_one(recipe: dict) -> int:
     """Delete the model staged for this recipe, freeing host disk.
 
     Only touches paths under the host MODELS_DIR derived from the recipe's

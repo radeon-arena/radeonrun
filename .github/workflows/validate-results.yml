@@ -30,6 +30,10 @@ jobs:
         run: python scripts/test-visible-devices.py
       - name: Test benchmark prompt construction
         run: python scripts/test-bench-prompts.py
+      - name: Test the real-prompts benchmark framework
+        run: python scripts/test-bench-real-prompts.py
+      - name: Test draft model staging
+        run: python scripts/test-draft-model.py
       - name: Test historical benchmark metadata
         run: python scripts/test-results-bundle.py
       - name: Test GPU idle parser

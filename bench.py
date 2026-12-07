@@ -387,6 +387,242 @@ def run_profile(base_url: str, model: str, profile: dict[str, Any], max_context:
     }
 
 
+# --- framework: real-prompts -------------------------------------------------------------
+#
+# halo-arena-v1/v2 repeat one sentence and force exactly `tg` tokens with ignore_eos. That is
+# fine without speculative decoding, but a drafter guesses almost every token of a repeated
+# sentence, so the speedup is badly overstated. The real-prompts framework sends real tasks
+# (listed in the profile) through the chat API with thinking off and greedy decoding, lets each
+# answer end on its own (at most `tg` tokens), and records the draft acceptance rate.
+#
+# Per request: decode tok/s = (completion_tokens - 1) / (last token time - first token time).
+# Per run: aggregate tok/s = all completion tokens / wall time of the run. At concurrency 1 a run
+# sends every task once, one after another; at concurrency N it sends N requests at once, task
+# i % len(tasks), each prefixed "Request i+1. " so no two are identical.
+# Draft acceptance: llama.cpp from each response's `timings` (draft_n / draft_n_accepted);
+# vLLM from the /metrics counters before and after the run.
+
+
+def _post_chat_real(base_url: str, model: str, prompt: str, max_tokens: int,
+                    template_kwargs: dict[str, Any] | None) -> dict[str, Any]:
+    payload: dict[str, Any] = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "max_tokens": max_tokens,
+        "stream": True,
+        "temperature": 0.0,
+        "stream_options": {"include_usage": True},
+    }
+    if template_kwargs:
+        payload["chat_template_kwargs"] = template_kwargs
+    req = urllib.request.Request(base_url.rstrip("/") + "/v1/chat/completions",
+                                 data=json.dumps(payload).encode(), headers=_headers())
+    t0 = time.perf_counter()
+    first = last = None
+    usage = timings = None
+    pieces = 0
+    with urllib.request.urlopen(req, timeout=1800) as resp:
+        for raw in resp:
+            line = raw.decode("utf-8", "replace").strip()
+            if not line.startswith("data:"):
+                continue
+            data = line[len("data:"):].strip()
+            if data == "[DONE]":
+                break
+            try:
+                chunk = json.loads(data)
+            except ValueError:
+                continue
+            if chunk.get("usage"):
+                usage = chunk["usage"]
+            if chunk.get("timings"):
+                timings = chunk["timings"]
+            for choice in chunk.get("choices") or []:
+                delta = choice.get("delta") or {}
+                if delta.get("content") or delta.get("reasoning_content") or delta.get("reasoning"):
+                    now = time.perf_counter()
+                    first = first if first is not None else now
+                    last = now
+                    pieces += 1
+    end = time.perf_counter()
+    tokens = (usage or {}).get("completion_tokens") or pieces
+    decode = (tokens - 1) / (last - first) if first is not None and last > first and tokens > 1 else None
+    return {
+        "wall_s": end - t0,
+        "tokens": tokens if first is not None else 0,
+        "prompt_tokens": (usage or {}).get("prompt_tokens"),
+        "ttft_s": (first - t0) if first is not None else None,
+        "decode_tps": decode,
+        "timings": timings,
+    }
+
+
+_VLLM_SPEC_COUNTERS = ("spec_decode_num_accepted_tokens_total", "spec_decode_num_draft_tokens_total",
+                       "spec_decode_num_drafts_total")
+
+
+def _vllm_spec_counters(base_url: str) -> dict[str, float]:
+    try:
+        req = urllib.request.Request(base_url.rstrip("/") + "/metrics", headers=_headers())
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            text = resp.read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001 - not every server has /metrics
+        return {}
+    import re
+    out: dict[str, float] = {}
+    for key in _VLLM_SPEC_COUNTERS:
+        vals = [float(m.group(1)) for m in
+                re.finditer(rf"^vllm:{key}(?:{{[^}}]*}})?\s+([0-9.eE+-]+)$", text, re.M)]
+        if vals:
+            out[key] = sum(vals)
+    return out
+
+
+def _acceptance(results: list[dict[str, Any]], before: dict[str, float], after: dict[str, float]):
+    drafted = sum(int((r.get("timings") or {}).get("draft_n") or 0) for r in results)
+    accepted = sum(int((r.get("timings") or {}).get("draft_n_accepted") or 0) for r in results)
+    if drafted:
+        return {"source": "llama.cpp timings", "draft_tokens": drafted, "accepted_tokens": accepted,
+                "rate": round(accepted / drafted, 3)}
+    drafted_v = after.get("spec_decode_num_draft_tokens_total", 0) - before.get("spec_decode_num_draft_tokens_total", 0)
+    accepted_v = after.get("spec_decode_num_accepted_tokens_total", 0) - before.get("spec_decode_num_accepted_tokens_total", 0)
+    if drafted_v > 0:
+        res = {"source": "vllm /metrics", "draft_tokens": int(drafted_v), "accepted_tokens": int(accepted_v),
+               "rate": round(accepted_v / drafted_v, 3)}
+        steps = after.get("spec_decode_num_drafts_total", 0) - before.get("spec_decode_num_drafts_total", 0)
+        if steps > 0:
+            res["mean_accepted_per_step"] = round(accepted_v / steps, 3)
+        return res
+    return None
+
+
+def _real_prompt_run(base_url: str, model: str, tasks: list[tuple[str, str]], conc: int, tg: int,
+                     template_kwargs: dict[str, Any] | None) -> dict[str, Any] | None:
+    """One timed run at `conc`; None when every request failed."""
+    if conc == 1:
+        jobs = [(kind, "Request 1. " + text) for kind, text in tasks]
+    else:
+        jobs = [(tasks[i % len(tasks)][0], f"Request {i + 1}. " + tasks[i % len(tasks)][1]) for i in range(conc)]
+    results: list[dict[str, Any] | None] = [None] * len(jobs)
+    before = _vllm_spec_counters(base_url)
+
+    def one(i: int) -> None:
+        try:
+            results[i] = _post_chat_real(base_url, model, jobs[i][1], tg, template_kwargs)
+        except Exception as exc:  # noqa: BLE001 - record the failure, keep going
+            print(f"    request failed: {exc}", file=sys.stderr)
+
+    wall_t0 = time.perf_counter()
+    if conc == 1:
+        for i in range(len(jobs)):
+            one(i)
+    else:
+        threads = [threading.Thread(target=one, args=(i,)) for i in range(len(jobs))]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+    wall = time.perf_counter() - wall_t0
+    after = _vllm_spec_counters(base_url)
+
+    ok = [(jobs[i][0], r) for i, r in enumerate(results) if r and r["tokens"] > 0]
+    if not ok:
+        return None
+    total = sum(r["tokens"] for _, r in ok)
+    decodes = [r["decode_tps"] for _, r in ok if r["decode_tps"]]
+    prompt_tokens = [int(r["prompt_tokens"]) for _, r in ok if r["prompt_tokens"] is not None]
+    ttfts = [r["ttft_s"] for _, r in ok if r["ttft_s"] is not None]
+    tpots = [1000.0 / r["decode_tps"] for _, r in ok if r["decode_tps"]]
+    return {
+        "decode_toks_per_s": round(total / wall, 2) if wall > 0 else 0.0,
+        "decode_toks_per_s_per_req": round(statistics.median(decodes), 2) if decodes else None,
+        "ttft_ms": round(statistics.mean(ttfts) * 1000.0, 2) if ttfts else None,
+        "tpot_ms": round(statistics.mean(tpots), 2) if tpots else None,
+        "prompt_tokens": round(statistics.mean(prompt_tokens), 2) if prompt_tokens else None,
+        "prompt_tokens_min": min(prompt_tokens) if prompt_tokens else None,
+        "prompt_tokens_max": max(prompt_tokens) if prompt_tokens else None,
+        "output_tokens": total,
+        "wall_s": round(wall, 3),
+        "requests_ok": len(ok),
+        "requests_total": len(jobs),
+        "acceptance": _acceptance([r for _, r in ok], before, after),
+        "_per_task": [(kind, r["decode_tps"], r["tokens"]) for kind, r in ok],
+    }
+
+
+def run_real_prompts(base_url: str, model: str, profile: dict[str, Any]) -> dict[str, Any]:
+    args = profile.get("args", {})
+    prompts = args.get("prompts") or {}
+    if not isinstance(prompts, dict) or not prompts:
+        raise SystemExit("real-prompts profile needs args.prompts (task name -> prompt text)")
+    tasks = [(str(k), str(v)) for k, v in prompts.items()]
+    tgs = args.get("tg", [512])
+    tg = int(tgs[0] if isinstance(tgs, list) else tgs)
+    concs = [int(c) for c in args.get("concurrency", [1])]
+    runs = int(args.get("runs", 3))
+    warmup = int(args.get("warmup", 1))
+    template_kwargs = args.get("chat_template_kwargs")
+
+    for _ in range(warmup):
+        try:
+            _post_chat_real(base_url, model, tasks[0][1], tg, template_kwargs)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  warm-up failed: {exc}", file=sys.stderr)
+
+    measurements, failed_points = [], 0
+    for conc in concs:
+        run_results = [r for r in (_real_prompt_run(base_url, model, tasks, conc, tg, template_kwargs)
+                                   for _ in range(runs)) if r]
+        if not run_results:
+            print(f"  c={conc}: all runs failed", file=sys.stderr, flush=True)
+            failed_points += 1
+            continue
+        per_task: dict[str, list[float]] = {}
+        task_tokens: dict[str, int] = {}
+        for r in run_results:
+            for kind, dec, n in r["_per_task"]:
+                if dec:
+                    per_task.setdefault(kind, []).append(dec)
+                task_tokens.setdefault(kind, n)
+        aggregates = [r["decode_toks_per_s"] for r in run_results]
+        run_results.sort(key=lambda x: x["decode_toks_per_s"])
+        med = dict(run_results[len(run_results) // 2])
+        med.pop("_per_task")
+        med["decode_toks_per_s_runs"] = aggregates
+        if conc == 1:
+            # Single request: each task's median over the runs, then the median over tasks.
+            med["tasks"] = {k: {"decode_tps_median": round(statistics.median(v), 2), "tokens": task_tokens[k]}
+                            for k, v in per_task.items()}
+            if med["tasks"]:
+                med["decode_toks_per_s_per_req"] = round(
+                    statistics.median(t["decode_tps_median"] for t in med["tasks"].values()), 2)
+        med.update({"depth": 0, "concurrency": conc, "tg": tg})
+        measurements.append(med)
+        acc = (med.get("acceptance") or {}).get("rate")
+        print(f"  c={conc:2d} tg<={tg}: aggregate={med['decode_toks_per_s']:.1f} tok/s "
+              f"per-request={med['decode_toks_per_s_per_req']} acceptance={acc}", flush=True)
+
+    return {
+        "profile": (profile.get("metadata") or {}).get("name", "unknown"),
+        "framework": "real-prompts",
+        "methodology": {
+            "version": 1,
+            "api": "chat",
+            "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+            "output": f"greedy, at most {tg} tokens, the answer may end earlier (no ignore_eos)",
+            "chat_template_kwargs": template_kwargs,
+            "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+            "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); "
+                                         "concurrency 1: median over tasks of each task's median",
+            "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters",
+        },
+        "measurements": measurements,
+        "failed_points": failed_points,
+        "skipped_points": 0,
+        "max_context": None,
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="halo-arena benchmark harness")
     ap.add_argument("--base-url", default="http://localhost:8000")
@@ -411,7 +647,11 @@ def main() -> int:
     print(f"Benchmarking {args.model} @ {args.base_url} "
           f"with profile {profile.get('metadata', {}).get('name', args.profile)}", flush=True)
 
-    result = run_profile(args.base_url, args.model, profile, max_context=args.max_context)
+    if profile.get("framework") == "real-prompts":
+        result = run_real_prompts(args.base_url, args.model, profile)
+        result["max_context"] = args.max_context
+    else:
+        result = run_profile(args.base_url, args.model, profile, max_context=args.max_context)
     if not result.get("measurements") and result.get("skipped_points"):
         print("Benchmark failed: profile has zero points compatible with "
               f"max_context={args.max_context}", file=sys.stderr, flush=True)

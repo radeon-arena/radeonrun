@@ -1,0 +1,45 @@
+# halo-arena real-prompt profile v1 — four real tasks, up to 512 output tokens
+#
+# For speculative decoding (and the matching drafting-off rows). halo-arena-v1 repeats one
+# sentence and forces 128 tokens, so a drafter guesses almost every token and the speedup is
+# overstated. Here every request is a real task through the chat API, thinking off, greedy,
+# and the answer may end before 512 tokens. Results also record the draft acceptance rate.
+#
+# Concurrency 1: each run sends the four tasks one after another; the per-request number is the
+# median over tasks of each task's median decode rate. Concurrency N: N requests at once, task
+# i % 4, each prefixed "Request i. " so no two are identical.
+#
+# Reproduce:
+#   python run-recipe.py <matrix> --benchmark benchmarking/halo-arena-chat512-v1.yaml --out results/
+
+framework: real-prompts
+
+metadata:
+  name: halo-arena-chat512-v1
+  description: halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)
+  version: "1"
+
+args:
+  depth: [0]
+  # Context budget only (the prompts are about 60-80 tokens); results carry the measured prompt_tokens.
+  pp: [512]
+  tg: [512]
+  concurrency: [1, 4, 16, 32]
+  warmup: 1
+  runs: 3
+  chat_template_kwargs: {enable_thinking: false}
+  prompts:
+    code: >-
+      Write a complete Python implementation of an LRU cache class with get/put in O(1), using a
+      dict and a doubly linked list, followed by pytest unit tests covering eviction order and
+      capacity edge cases. Output only code.
+    prose: >-
+      Write a 700-word essay about how the printing press changed Europe between 1450 and 1600,
+      covering religion, science, and literacy. Use plain paragraphs, no headings.
+    explain: >-
+      Explain step by step how TCP congestion control works, covering slow start, congestion
+      avoidance, fast retransmit and fast recovery. Use short paragraphs.
+    sql: >-
+      Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders,
+      order items, reviews) with primary and foreign keys, then five example queries with a
+      one-line comment each. Output only SQL.
