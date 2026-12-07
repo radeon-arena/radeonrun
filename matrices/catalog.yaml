@@ -292,6 +292,37 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
 
+  # Radiance drafting off / on (bundled DFlash2 drafter, num-speculative-tokens: auto) with real
+  # prompts (halo-arena-chat512-v1); the llama.cpp pairs are in the gen-spec-matrices.py block.
+  qwen4-35b-a3b-iq8r-radiance-chat512-r9700-2gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ8R across two Radeon AI PRO R9700 GPUs (tp 2), no speculative decoding, real prompts
+    model: qwen4-35b-a3b-iq8r-df2-radiance
+    launch: {ref: r9700-radiance-2gpu}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq8r-dflash2-radiance-chat512-r9700-2gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ8R across two Radeon AI PRO R9700 GPUs (tp 2), DFlash2 speculative decoding (engine default), real prompts
+    model: qwen4-35b-a3b-iq8r-df2-radiance-dflash2
+    launch: {ref: r9700-radiance-2gpu-spec}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq4r-v4-radiance-chat512-r9700:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ4R-V4 on one Radeon AI PRO R9700 (tp 1, n-gram table on disk), no speculative decoding, real prompts
+    model: qwen4-35b-a3b-iq4r-v4-df2-radiance
+    launch: {ref: r9700-radiance-1gpu}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq4r-v4-dflash2-radiance-chat512-r9700:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ4R-V4 on one Radeon AI PRO R9700 (tp 1, n-gram table on disk), DFlash2 speculative decoding (num-speculative-tokens auto), real prompts
+    model: {ref: qwen4-35b-a3b-iq4r-v4-df2-radiance, quantization: IQ4R-V4 + DFlash2}
+    launch: {ref: r9700-radiance-1gpu, defaults: {spec: auto}}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+
   # SGLang with RDNA4 patches (mattbucci/2x-R9700-RDNA4-GFX1201-sglang-inference), its qwen4 preset.
   qwen4-35b-a3b-fp8-sglang-rdna4-r9700-2gpu:
     name: Qwen4-35B-A3B
