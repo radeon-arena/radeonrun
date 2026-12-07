@@ -1,0 +1,497 @@
+I device: AQL backend, 1 device(s) [0:gfx1201]
+I fleet: 1 model(s) on card(s) 0; queue-reserve 8 hardware queue(s) (328.00 MiB of a card, offload leaves 4) on card(s) 0; 1 load now, the rest on demand
+I model qwen4: loading on card(s) 0
+I model: qwen4exp  arch=qwen4exp  quant=bf16  40 layers  1048576 ctx
+I plugin 'libhalo' declines this machine and is not loaded
+I plugin 'libr3d' declines this machine and is not loaded
+I vocab: end-of-generation also on <|endoftext|>=248044 (a control token the container declares neither as eos nor eot; without this a turn ending on it runs on)
+I vocab: 248077 tokens, bos=-1 eos=248046
+I gbnf: vocabulary index built in 51 ms, 26.11 MiB
+I speculation: depth 7, this drafter's own operating point (--num-speculative-tokens N overrides it)
+I chained launches: on -- the model's plugin measured a gain with them; their packets take no acquire from the packet processor
+I control vectors: not loaded (no --control-vector); a request that asks for one is refused
+I sampler: 248320-token vocabulary (248320 this rank), 256 rows, 7760 mask words (30.31 KiB per row)
+I host-site execution: 10 of 1647 declared ops have no host kernel (gdn_conv_recurrent_update_had, moe_gemm_q, gated_had_quant_i8g, ngram_hint, qk_norm_rope_gate, qk_norm_rope_gate_kv_store, gate_had_quant_i8g, attn_paged_gate_had_quant, qkv_norm_rope_kv_store, add_rmsnorm). Their weights may still be tiered to host or SSD -- only the arithmetic is pinned to the device. --debug-graph lists the bands.
+I declare: 1647 ops, 42345 weights, 306 buffers, 9 KV groups
+I speculation: 'dflash2' proposes 7 token(s) in ONE block pass over 8 row(s) (mask id 248077, window 2048); prompt lookup fills in for any sequence it declines
+I sampler: 248320-token vocabulary (248320 this rank), 256 rows, 7760 mask words (30.31 KiB per row)
+I sampler: 248320-token vocabulary (248320 this rank), 256 rows, 7760 mask words (30.31 KiB per row)
+I activation arena: 256 tokens use 381.83 MiB, 1024 tokens use 418.09 MiB of 709.52 MiB (the fixed region is 17.79 MiB); the rest is lent to the expert slab while the steps are that small
+I logits_gemm rows by M band:
+M <= 16 (op #1283) -> logits_gemm_i8 (libr4d, prio 60)
+M in (16, 64] (op #1283) -> logits_gemm_i8 (libr4d, prio 60)
+M in (64, 256] (op #1283) -> logits_gemm_i8 (libr4d, prio 60)
+  registered but not selected: logits_gemm_bf16 (prio 50), logits_gemm_bf16_wmma (prio 40) [WMMA opt-in: INACTIVE], logits_gemm_bf16_cols (prio 55), logits_gemm_iqr (prio 60)
+I placement: token embedding (970.00 MiB a rank) ram (default): pinned in host memory and read over the link in place, so its VRAM goes to the KV cache and the experts
+I placement: n-gram table (19.07 GiB) disk: as asked
+I placement: encoder towers (852.18 MiB a rank) vram (default)
+I kv: the pool backs 48% of the worst case (32 sequences all at 32768 tokens), 15.3 full-length sessions; a larger --host-pool-mib gives the cache more
+I VRAM budget, per card:
+  card total          29.86 GiB
+  already held       300.09 MiB   measured: driver context, code objects, anything else resident
+  driver drift        16.00 MiB   what that moves by after it is read: kept free
+  activation arena   748.39 MiB   computed from the buffer plan
+  step staging        62.47 MiB   the step batch's block tables and media staging, and the
+                                  KV tiers' copy staging
+  hardware queues    301.34 MiB   4 a card at 35.34 MiB each, measured: the engine's streams
+  expert prefetch     12.00 MiB   the next-layer prefetch's ring of expert units and buffers
+  --gpu-headroom-mib  96.00 MiB   left unclaimed on purpose
+  ------------------------------
+  claimable           28.36 GiB
+  static weights       4.10 GiB   off the top: every rank's own shard, and not a share of anything
+  ------------------------------
+  elastic             24.26 GiB   the experts keep what the host pool cannot hold; the cache takes the rest
+                                  and lends what no live request holds to the expert slab
+    experts           15.16 GiB   62% of it -- the whole expert plane is resident, so more would do nothing
+    kv cache           9.10 GiB   38% of it -- 48% backing of the worst case (32 sequences all at 32768 tokens): 15.3 full-length
+                                  sessions. With prefix caching a finished sequence's blocks stay held
+                                  for reuse, so the demand is live sessions, not running requests
+  ==============================
+  vram_weights        19.26 GiB   static + experts
+  vram_kv              9.10 GiB   the cache's share
+  unclaimed           96.71 MiB   the headroom, the unusable above, and what MiB rounding
+                                  could not place
+
+I pools:
+vram_weights    19.26 GiB budget,        0 B used,  19.26 GiB free
+vram_kv          9.10 GiB budget,        0 B used,   9.10 GiB free
+host_pool      970.00 MiB budget,        0 B used, 970.00 MiB free
+
+I placement: 'token_embd.weight' (970.00 MiB) in the pinned host pool, read in place (--embedding-placement ram, the default)
+I mover: 0 slab slots (0 shadow, up to 0 more kept free out of a loan as swaps ask for them), 1 pinned pool slots, 19.21 GiB static vram
+I load: rank 0, mover took 19.21 GiB, weights pool 51.61 MiB free of 19.26 GiB
+I load: 8.03 GiB of 21.36 GiB read, 12.6 GB/s, at container offset 29112946688
+I load: 16.09 GiB of 21.36 GiB read, 12.8 GB/s, at container offset 37766594560
+I load: one pass over the container, 21.44 GiB read in 1.8 s (13.0 GB/s) for 1 rank(s); 1.8 s of that was the disk (13.1 GB/s)
+I load: 41524 weight(s), 18.39 GiB of planes, rearranged for their kernels by 16 worker(s) behind the read, 492.58 MiB held at most; done 1.8 s after the read began
+I load: 42343 weights, 21.37 GiB placed from 21.44 GiB of container read
+I load: 2 weight(s), 19.07 GiB, read in place from the container's mapping -- not copied and charged to no pool; 19.07 GiB of the container stays page-cached for them
+I chunk geometry: quantum 64 (attn block 16, state chunk 64), checkpoint interval 2048, max_tok 2048 -> prefill chunks of at most 2048
+I prefix resume: exact -- a hit resumes only where an idle server's cold prefill of the same prompt starts a chunk (every 2048 tokens) and a prompt's tail snapshot is taken where its last chunk starts, so the hit recomputes the cold run's own chunks and answers bit-identically; a turn re-prefills up to one chunk more than --prefix-resume nearest
+I checkpoint slots: auto: 224 linear-state snapshot(s) of 64.96 MiB in pinned host memory (14.21 GiB), none of it on the card; 7 a sequence for --max-num-seqs 32: geometric-backoff keeps 6 for a 32768-token session at a 2048-token interval, and one more for a running turn
+I kv tiers: off (no --prefix-cache-mib); a finished conversation's KV stays in VRAM until the cache evicts it
+I kv: KV layer bundles 10/30/30/10/1/1/10/5 (97 real layers)
+    vLLM stock    size  1 -> 97 groups,  97 slots (0 padding)
+    least-waste   size  1 -> 97 groups,  97 slots (0 padding)
+    radiance      per state kind, own pool ->  8 groups,  97 slots (0 padding)
+    (none)         ?        0 layers  state      0 B        0 slots =       0 B
+    kv_attn        full    10 layers  block    4 tok  page 40.31 KiB   123110 blocks =  4.73 GiB  (492440 tokens)
+    kv_gdn_state   linear  30 layers  state 60.00 MiB       64 slots =  3.75 GiB
+    kv_gdn_conv    conv    30 layers  state 4.69 MiB       32 slots = 150.00 MiB
+    kv_qsa_tail    linear  10 layers  state 27.50 KiB       64 slots =  1.72 MiB
+    kv_ple_tok     conv     1 layers  state     36 B       32 slots =  1.12 KiB
+    kv_ple_conv    conv     1 layers  state 256.00 KiB       32 slots =  8.00 MiB
+    kv_qsa_bkey    full    10 layers  block    4 tok  page 2.50 KiB   123110 blocks = 300.56 MiB  (492440 tokens)
+    kv_draft       window   5 layers  block   16 tok  page 40.62 KiB     4288 blocks = 170.12 MiB  (68608 tokens)
+    pool at 0x7e7208000000, 9.10 GiB; groups at +0..+9769537536
+
+I prefix cache: 2 paged group(s) in 4-token entries; checkpoints every 2048 tokens (224 slots of 64.96 MiB a rank, pinned host memory), retention 'geometric-backoff'
+  group 'kv_draft' is windowed (129 blocks): not cached
+
+I arena: 709.52 MiB device + 38.86 MiB scratch + 0 B for the second lane = 748.39 MiB, charged to the VRAM budget before it was split
+I kv: the cache can grow to 9.10 GiB a card -- 492440 tokens of context, 15.0 sessions at 32768, 10.70 KiB a token at kv-cache-dtype i8 -- with every block it lends the experts taken back; 3.91 GiB of that is per-sequence state, and nothing is lent: it is all the cache's
+I device allocations: 3 totalling 19.99 GiB, of which 28.36 GiB is the two pools -- the rest is the activation arena and the step staging. Anything on the card past this is the driver or a kernel plugin's own hipMalloc, which this cannot see.
+I card 0 settled at 450.29 MiB free against 193.81 MiB (the 96.00 MiB --gpu-headroom-mib and 97.81 MiB kept for the step staging and for what is built on first use). The split accounted for it: neither pool could address another byte, which is the `unusable` line of the VRAM budget above.
+I draft floor: 3 paged group(s), 2 prefix-cached, 0 in the window snapshot -> a hit leaves a hole in a drafter's own KV
+I scheduler: --prefill-interleave auto: after a prefill chunk that leaves its prompt unfinished while other sequences decode, decode-only steps follow for up to 1.00 of the chunk step's measured time (at most 64 steps)
+I draft refill: a prefix hit ends 2048 tokens before the prompt's end, so the drafter's window is recomputed (--checkpoint-draft-window carries the window in the checkpoint slots instead)
+I draft policy: block drafter depth 7, draft-max-lanes 0, draft-min-accept 0.00; prefix cache on, hit_holes_draft yes: a prefix hit ends 2048 tokens before the prompt's end so the drafter's window is recomputed (radiance:draft_refill_tokens_total), drafter window 2048
+drafter KV groups:
+    kv_draft: window, window 2048, 4288 block(s), 178380800 byte(s)
+I media staging: 8.00 MiB a rank for a step's encoder rows and 48.27 MiB for an encoder pass of up to 16384 patches
+I step batch: 99.51 MiB pinned staging ring + 6.20 MiB device slab a rank (6.03 MiB of it block tables), 9 KV group(s), 0 derived buffer(s)
+I scheduler: --busy-prefill-chunk auto: a prefill chunk sharing a step leaves decode rows and waiting requests their room and keeps at least 64 tokens
+I chat: template loaded (11895 bytes); tools=1 tool_calls=1 system=1 thinking=1
+I chat: reply format template: reasoning "<think>".."</think>"; calls "<tool_call>\n""<function="NAME">\n" "<parameter="ARG">\n"""VALUE"</parameter>\n" "</function>\n""</tool_call>"; grammar on "<tool_call>\n"
+I sampling defaults for requests that send none: temperature 1.00, top_k 20, top_p 0.95, min_p 0.00 (from the container)
+I media: images and video through 'vision'; an image resizes to at most 4194304 pixels (16384 patches a pass), a video to 25165824 pixels over all its frames
+I chat: the template takes reasoning_effort low, high, xhigh; 'none' and 'minimal' turn thinking off
+I chat: a request naming no reasoning_effort renders as 'high', the template's own default (--reasoning-effort sets another)
+I STARTUP REPORT -- radiance 2.6.0
+I CONFIGURATION -- every option not at its default, the value in force, and where it came from
+I   --model                            /models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad  [models.qwen4.model]
+I   --kernels                          glm@0.1.0,libavx@0.1.0,libr4d@0.5.0,spechub@0.1.0,libgeneric@0.1.0,libref@0.1.0  [auto]
+I                                        every kernel library under --radiance-home, in the loader's order (a reference implementation last); architecture plugin qwen4exp_fp8@0.1.0
+I   --tp                               1                                           [models.qwen4.tp]
+I   --shard-trunk                      off                                         [auto]
+I                                        this model's plugin declares no shard-trunk
+I   --shard-attn                       off                                         [auto]
+I                                        this model's plugin declares no shard-attn
+I   --p2p                              n/a                                         [auto]
+I                                        one rank: no collective crosses a card
+I   --prefill-interleave               auto:1                                      [auto]
+I                                        decode-only steps for as long as a chunk step took while prompts prefill beside decoding sequences
+I   --max-num-seqs                     32                                          [models.qwen4.max-num-seqs]
+I   --max-model-len                    32768                                       [models.qwen4.max-model-len]
+I   --kv-cache-dtype                   i8                                          [models.qwen4.kv-cache-dtype]
+I   --embedding-placement              ram                                         [auto]
+I                                        the table is 970.00 MiB a rank: pinned in host memory and read over the link in place, so its VRAM goes to the KV cache and the experts
+I   --vision-tower-placement           vram                                        [auto]
+I                                        the towers are 852.18 MiB a rank
+I   --ngram-placement                  disk                                        [models.qwen4.ngram-placement]
+I                                        the table is 19.07 GiB: as asked
+I   --placement                        all_vram                                    [auto]
+I                                        19.21 GiB of weights fit the 19.26 GiB weights pool
+I   --checkpoint-slots                 224                                         [auto]
+I                                        7 a sequence for --max-num-seqs 32: geometric-backoff keeps 6 for a 32768-token session at a 2048-token interval, and one more for a running turn
+I   --num-speculative-tokens           7                                           [models.qwen4.num-speculative-tokens]
+I                                        the depth the drafter in this container states as its operating point
+I   --host                             0.0.0.0                                     [server.host]
+I   --port                             8000                                        [server.port]
+I   --served-model-name                qwen4                                       [models.qwen4]
+I   --mm-max-patches                   16384                                       [auto]
+I                                        the model carries a vision tower: 16384 patches is a 2048 x 2048 image, the largest one encoder pass takes
+I   --temp                             1                                           [auto]
+I                                        from the container
+I   --top-k                            20                                          [auto]
+I                                        from the container
+I   --top-p                            0.95                                        [auto]
+I                                        from the container
+I   --min-p                            0                                           [auto]
+I                                        the container states no min_p, so this is the built-in default
+I   --max-n                            32                                          [auto]
+I                                        the larger of 8 and --max-num-seqs
+I   --max-queued-requests              256                                         [auto]
+I                                        8 x --max-num-seqs
+I   --http-threads                     192                                         [auto]
+I                                        one a hardware thread, at least 4
+I   170 options at their default (-v lists every option; /diagnostics carries them all)
+I ENVIRONMENT -- the RADIANCE_* variables set, by name; their values are not shown
+I   none
+I DERIVED -- what startup worked out that no single option states
+I   chained launches                   on
+I                                        the model's plugin measured a gain with them
+I   kernel selection                   libavx (host) 2612, libgeneric 499, libr4d 2375 op bands
+I                                        attention:
+I                                        attn_dense -> attn_vit_h72_bf16
+I                                        attn_dense -> avx_attn_dense
+I                                        attn_paged -> attn_decode_h128_gqa8w_i8
+I                                        attn_paged -> attn_decode_h256_gqa8_bs4_i8
+I                                        attn_paged -> attn_prefill_h256_gqa8_bs4_i8
+I                                        attn_paged -> avx_attn_paged
+I                                        attn_paged_gate_had_quant -> attn_decode_ghq_h256_gqa8_bs4_i8
+I                                        kv_store -> avx_kv_store
+I                                        kv_store -> kv_store_i8
+I                                        qk_norm_rope_gate -> qk_norm_rope_gate
+I                                        qk_norm_rope_gate_kv_store -> qk_norm_rope_gate_kv_store_i8
+I                                        qkv_norm_rope_kv_store -> qkv_norm_rope_kv_store_i8
+I                                        qsa_block_key -> avx_qsa_block_key
+I                                        qsa_block_key -> qsa_block_key_bf16
+I                                        qsa_score -> avx_qsa_score
+I                                        qsa_score -> qsa_score_bf16
+I                                        qsa_select -> avx_qsa_select
+I                                        qsa_select -> qsa_select_i32
+I                                        qsa_tail_store -> avx_qsa_tail_store
+I                                        qsa_tail_store -> qsa_tail_store_bf16
+I                                        qsa_work -> avx_qsa_work
+I                                        qsa_work -> qsa_work_bf16
+I                                        rope -> avx_rope
+I                                        rope -> rope_bf16
+I                                        rope_table -> avx_rope_table
+I                                        rope_table -> rope_table_f32
+I   vram split                         weights 19.26 GiB (experts 15.16 GiB of it), KV cache 9.10 GiB, a card
+I                                        VRAM budget, per card:
+I                                          card total          29.86 GiB
+I                                          already held       300.09 MiB   measured: driver context, code objects, anything else resident
+I                                          driver drift        16.00 MiB   what that moves by after it is read: kept free
+I                                          activation arena   748.39 MiB   computed from the buffer plan
+I                                          step staging        62.47 MiB   the step batch's block tables and media staging, and the
+I                                                                          KV tiers' copy staging
+I                                          hardware queues    301.34 MiB   4 a card at 35.34 MiB each, measured: the engine's streams
+I                                          expert prefetch     12.00 MiB   the next-layer prefetch's ring of expert units and buffers
+I                                          --gpu-headroom-mib  96.00 MiB   left unclaimed on purpose
+I                                          ------------------------------
+I                                          claimable           28.36 GiB
+I                                          static weights       4.10 GiB   off the top: every rank's own shard, and not a share of anything
+I                                          ------------------------------
+I                                          elastic             24.26 GiB   the experts keep what the host pool cannot hold; the cache takes the rest
+I                                                                          and lends what no live request holds to the expert slab
+I                                            experts           15.16 GiB   62% of it -- the whole expert plane is resident, so more would do nothing
+I                                            kv cache           9.10 GiB   38% of it -- 48% backing of the worst case (32 sequences all at 32768 tokens): 15.3 full-length
+I                                                                          sessions. With prefix caching a finished sequence's blocks stay held
+I                                                                          for reuse, so the demand is live sessions, not running requests
+I                                          ==============================
+I                                          vram_weights        19.26 GiB   static + experts
+I                                          vram_kv              9.10 GiB   the cache's share
+I                                          unclaimed           96.71 MiB   the headroom, the unusable above, and what MiB rounding
+I                                                                          could not place
+I   weights by tier                    VRAM 19.18 GiB, host pool 970.00 MiB, container on disk 0 B, mapped 19.07 GiB (rank 0)
+I                                        the host pool holds the 970.00 MiB the placement flags put there (the token embedding, the encoder towers, the drafter's experts) beside the weights placed in it
+I   kv cache                           9.10 GiB a card: 492440 tokens, 15.0 sessions at 32768
+I                                        3.91 GiB of it is per-sequence state; nothing is lent: it is all the cache's
+I   max-in-flight                      32
+I                                        live concurrency cap (ceiling --max-num-seqs 32)
+I HARDWARE
+I   host      AMD Ryzen Threadripper PRO 9995WX 96-Cores | 96 cores, 192 threads | RAM 503.00 GiB, 468.56 GiB available | swap 8.00 GiB, 0 B used
+I   system    kernel 7.0.0-44-generic | unknown | in a docker container | cgroup memory unlimited | memlock unlimited
+I   memory    huge pages madvise (defrag madvise, shmem never) | ttm.pages_limit 251.50 GiB | pinned by this process 15.34 GiB
+I   iommu     passthrough (the display devices' IOMMU groups are of type identity)
+I   amdgpu    cwsr_enable 1 | boot parameters: amd_iommu=on pcie_aspm=off iommu=pt
+I   cpu       governor powersave, energy preference balance_performance (amd-pstate-epp) | io_uring available
+I   runtime   HIP 7.16.26385 | backend device
+I   media     decoders libavformat 62.12.103
+I   card 0000:03:00.0  not serving  gfx1201  29.86 GiB VRAM  NUMA -1  driver amdgpu card2
+I       link   00:01.1 32.0 GT/s x16 (max 32.0 GT/s x16) -> 01:00.0 32.0 GT/s x16 (max 32.0 GT/s x16) -> 02:00.0 32.0 GT/s x16 (max 32.0 GT/s x16) -> 03:00.0 32.0 GT/s x16 (max 32.0 GT/s x16)  [read at 0% busy: a link at rest parks below its maximum]
+I       pcie   0: 2.5GT/s, x16 250Mhz | 1: 16.0GT/s, x16 616Mhz | *2: 32.0GT/s, x16 1143Mhz
+I       power  cap 300 W (default 300 W, max 300 W) | voltage offset unknown | sclk 500-2350 MHz | mclk 96-1258 MHz | runtime pm active (control auto) | iommu group identity
+I   card 0000:23:00.0  not serving  gfx1201  29.86 GiB VRAM  NUMA -1  driver amdgpu card3
+I       link   20:01.1 32.0 GT/s x16 (max 32.0 GT/s x16) -> 21:00.0 32.0 GT/s x16 (max 32.0 GT/s x16) -> 22:00.0 32.0 GT/s x16 (max 32.0 GT/s x16) -> 23:00.0 32.0 GT/s x16 (max 32.0 GT/s x16)  [read at 0% busy: a link at rest parks below its maximum]
+I       pcie   0: 2.5GT/s, x16 250Mhz | 1: 16.0GT/s, x16 616Mhz | *2: 32.0GT/s, x16 1143Mhz
+I       power  cap 300 W (default 300 W, max 300 W) | voltage offset unknown | sclk 500-2350 MHz | mclk 96-1258 MHz | runtime pm active (control auto) | iommu group identity
+I   card 0000:c3:00.0  not serving  gfx1201  29.86 GiB VRAM  NUMA -1  driver amdgpu card4
+I       link   c0:01.1 32.0 GT/s x16 (max 32.0 GT/s x16) -> c1:00.0 32.0 GT/s x16 (max 32.0 GT/s x16) -> c2:00.0 32.0 GT/s x16 (max 32.0 GT/s x16) -> c3:00.0 32.0 GT/s x16 (max 32.0 GT/s x16)  [read at 3% busy: a link at rest parks below its maximum]
+I       pcie   0: 2.5GT/s, x16 250Mhz | 1: 16.0GT/s, x16 616Mhz | *2: 32.0GT/s, x16 1143Mhz
+I       power  cap 300 W (default 300 W, max 300 W) | voltage offset unknown | sclk 43-2350 MHz | mclk 96-1258 MHz | runtime pm active (control auto) | iommu group identity
+I   card 0000:d5:00.0  not serving  0x1a03:0x2000  unknown VRAM  NUMA -1  driver ast card1
+I       link   d0:03.3 5.0 GT/s x1 (max 5.0 GT/s x1) -> d4:00.0 5.0 GT/s x1 (max 5.0 GT/s x1) -> d5:00.0 ? (max ?)  [read at ?% busy]
+I       power  cap unknown (default unknown, max unknown) | voltage offset unknown | sclk unknown | mclk unknown | runtime pm active (control on) | iommu group identity
+I   card 0000:f3:00.0  rank 0 (device 0)  gfx1201 "AMD Radeon AI PRO R9700"  29.86 GiB VRAM  NUMA -1  driver amdgpu card0
+I       link   f0:01.1 32.0 GT/s x16 (max 32.0 GT/s x16) -> f1:00.0 32.0 GT/s x16 (max 32.0 GT/s x16) -> f2:00.0 32.0 GT/s x16 (max 32.0 GT/s x16) -> f3:00.0 32.0 GT/s x16 (max 32.0 GT/s x16)  [read at 33% busy]
+I       pcie   0: 2.5GT/s, x16 250Mhz | 1: 16.0GT/s, x16 616Mhz | *2: 32.0GT/s, x16 1143Mhz
+I       dma    copy lists not used: nothing streams weights onto this card
+I       power  cap 300 W (default 300 W, max 300 W) | voltage offset unknown | sclk 500-2350 MHz | mclk 96-1258 MHz | runtime pm active (control auto) | iommu group identity
+I FINDINGS -- 0 warnings, 1 note
+I   note cpu-governor: the CPU governor is powersave with energy preference balance_performance
+I        why: the host side of a step -- scheduling, sampling, the n-gram gather, launch bookkeeping -- is single-threaded per rank, and a core that ramps slowly shows as host gap between steps
+I        fix: cpupower frequency-set -g performance, or echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference
+I model qwen4 serves  (/v1/completions; /v1/chat/completions with tools and reasoning)
+I model qwen4: ready
+I model qwen4: loaded on card(s) 0 in 3.0 s, holding 29.15 GiB a card (paging owner 1)
+I server: listening on http://0.0.0.0:8000 (192 threads, up to 320)
+I req chatcmpl-6f42fb26c2125239a147452e chat stream from 172.17.0.1:37314 model=qwen4 msgs=1 tools=0 prompt=30 tok n=1 max_tokens=32
+I recorded pass: draft pass -1 at 30 token(s) -- 19 records, 5 of the 19 dispatches unordered behind the one before; 0 host op(s), 0 table refresh point(s) and 0 routing report(s) between the played stretches
+I recorded pass: draft pass 1 at 8 token(s) -- 120 records, 10 of the 120 dispatches unordered behind the one before; 0 host op(s), 0 table refresh point(s) and 0 routing report(s) between the played stretches
+I recorded pass: draft pass 0 at 8 token(s) -- 861 records, 189 of the 859 dispatches unordered behind the one before; 1 host op(s), 336 table refresh point(s) and 40 routing report(s) between the played stretches
+I req chatcmpl-6f42fb26c2125239a147452e done from 172.17.0.1:37314 finish=stop prompt=30 (cache 0) gen=10 reason=0 ttft=0.06s 333.7 tok/s 0.09s
+I req chatcmpl-b5cca7ef51f0d1c41e7df2db chat stream from 172.17.0.1:37332 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-b5cca7ef51f0d1c41e7df2db done from 172.17.0.1:37332 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.04s 343.5 tok/s 1.53s
+I req chatcmpl-c69e6cb1920b784b62bf0360 chat stream from 172.17.0.1:37360 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-c69e6cb1920b784b62bf0360 done from 172.17.0.1:37360 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.03s 349.0 tok/s 1.50s
+I req chatcmpl-80faa108c39edd01c9aeea35 chat stream from 172.17.0.1:37390 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-80faa108c39edd01c9aeea35 done from 172.17.0.1:37390 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.03s 348.8 tok/s 1.50s
+I req chatcmpl-b52ef378343198d444498e8d chat stream from 172.17.0.1:37414 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-b52ef378343198d444498e8d done from 172.17.0.1:37414 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.05s 136.0 tok/s 3.80s
+I req chatcmpl-650a792edea87e415fdea6f8 chat stream from 172.17.0.1:37428 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-650a792edea87e415fdea6f8 done from 172.17.0.1:37428 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.03s 138.3 tok/s 3.73s
+I req chatcmpl-68cbc30295a60fa9adf8a580 chat stream from 172.17.0.1:45032 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-68cbc30295a60fa9adf8a580 done from 172.17.0.1:45032 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.03s 138.3 tok/s 3.73s
+I req chatcmpl-9fbe682caef3005d3be7f37e chat stream from 172.17.0.1:45066 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-9fbe682caef3005d3be7f37e done from 172.17.0.1:45066 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.04s 182.5 tok/s 2.84s
+I req chatcmpl-30cf7561a20b59542efb38c7 chat stream from 172.17.0.1:45080 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-30cf7561a20b59542efb38c7 done from 172.17.0.1:45080 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.03s 185.3 tok/s 2.79s
+I req chatcmpl-874bd902437498633f66f135 chat stream from 172.17.0.1:36550 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-874bd902437498633f66f135 done from 172.17.0.1:36550 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.03s 185.3 tok/s 2.79s
+I req chatcmpl-181ab2dec976e20603bd8c41 chat stream from 172.17.0.1:36578 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-181ab2dec976e20603bd8c41 done from 172.17.0.1:36578 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.05s 371.6 tok/s 1.42s
+I req chatcmpl-be168ad3467f659903afe8e7 chat stream from 172.17.0.1:36616 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-be168ad3467f659903afe8e7 done from 172.17.0.1:36616 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.03s 376.4 tok/s 1.39s
+I req chatcmpl-9047de81d834479e9b73aa0d chat stream from 172.17.0.1:36654 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-9047de81d834479e9b73aa0d done from 172.17.0.1:36654 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.03s 376.2 tok/s 1.39s
+I req chatcmpl-c19612b47e97ab9c4b9a95a3 chat stream from 172.17.0.1:36680 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-c232ca757965fe16db89a946 chat stream from 172.17.0.1:36712 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-fd0fe9fab3936de6efc8f0a8 chat stream from 172.17.0.1:36702 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-39762bc55a85313f4521f735 chat stream from 172.17.0.1:36696 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-c19612b47e97ab9c4b9a95a3 done from 172.17.0.1:36680 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.03s 184.7 tok/s 2.80s
+I req chatcmpl-fd0fe9fab3936de6efc8f0a8 done from 172.17.0.1:36702 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.09s 187.2 tok/s 2.82s
+I req chatcmpl-c232ca757965fe16db89a946 done from 172.17.0.1:36712 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.09s 122.2 tok/s 4.28s
+I req chatcmpl-39762bc55a85313f4521f735 done from 172.17.0.1:36696 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.09s 99.1 tok/s 5.25s
+I req chatcmpl-4c3713c4ac764eea083ed133 chat stream from 172.17.0.1:41938 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-8be21b3f7fe5b8d1057c53a2 chat stream from 172.17.0.1:41942 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-cedda38a526aa69166a76272 chat stream from 172.17.0.1:41952 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-3c7069d017db25e27b50575b chat stream from 172.17.0.1:41954 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-3c7069d017db25e27b50575b done from 172.17.0.1:41954 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.09s 183.9 tok/s 2.87s
+I req chatcmpl-4c3713c4ac764eea083ed133 done from 172.17.0.1:41938 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.03s 178.2 tok/s 2.90s
+I req chatcmpl-cedda38a526aa69166a76272 done from 172.17.0.1:41952 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.09s 127.8 tok/s 4.09s
+I req chatcmpl-8be21b3f7fe5b8d1057c53a2 done from 172.17.0.1:41942 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.09s 99.3 tok/s 5.24s
+I req chatcmpl-ebdb161a97f10ffbdffd3c2e chat stream from 172.17.0.1:60058 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-d217d2338d7443c415524678 chat stream from 172.17.0.1:60074 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-2f3d8258f886fe51df519242 chat stream from 172.17.0.1:60080 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-6de037b2cb483475ab37a280 chat stream from 172.17.0.1:60098 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-e3250162609737f42807093f chat stream from 172.17.0.1:60100 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-eaecdd2c450fcdcf56915a44 chat stream from 172.17.0.1:60088 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-224dc898a0d5fe9e914d2653 chat stream from 172.17.0.1:60106 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-04665bcb881c6d8a3083b2a7 chat stream from 172.17.0.1:60110 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-8ba1572f1d8ef5dc6fcd6141 chat stream from 172.17.0.1:60112 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-3f1e752db80ab6a626089b26 chat stream from 172.17.0.1:60114 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-6af43204e09deeb43233e22d chat stream from 172.17.0.1:60136 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-b9c05380e92ef0ddce4ffe6b chat stream from 172.17.0.1:60126 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-7d61fbae92fc500151d58874 chat stream from 172.17.0.1:60146 model=qwen4 msgs=1 tools=0 prompt=74 tok n=1 max_tokens=512
+I req chatcmpl-8f3b61c0857a607a6a2ffd34 chat stream from 172.17.0.1:60162 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-13cb1718beb1b8d18fbd151c chat stream from 172.17.0.1:60164 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-466cc406e5a27f45604b323b chat stream from 172.17.0.1:60180 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-04665bcb881c6d8a3083b2a7 done from 172.17.0.1:60110 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.16s 106.7 tok/s 4.95s
+I req chatcmpl-7d61fbae92fc500151d58874 done from 172.17.0.1:60146 finish=length prompt=74 (cache 0) gen=512 reason=0 ttft=0.16s 106.7 tok/s 4.95s
+I req chatcmpl-b9c05380e92ef0ddce4ffe6b done from 172.17.0.1:60126 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.16s 104.4 tok/s 5.06s
+I req chatcmpl-466cc406e5a27f45604b323b done from 172.17.0.1:60180 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.16s 100.5 tok/s 5.25s
+I req chatcmpl-ebdb161a97f10ffbdffd3c2e done from 172.17.0.1:60058 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.03s 97.1 tok/s 5.30s
+I req chatcmpl-eaecdd2c450fcdcf56915a44 done from 172.17.0.1:60088 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.16s 97.1 tok/s 5.43s
+I req chatcmpl-6de037b2cb483475ab37a280 done from 172.17.0.1:60098 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.16s 96.3 tok/s 5.47s
+I req chatcmpl-8ba1572f1d8ef5dc6fcd6141 done from 172.17.0.1:60112 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.16s 93.0 tok/s 5.66s
+I req chatcmpl-224dc898a0d5fe9e914d2653 done from 172.17.0.1:60106 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.16s 68.5 tok/s 7.62s
+I req chatcmpl-2f3d8258f886fe51df519242 done from 172.17.0.1:60080 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.17s 64.0 tok/s 8.15s
+I req chatcmpl-8f3b61c0857a607a6a2ffd34 done from 172.17.0.1:60162 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.16s 63.8 tok/s 8.17s
+I req chatcmpl-6af43204e09deeb43233e22d done from 172.17.0.1:60136 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.16s 63.3 tok/s 8.23s
+I req chatcmpl-3f1e752db80ab6a626089b26 done from 172.17.0.1:60114 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.16s 56.9 tok/s 9.14s
+I req chatcmpl-d217d2338d7443c415524678 done from 172.17.0.1:60074 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.17s 55.5 tok/s 9.38s
+I req chatcmpl-13cb1718beb1b8d18fbd151c done from 172.17.0.1:60164 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.16s 54.8 tok/s 9.48s
+I req chatcmpl-e3250162609737f42807093f done from 172.17.0.1:60100 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.16s 53.7 tok/s 9.68s
+I req chatcmpl-eabff91e61905eec13acbb7a chat stream from 172.17.0.1:60200 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-b0b778775a651a05a2515a81 chat stream from 172.17.0.1:60206 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-c6b279f57344adcf5f34762d chat stream from 172.17.0.1:60210 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-df97a4e42863bd7daa3b3913 chat stream from 172.17.0.1:60216 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-c943d1f62b36bbb82e214371 chat stream from 172.17.0.1:60228 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-395c0f18535865f10c40c1d2 chat stream from 172.17.0.1:60254 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-649fb961b31cdeedd10ceb02 chat stream from 172.17.0.1:60266 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-1b617ad68f28d18a52203a0c chat stream from 172.17.0.1:60242 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-da23a3f870eb52dad3a36ec8 chat stream from 172.17.0.1:60268 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-e2dbe423d0e3f5f99961da66 chat stream from 172.17.0.1:60280 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-8d90e5908a2a66acac148d40 chat stream from 172.17.0.1:60290 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-6650f4e71a1054910cfbd844 chat stream from 172.17.0.1:60304 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-67d55831e5cc11d9a1f416d2 chat stream from 172.17.0.1:60314 model=qwen4 msgs=1 tools=0 prompt=74 tok n=1 max_tokens=512
+I req chatcmpl-60c9d0271077f3a73e2fad8e chat stream from 172.17.0.1:60320 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-fca5cfaf0d42a6d09ecdc8d2 chat stream from 172.17.0.1:60328 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-c5f339e06ca7da7254eda589 chat stream from 172.17.0.1:60344 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-67d55831e5cc11d9a1f416d2 done from 172.17.0.1:60314 finish=length prompt=74 (cache 0) gen=512 reason=0 ttft=0.16s 109.6 tok/s 4.82s
+I req chatcmpl-eabff91e61905eec13acbb7a done from 172.17.0.1:60200 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.03s 101.2 tok/s 5.08s
+I req chatcmpl-df97a4e42863bd7daa3b3913 done from 172.17.0.1:60216 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.16s 99.9 tok/s 5.28s
+I req chatcmpl-6650f4e71a1054910cfbd844 done from 172.17.0.1:60304 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.16s 99.1 tok/s 5.32s
+I req chatcmpl-c943d1f62b36bbb82e214371 done from 172.17.0.1:60228 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.16s 98.1 tok/s 5.37s
+I req chatcmpl-649fb961b31cdeedd10ceb02 done from 172.17.0.1:60266 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.16s 97.3 tok/s 5.41s
+I req chatcmpl-c5f339e06ca7da7254eda589 done from 172.17.0.1:60344 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.16s 97.3 tok/s 5.41s
+I req chatcmpl-da23a3f870eb52dad3a36ec8 done from 172.17.0.1:60268 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.16s 89.9 tok/s 5.85s
+I req chatcmpl-c6b279f57344adcf5f34762d done from 172.17.0.1:60210 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.16s 68.9 tok/s 7.58s
+I req chatcmpl-1b617ad68f28d18a52203a0c done from 172.17.0.1:60242 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.16s 67.3 tok/s 7.76s
+I req chatcmpl-fca5cfaf0d42a6d09ecdc8d2 done from 172.17.0.1:60328 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.16s 62.9 tok/s 8.29s
+I req chatcmpl-8d90e5908a2a66acac148d40 done from 172.17.0.1:60290 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.16s 58.2 tok/s 8.94s
+I req chatcmpl-e2dbe423d0e3f5f99961da66 done from 172.17.0.1:60280 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.16s 53.6 tok/s 9.68s
+I req chatcmpl-395c0f18535865f10c40c1d2 done from 172.17.0.1:60254 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.16s 53.0 tok/s 9.81s
+I req chatcmpl-60c9d0271077f3a73e2fad8e done from 172.17.0.1:60320 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.16s 53.0 tok/s 9.81s
+I req chatcmpl-b0b778775a651a05a2515a81 done from 172.17.0.1:60206 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.16s 52.2 tok/s 9.95s
+I req chatcmpl-c10538c1cfb15666b445c60c chat stream from 172.17.0.1:37064 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-fbca46e70cdef8b4467d5eea chat stream from 172.17.0.1:37058 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-1e95b0a145067fbb70d34355 chat stream from 172.17.0.1:37080 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-ae9faede9e0e268c72d9294a chat stream from 172.17.0.1:37088 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-eb07d4632153b1b6f90d2511 chat stream from 172.17.0.1:37074 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-440fd18c893e5b1e54cad4d5 chat stream from 172.17.0.1:37090 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-5dee265ad06307488098e699 chat stream from 172.17.0.1:37092 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-c733cbee0e42cf9cb515866e chat stream from 172.17.0.1:37102 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-172076d8999d49e12b559c55 chat stream from 172.17.0.1:37116 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-4746eac19f0486cda8ba0420 chat stream from 172.17.0.1:37128 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-6bc37a80556dd169efb94f76 chat stream from 172.17.0.1:37134 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-e2f9ea99c8ec5fa8a7ddc2a3 chat stream from 172.17.0.1:37126 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-bec96999dec1d3b96c3f1e59 chat stream from 172.17.0.1:37142 model=qwen4 msgs=1 tools=0 prompt=74 tok n=1 max_tokens=512
+I req chatcmpl-5183d7efe9f28e80faafe553 chat stream from 172.17.0.1:37158 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-e931ebc2513e49c4a0cfd0e2 chat stream from 172.17.0.1:37170 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-c0a1fb1cc8aca78d77f0203c chat stream from 172.17.0.1:37182 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-6b1b295bf7f489edfca4bfdc chat stream from 172.17.0.1:37190 model=qwen4 msgs=1 tools=0 prompt=74 tok n=1 max_tokens=512
+I req chatcmpl-fdbfad61a4256603c5dde51b chat stream from 172.17.0.1:37202 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-656b134817f3ff21c968fa71 chat stream from 172.17.0.1:37210 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-c72905cb2ea1770a74f49d5b chat stream from 172.17.0.1:37226 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-053394d7134f7f9802de82f7 chat stream from 172.17.0.1:37250 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-557b2793b909ba5ca9eb89fc chat stream from 172.17.0.1:37236 model=qwen4 msgs=1 tools=0 prompt=74 tok n=1 max_tokens=512
+I req chatcmpl-c18b7a9cb0b0b13e0c5a334a chat stream from 172.17.0.1:37260 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-cda3aa409ffe01a9635670ce chat stream from 172.17.0.1:37286 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-cc2aa50957ab7bdc38d8fc54 chat stream from 172.17.0.1:37274 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-9eb66158e16572c73dd9eb67 chat stream from 172.17.0.1:37308 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-4f0266df5ed3089c66804456 chat stream from 172.17.0.1:37294 model=qwen4 msgs=1 tools=0 prompt=74 tok n=1 max_tokens=512
+I req chatcmpl-2a5b34bf995f9da1ae93abc4 chat stream from 172.17.0.1:37310 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-2474760915dd6bcbed944c4d chat stream from 172.17.0.1:37324 model=qwen4 msgs=1 tools=0 prompt=74 tok n=1 max_tokens=512
+I req chatcmpl-de7e9db293e64f68d312bb3c chat stream from 172.17.0.1:37338 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-9b4c5165bae313b4117c68ae chat stream from 172.17.0.1:37340 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-eb40eb28da254afb4f5bba1d chat stream from 172.17.0.1:37346 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-4f0266df5ed3089c66804456 done from 172.17.0.1:37294 finish=length prompt=74 (cache 0) gen=512 reason=0 ttft=0.23s 77.8 tok/s 6.80s
+I req chatcmpl-557b2793b909ba5ca9eb89fc done from 172.17.0.1:37236 finish=length prompt=74 (cache 0) gen=512 reason=0 ttft=0.23s 75.2 tok/s 7.02s
+I req chatcmpl-1e95b0a145067fbb70d34355 done from 172.17.0.1:37080 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.24s 73.7 tok/s 7.18s
+I req chatcmpl-c72905cb2ea1770a74f49d5b done from 172.17.0.1:37226 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.23s 73.0 tok/s 7.23s
+I req chatcmpl-c733cbee0e42cf9cb515866e done from 172.17.0.1:37102 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.24s 72.2 tok/s 7.32s
+I req chatcmpl-ae9faede9e0e268c72d9294a done from 172.17.0.1:37088 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.24s 72.2 tok/s 7.32s
+I req chatcmpl-eb40eb28da254afb4f5bba1d done from 172.17.0.1:37346 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.32s 72.5 tok/s 7.37s
+I req chatcmpl-bec96999dec1d3b96c3f1e59 done from 172.17.0.1:37142 finish=length prompt=74 (cache 0) gen=512 reason=0 ttft=0.24s 70.8 tok/s 7.45s
+I req chatcmpl-fbca46e70cdef8b4467d5eea done from 172.17.0.1:37058 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.24s 70.3 tok/s 7.51s
+I req chatcmpl-2a5b34bf995f9da1ae93abc4 done from 172.17.0.1:37310 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.23s 70.3 tok/s 7.50s
+I req chatcmpl-6bc37a80556dd169efb94f76 done from 172.17.0.1:37134 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.24s 69.6 tok/s 7.58s
+I req chatcmpl-cc2aa50957ab7bdc38d8fc54 done from 172.17.0.1:37274 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.23s 68.5 tok/s 7.69s
+I req chatcmpl-6b1b295bf7f489edfca4bfdc done from 172.17.0.1:37190 finish=length prompt=74 (cache 0) gen=512 reason=0 ttft=0.23s 68.0 tok/s 7.75s
+I req chatcmpl-2474760915dd6bcbed944c4d done from 172.17.0.1:37324 finish=length prompt=74 (cache 0) gen=512 reason=0 ttft=0.32s 67.7 tok/s 7.87s
+I req chatcmpl-c0a1fb1cc8aca78d77f0203c done from 172.17.0.1:37182 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.23s 66.5 tok/s 7.92s
+I req chatcmpl-172076d8999d49e12b559c55 done from 172.17.0.1:37116 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.24s 64.3 tok/s 8.19s
+I req chatcmpl-4746eac19f0486cda8ba0420 done from 172.17.0.1:37128 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.24s 49.4 tok/s 10.59s
+I req chatcmpl-053394d7134f7f9802de82f7 done from 172.17.0.1:37250 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.23s 48.5 tok/s 10.77s
+I req chatcmpl-5dee265ad06307488098e699 done from 172.17.0.1:37092 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.24s 47.5 tok/s 10.99s
+I req chatcmpl-9eb66158e16572c73dd9eb67 done from 172.17.0.1:37308 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.23s 47.5 tok/s 10.98s
+I req chatcmpl-e931ebc2513e49c4a0cfd0e2 done from 172.17.0.1:37170 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.24s 45.1 tok/s 11.57s
+I req chatcmpl-9b4c5165bae313b4117c68ae done from 172.17.0.1:37340 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.23s 44.8 tok/s 11.64s
+I req chatcmpl-eb07d4632153b1b6f90d2511 done from 172.17.0.1:37074 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.24s 43.9 tok/s 11.88s
+I req chatcmpl-656b134817f3ff21c968fa71 done from 172.17.0.1:37210 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.23s 43.6 tok/s 11.95s
+I req chatcmpl-e2f9ea99c8ec5fa8a7ddc2a3 done from 172.17.0.1:37126 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.24s 39.3 tok/s 13.24s
+I req chatcmpl-fdbfad61a4256603c5dde51b done from 172.17.0.1:37202 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.23s 38.3 tok/s 13.56s
+I req chatcmpl-de7e9db293e64f68d312bb3c done from 172.17.0.1:37338 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.32s 38.4 tok/s 13.62s
+I req chatcmpl-cda3aa409ffe01a9635670ce done from 172.17.0.1:37286 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.23s 38.0 tok/s 13.67s
+I req chatcmpl-c10538c1cfb15666b445c60c done from 172.17.0.1:37064 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.03s 37.1 tok/s 13.80s
+I req chatcmpl-5183d7efe9f28e80faafe553 done from 172.17.0.1:37158 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.24s 37.5 tok/s 13.87s
+I req chatcmpl-440fd18c893e5b1e54cad4d5 done from 172.17.0.1:37090 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.24s 37.3 tok/s 13.92s
+I req chatcmpl-c18b7a9cb0b0b13e0c5a334a done from 172.17.0.1:37260 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.23s 37.2 tok/s 13.96s
+I req chatcmpl-966e158090fc7e3ba8199520 chat stream from 172.17.0.1:56448 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-767c58af01402a667d64395a chat stream from 172.17.0.1:56464 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-c04d2e072b8eca46914b6db7 chat stream from 172.17.0.1:56470 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-62bf6b2aa06d7144e321e319 chat stream from 172.17.0.1:56450 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-f678aa80739b350b3c8eda7a chat stream from 172.17.0.1:56486 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-c91a7652da55435b56d5e2eb chat stream from 172.17.0.1:56490 model=qwen4 msgs=1 tools=0 prompt=70 tok n=1 max_tokens=512
+I req chatcmpl-6f8f720b369f62e8a747a35e chat stream from 172.17.0.1:56500 model=qwen4 msgs=1 tools=0 prompt=56 tok n=1 max_tokens=512
+I req chatcmpl-17299d6bf53b78f907c9a503 chat stream from 172.17.0.1:56504 model=qwen4 msgs=1 tools=0 prompt=73 tok n=1 max_tokens=512
+I req chatcmpl-db9648dfcf94f53289abe89a chat stream from 172.17.0.1:56516 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-0e9989bf35ab1317d03e3637 chat stream from 172.17.0.1:56536 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-bac5785b0b98ab9e63d075f4 chat stream from 172.17.0.1:56530 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-8129483dde7725beb333377e chat stream from 172.17.0.1:56528 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-28b20877ce7096fc3ffb6c67 chat stream from 172.17.0.1:56540 model=qwen4 msgs=1 tools=0 prompt=74 tok n=1 max_tokens=512
+I req chatcmpl-b58b3788f6339db2b19b8b62 chat stream from 172.17.0.1:56548 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-70a4bb0fd61b2f01182f72c9 chat stream from 172.17.0.1:56552 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-1a4efb8011bbc3c623a5b95b chat stream from 172.17.0.1:56558 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-fbf8fd75a03d0c9e2af518f3 chat stream from 172.17.0.1:56570 model=qwen4 msgs=1 tools=0 prompt=74 tok n=1 max_tokens=512
+I req chatcmpl-03f625f4f67dd9e64034da8a chat stream from 172.17.0.1:56582 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-0291aefa8f665cb872c42d27 chat stream from 172.17.0.1:56598 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-550ec3ceb8b291689c0eefcf chat stream from 172.17.0.1:56604 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-3ef991a1ef00ea3c4a7e0d22 chat stream from 172.17.0.1:56618 model=qwen4 msgs=1 tools=0 prompt=74 tok n=1 max_tokens=512
+I req chatcmpl-e9813324229864a8a795dc06 chat stream from 172.17.0.1:56640 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-56ddc92702dc1e11e6d0ff70 chat stream from 172.17.0.1:56624 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-0f9f1112c83c043a7f40ef60 chat stream from 172.17.0.1:56652 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-0cf02b666ab7696c4120fb75 chat stream from 172.17.0.1:56646 model=qwen4 msgs=1 tools=0 prompt=74 tok n=1 max_tokens=512
+I req chatcmpl-1ede771c0eeaecbc0021f9d5 chat stream from 172.17.0.1:56664 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-99f1b76278faf1de97063830 chat stream from 172.17.0.1:56668 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-a74348b160a9913dcb427c47 chat stream from 172.17.0.1:56682 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-b6feb9aaeaf475a80374b294 chat stream from 172.17.0.1:56700 model=qwen4 msgs=1 tools=0 prompt=71 tok n=1 max_tokens=512
+I req chatcmpl-d6232c613e111f90cb9510d0 chat stream from 172.17.0.1:56708 model=qwen4 msgs=1 tools=0 prompt=72 tok n=1 max_tokens=512
+I req chatcmpl-1d3c42b7a930c521db4d4316 chat stream from 172.17.0.1:56698 model=qwen4 msgs=1 tools=0 prompt=74 tok n=1 max_tokens=512
+I req chatcmpl-278303a98bfbc00642a8323e chat stream from 172.17.0.1:56712 model=qwen4 msgs=1 tools=0 prompt=57 tok n=1 max_tokens=512
+I req chatcmpl-0cf02b666ab7696c4120fb75 done from 172.17.0.1:56646 finish=length prompt=74 (cache 0) gen=512 reason=0 ttft=0.23s 78.9 tok/s 6.70s
+I req chatcmpl-f678aa80739b350b3c8eda7a done from 172.17.0.1:56486 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.24s 78.1 tok/s 6.78s
+I req chatcmpl-3ef991a1ef00ea3c4a7e0d22 done from 172.17.0.1:56618 finish=length prompt=74 (cache 0) gen=512 reason=0 ttft=0.23s 76.3 tok/s 6.92s
+I req chatcmpl-1d3c42b7a930c521db4d4316 done from 172.17.0.1:56698 finish=length prompt=74 (cache 0) gen=512 reason=0 ttft=0.32s 76.6 tok/s 6.98s
+I req chatcmpl-28b20877ce7096fc3ffb6c67 done from 172.17.0.1:56540 finish=length prompt=74 (cache 0) gen=512 reason=0 ttft=0.23s 74.0 tok/s 7.14s
+I req chatcmpl-fbf8fd75a03d0c9e2af518f3 done from 172.17.0.1:56570 finish=length prompt=74 (cache 0) gen=512 reason=0 ttft=0.23s 74.0 tok/s 7.14s
+I req chatcmpl-0e9989bf35ab1317d03e3637 done from 172.17.0.1:56536 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.23s 71.9 tok/s 7.34s
+I req chatcmpl-c04d2e072b8eca46914b6db7 done from 172.17.0.1:56470 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.24s 71.3 tok/s 7.41s
+I req chatcmpl-db9648dfcf94f53289abe89a done from 172.17.0.1:56516 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.23s 70.6 tok/s 7.48s
+I req chatcmpl-d6232c613e111f90cb9510d0 done from 172.17.0.1:56708 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.32s 70.2 tok/s 7.59s
+I req chatcmpl-e9813324229864a8a795dc06 done from 172.17.0.1:56640 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.23s 69.3 tok/s 7.60s
+I req chatcmpl-1a4efb8011bbc3c623a5b95b done from 172.17.0.1:56558 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.23s 67.7 tok/s 7.78s
+I req chatcmpl-a74348b160a9913dcb427c47 done from 172.17.0.1:56682 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.32s 68.5 tok/s 7.77s
+I req chatcmpl-550ec3ceb8b291689c0eefcf done from 172.17.0.1:56604 finish=length prompt=72 (cache 0) gen=512 reason=0 ttft=0.23s 67.2 tok/s 7.83s
+I req chatcmpl-767c58af01402a667d64395a done from 172.17.0.1:56464 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.24s 67.2 tok/s 7.84s
+I req chatcmpl-17299d6bf53b78f907c9a503 done from 172.17.0.1:56504 finish=length prompt=73 (cache 0) gen=512 reason=0 ttft=0.23s 66.7 tok/s 7.90s
+I req chatcmpl-966e158090fc7e3ba8199520 done from 172.17.0.1:56448 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.03s 46.0 tok/s 11.13s
+I req chatcmpl-6f8f720b369f62e8a747a35e done from 172.17.0.1:56500 finish=length prompt=56 (cache 0) gen=512 reason=0 ttft=0.23s 46.9 tok/s 11.13s
+I req chatcmpl-0f9f1112c83c043a7f40ef60 done from 172.17.0.1:56652 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.23s 46.5 tok/s 11.21s
+I req chatcmpl-b58b3788f6339db2b19b8b62 done from 172.17.0.1:56548 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.23s 46.5 tok/s 11.21s
+I req chatcmpl-0291aefa8f665cb872c42d27 done from 172.17.0.1:56598 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.23s 45.5 tok/s 11.46s
+I req chatcmpl-8129483dde7725beb333377e done from 172.17.0.1:56528 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.23s 45.4 tok/s 11.50s
+I req chatcmpl-99f1b76278faf1de97063830 done from 172.17.0.1:56668 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.23s 44.6 tok/s 11.68s
+I req chatcmpl-278303a98bfbc00642a8323e done from 172.17.0.1:56712 finish=length prompt=57 (cache 0) gen=512 reason=0 ttft=0.32s 44.8 tok/s 11.71s
+I req chatcmpl-56ddc92702dc1e11e6d0ff70 done from 172.17.0.1:56624 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.23s 40.3 tok/s 12.89s
+I req chatcmpl-c91a7652da55435b56d5e2eb done from 172.17.0.1:56490 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.24s 39.8 tok/s 13.09s
+I req chatcmpl-b6feb9aaeaf475a80374b294 done from 172.17.0.1:56700 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.32s 38.7 tok/s 13.50s
+I req chatcmpl-62bf6b2aa06d7144e321e319 done from 172.17.0.1:56450 finish=length prompt=70 (cache 0) gen=512 reason=0 ttft=0.24s 38.2 tok/s 13.62s
+I req chatcmpl-bac5785b0b98ab9e63d075f4 done from 172.17.0.1:56530 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.23s 37.8 tok/s 13.74s
+I req chatcmpl-03f625f4f67dd9e64034da8a done from 172.17.0.1:56582 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.23s 37.6 tok/s 13.81s
+I req chatcmpl-1ede771c0eeaecbc0021f9d5 done from 172.17.0.1:56664 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.23s 37.2 tok/s 13.97s
+I req chatcmpl-70a4bb0fd61b2f01182f72c9 done from 172.17.0.1:56552 finish=length prompt=71 (cache 0) gen=512 reason=0 ttft=0.23s 37.2 tok/s 13.97s

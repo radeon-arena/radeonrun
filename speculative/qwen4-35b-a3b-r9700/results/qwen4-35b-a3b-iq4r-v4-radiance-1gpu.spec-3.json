@@ -1,0 +1,418 @@
+{
+ "tag": "qwen4-35b-a3b-iq4r-v4-radiance-1gpu.spec-3",
+ "model": "qwen4",
+ "max_tokens": 512,
+ "single": {
+  "code": {
+   "decode_tps_median": 285.99,
+   "decode_tps_runs": [
+    282.77,
+    285.99,
+    286.08
+   ],
+   "tokens": 512,
+   "acceptance_rate_median": 0.817
+  },
+  "prose": {
+   "decode_tps_median": 171.18,
+   "decode_tps_runs": [
+    170.37,
+    171.18,
+    171.2
+   ],
+   "tokens": 512,
+   "acceptance_rate_median": 0.343
+  },
+  "explain": {
+   "decode_tps_median": 199.58,
+   "decode_tps_runs": [
+    198.78,
+    199.58,
+    199.66
+   ],
+   "tokens": 512,
+   "acceptance_rate_median": 0.468
+  },
+  "sql": {
+   "decode_tps_median": 279.02,
+   "decode_tps_runs": [
+    278.16,
+    279.02,
+    279.1
+   ],
+   "tokens": 512,
+   "acceptance_rate_median": 0.797
+  }
+ },
+ "points": [
+  {
+   "concurrency": 4,
+   "wall_s": 4.68,
+   "tokens": 2048,
+   "aggregate_tps": 437.49,
+   "median_request_decode_tps": 146.68,
+   "acceptance": {
+    "source": "llama.cpp timings",
+    "draft": 2280,
+    "accepted": 1291,
+    "rate": 0.566
+   },
+   "requests": [
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 84.2,
+     "decode_tps": 161.74
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 33.2,
+     "decode_tps": 109.96
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 83.4,
+     "decode_tps": 131.61
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 83.2,
+     "decode_tps": 161.74
+    }
+   ],
+   "aggregate_tps_runs": [
+    431.08,
+    437.49
+   ]
+  },
+  {
+   "concurrency": 16,
+   "wall_s": 8.71,
+   "tokens": 8192,
+   "aggregate_tps": 941.03,
+   "median_request_decode_tps": 76.87,
+   "acceptance": {
+    "source": "llama.cpp timings",
+    "draft": 9072,
+    "accepted": 5172,
+    "rate": 0.57
+   },
+   "requests": [
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 34.3,
+     "decode_tps": 87.42
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 164.1,
+     "decode_tps": 60.02
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 163.3,
+     "decode_tps": 68.97
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 164.0,
+     "decode_tps": 85.11
+    },
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 163.5,
+     "decode_tps": 86.11
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 162.8,
+     "decode_tps": 61.69
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 161.9,
+     "decode_tps": 66.29
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 161.8,
+     "decode_tps": 83.38
+    },
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 160.7,
+     "decode_tps": 83.77
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 161.1,
+     "decode_tps": 59.85
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 159.5,
+     "decode_tps": 70.36
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 159.1,
+     "decode_tps": 86.6
+    },
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 159.8,
+     "decode_tps": 89.42
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 158.6,
+     "decode_tps": 62.08
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 158.3,
+     "decode_tps": 68.34
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 157.7,
+     "decode_tps": 88.82
+    }
+   ],
+   "aggregate_tps_runs": [
+    941.03,
+    930.72
+   ]
+  },
+  {
+   "concurrency": 32,
+   "wall_s": 12.14,
+   "tokens": 16384,
+   "aggregate_tps": 1349.18,
+   "median_request_decode_tps": 53.07,
+   "acceptance": {
+    "source": "llama.cpp timings",
+    "draft": 18420,
+    "accepted": 10246,
+    "rate": 0.556
+   },
+   "requests": [
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 34.6,
+     "decode_tps": 61.56
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 242.3,
+     "decode_tps": 43.65
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 242.3,
+     "decode_tps": 48.57
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 243.4,
+     "decode_tps": 62.74
+    },
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 243.4,
+     "decode_tps": 58.76
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 241.6,
+     "decode_tps": 43.82
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 241.7,
+     "decode_tps": 48.29
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 239.9,
+     "decode_tps": 62.72
+    },
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 239.7,
+     "decode_tps": 59.66
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 240.1,
+     "decode_tps": 43.31
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 238.8,
+     "decode_tps": 48.57
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 238.8,
+     "decode_tps": 60.34
+    },
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 238.8,
+     "decode_tps": 60.03
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 236.8,
+     "decode_tps": 43.65
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 237.0,
+     "decode_tps": 48.71
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 237.8,
+     "decode_tps": 59.66
+    },
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 237.6,
+     "decode_tps": 56.9
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 236.4,
+     "decode_tps": 44.27
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 235.9,
+     "decode_tps": 49.5
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 235.6,
+     "decode_tps": 61.09
+    },
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 235.5,
+     "decode_tps": 61.09
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 235.5,
+     "decode_tps": 43.5
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 234.1,
+     "decode_tps": 49.99
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 234.7,
+     "decode_tps": 60.35
+    },
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 232.6,
+     "decode_tps": 61.87
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 232.6,
+     "decode_tps": 42.95
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 232.5,
+     "decode_tps": 47.43
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 231.4,
+     "decode_tps": 60.34
+    },
+    {
+     "kind": "code",
+     "tokens": 512,
+     "ttft_ms": 231.7,
+     "decode_tps": 56.15
+    },
+    {
+     "kind": "prose",
+     "tokens": 512,
+     "ttft_ms": 306.0,
+     "decode_tps": 43.36
+    },
+    {
+     "kind": "explain",
+     "tokens": 512,
+     "ttft_ms": 230.9,
+     "decode_tps": 49.03
+    },
+    {
+     "kind": "sql",
+     "tokens": 512,
+     "ttft_ms": 306.5,
+     "decode_tps": 61.29
+    }
+   ],
+   "aggregate_tps_runs": [
+    1342.61,
+    1349.18
+   ]
+  }
+ ]
+}
