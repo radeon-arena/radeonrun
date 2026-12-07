@@ -1,0 +1,282 @@
+{
+  "profile": "halo-arena-chat512-v1",
+  "framework": "real-prompts",
+  "methodology": {
+    "version": 1,
+    "api": "chat",
+    "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+    "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+    "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+    "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+  },
+  "measurements": [
+    {
+      "decode_toks_per_s": 53.15,
+      "decode_toks_per_s_per_req": 57.29,
+      "ttft_ms": 240.22,
+      "tpot_ms": 18.47,
+      "prompt_tokens": 56.5,
+      "prompt_tokens_min": 45,
+      "prompt_tokens_max": 62,
+      "output_tokens": 1944,
+      "wall_s": 36.576,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "acceptance": {
+        "source": "llama.cpp timings",
+        "draft_tokens": 1969,
+        "accepted_tokens": 1281,
+        "rate": 0.651
+      },
+      "decode_toks_per_s_runs": [
+        53.18,
+        53.15,
+        52.91
+      ],
+      "tasks": {
+        "code": {
+          "decode_tps_median": 65.9,
+          "tokens": 512
+        },
+        "prose": {
+          "decode_tps_median": 43.32,
+          "tokens": 512
+        },
+        "explain": {
+          "decode_tps_median": 48.68,
+          "tokens": 408
+        },
+        "sql": {
+          "decode_tps_median": 66.31,
+          "tokens": 512
+        }
+      },
+      "depth": 0,
+      "concurrency": 1,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 128.87,
+      "decode_toks_per_s_per_req": 41.6,
+      "ttft_ms": 413.25,
+      "tpot_ms": 24.71,
+      "prompt_tokens": 56.5,
+      "prompt_tokens_min": 45,
+      "prompt_tokens_max": 62,
+      "output_tokens": 1957,
+      "wall_s": 15.186,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "acceptance": {
+        "source": "llama.cpp timings",
+        "draft_tokens": 1963,
+        "accepted_tokens": 1295,
+        "rate": 0.66
+      },
+      "decode_toks_per_s_runs": [
+        129.42,
+        128.87,
+        128.76
+      ],
+      "depth": 0,
+      "concurrency": 4,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 228.35,
+      "decode_toks_per_s_per_req": 21.06,
+      "ttft_ms": 1667.83,
+      "tpot_ms": 50.89,
+      "prompt_tokens": 56.94,
+      "prompt_tokens_min": 45,
+      "prompt_tokens_max": 63,
+      "output_tokens": 7868,
+      "wall_s": 34.456,
+      "requests_ok": 16,
+      "requests_total": 16,
+      "acceptance": {
+        "source": "llama.cpp timings",
+        "draft_tokens": 7814,
+        "accepted_tokens": 5236,
+        "rate": 0.67
+      },
+      "decode_toks_per_s_runs": [
+        223.35,
+        228.35,
+        229.07
+      ],
+      "depth": 0,
+      "concurrency": 16,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 255.65,
+      "decode_toks_per_s_per_req": 11.67,
+      "ttft_ms": 3273.94,
+      "tpot_ms": 91.6,
+      "prompt_tokens": 57.22,
+      "prompt_tokens_min": 45,
+      "prompt_tokens_max": 63,
+      "output_tokens": 15763,
+      "wall_s": 61.658,
+      "requests_ok": 32,
+      "requests_total": 32,
+      "acceptance": {
+        "source": "llama.cpp timings",
+        "draft_tokens": 15655,
+        "accepted_tokens": 10491,
+        "rate": 0.67
+      },
+      "decode_toks_per_s_runs": [
+        250.39,
+        256.48,
+        255.65
+      ],
+      "depth": 0,
+      "concurrency": 32,
+      "tg": 512
+    }
+  ],
+  "failed_points": 0,
+  "skipped_points": 0,
+  "max_context": null,
+  "meta": {
+    "recipe": "Qwen3.8-27B",
+    "model": "/models/Qwen3.8-27B/Qwen3.8-27B-Q8_0.gguf",
+    "runtime": "llamacpp",
+    "container": "llamacpp",
+    "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,1 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/Qwen3.8-27B/Qwen3.8-27B-Q8_0.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0 -md /models/Qwen3.8-27B/MTP/mtp-Qwen3.8-27B-Q4_0.gguf --spec-type draft-mtp",
+    "config_source": "matrix",
+    "spec_files": {
+      "matrix": "matrices/catalog.yaml#matrices.qwen3.8-27b-q8-0-mtp-llamacpp-chat512-w7900-2gpu",
+      "model": "models/catalog.yaml#models.qwen3.8-27b-q8-0-llamacpp",
+      "launch": "launches/catalog.yaml#launches.w7900-llamacpp-59b7165-2gpu-spec",
+      "device": "devices/w7900.yaml",
+      "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+      "legacy_recipe": null
+    },
+    "device": {
+      "spec_version": "1",
+      "id": "w7900",
+      "result_key": "w7900",
+      "image_device": "w7900",
+      "label": "Radeon PRO W7900",
+      "gpu": "Radeon PRO W7900",
+      "arch": "gfx1100",
+      "runner_labels": [
+        "self-hosted",
+        "gfx1100"
+      ],
+      "topology": {
+        "kind": "single-node",
+        "default_gpu_count": 1,
+        "runner_capacity": 2
+      }
+    },
+    "model_spec": {
+      "path": "/models/Qwen3.8-27B/Qwen3.8-27B-Q8_0.gguf",
+      "source": "unsloth/Qwen3.8-27B-GGUF",
+      "quantization": "Q8_0 + MTP",
+      "id": "qwen3.8-27b-q8-0-llamacpp",
+      "spec_args": "-md /models/Qwen3.8-27B/MTP/mtp-Qwen3.8-27B-Q4_0.gguf --spec-type draft-mtp",
+      "draft": {
+        "path": "/models/Qwen3.8-27B/MTP/mtp-Qwen3.8-27B-Q4_0.gguf"
+      },
+      "name": "Qwen3.8-27B",
+      "description": "llama.cpp 59b7165 serving Qwen3.8-27B Q8_0 on two Radeon PRO W7900s, speculative decoding with the official MTP head (MTP/mtp-Qwen3.8-27B-Q4_0.gguf in the same repo), real prompts"
+    },
+    "launch_spec": {
+      "runtime": "llamacpp",
+      "backend": "ROCm/HIP",
+      "container": "llamacpp",
+      "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "topology": {
+        "node_count": 1,
+        "gpu_count": 2,
+        "tensor_parallel_size": 1
+      },
+      "defaults": {
+        "port": 8000,
+        "host": "0.0.0.0",
+        "nseq": 32,
+        "ctx": 32768
+      },
+      "env": {
+        "HIP_VISIBLE_DEVICES": "0,1",
+        "ROCR_VISIBLE_DEVICES": "0,1",
+        "LD_LIBRARY_PATH": "/app:/opt/rocm/lib",
+        "HSA_NO_SCRATCH_RECLAIM": "1",
+        "HIP_FORCE_DEV_KERNARG": "1"
+      },
+      "client": {
+        "api": "chat"
+      },
+      "mods": [],
+      "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,1 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/Qwen3.8-27B/Qwen3.8-27B-Q8_0.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0 -md /models/Qwen3.8-27B/MTP/mtp-Qwen3.8-27B-Q4_0.gguf --spec-type draft-mtp",
+      "id": "w7900-llamacpp-59b7165-2gpu-spec",
+      "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "config_source": "matrix",
+      "spec_files": {
+        "matrix": "matrices/catalog.yaml#matrices.qwen3.8-27b-q8-0-mtp-llamacpp-chat512-w7900-2gpu",
+        "model": "models/catalog.yaml#models.qwen3.8-27b-q8-0-llamacpp",
+        "launch": "launches/catalog.yaml#launches.w7900-llamacpp-59b7165-2gpu-spec",
+        "device": "devices/w7900.yaml",
+        "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+        "legacy_recipe": null
+      },
+      "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "served_by": "remote"
+    },
+    "benchmark_spec": {
+      "framework": "real-prompts",
+      "metadata": {
+        "name": "halo-arena-chat512-v1",
+        "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+        "version": "1"
+      },
+      "args": {
+        "depth": [
+          0
+        ],
+        "pp": [
+          512
+        ],
+        "tg": [
+          512
+        ],
+        "concurrency": [
+          1,
+          4,
+          16,
+          32
+        ],
+        "warmup": 1,
+        "runs": 3,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "prompts": {
+          "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+          "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+          "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+          "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+        }
+      },
+      "id": "halo-arena-chat512-v1",
+      "file": "benchmarking/halo-arena-chat512-v1.yaml"
+    },
+    "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "served_by": "remote"
+  },
+  "generated_at": "2026-12-07T18:41:03Z"
+}
