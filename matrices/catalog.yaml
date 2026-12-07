@@ -282,6 +282,16 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
 
+  # Radiance on one R9700 with the 4-bit IQR-V4 container (a reader's setup, r/ROCm 12-06),
+  # drafting off like every other leaderboard row; drafting on: speculative/qwen4-35b-a3b-r9700/.
+  qwen4-35b-a3b-iq4r-v4-radiance-r9700:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ4R-V4 on one Radeon AI PRO R9700 (tp 1, n-gram table on disk), no speculative decoding
+    model: qwen4-35b-a3b-iq4r-v4-df2-radiance
+    launch: {ref: r9700-radiance-1gpu}
+    device: r9700
+    benchmark: halo-arena-v1
+
   # SGLang with RDNA4 patches (mattbucci/2x-R9700-RDNA4-GFX1201-sglang-inference), its qwen4 preset.
   qwen4-35b-a3b-fp8-sglang-rdna4-r9700-2gpu:
     name: Qwen4-35B-A3B
