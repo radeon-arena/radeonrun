@@ -44,6 +44,28 @@ launches:
     command: >-
       sh -c 'mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 1, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: i8, ngram-placement: disk, num-speculative-tokens: {spec}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'
 
+  # Four R9700s (tp 4), the setup of a reader's server (r/LocalLLaMA, 12-06): n-gram table pinned
+  # in host memory, int8 KV. draft-window fixed drafts num-speculative-tokens every step, adaptive
+  # makes that the ceiling. Otherwise as r9700-radiance-2gpu.
+  r9700-radiance-4gpu:
+    runtime: radiance
+    backend: ROCm/HIP (Radiance engine)
+    container: radiance
+    shell: /bin/sh
+    image:
+      ref: docker.io/stilldeadcode/radiance:2.6.0@sha256:b613c28243102b0f748582cd52a9bdac086789f50e0d5ff370016fd152a39c4e
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 4, tensor_parallel_size: 4}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768, spec: "0", window: fixed}
+    env:
+      HIP_VISIBLE_DEVICES: "0,1,2,3"
+      ROCR_VISIBLE_DEVICES: "0,1,2,3"
+    client: {api: completions, ready_timeout_s: 5400}
+    docker_args: ["--init", "--ulimit", "memlock=-1:-1", "--security-opt", "seccomp=unconfined"]
+    mods: []
+    command: >-
+      sh -c 'mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 4, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: i8, ngram-placement: ram, num-speculative-tokens: {spec}, draft-window: {window}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'
+
   # SGLang v1.0.0 + RDNA4 patches, image built from mattbucci/2x-R9700-RDNA4-GFX1201-sglang-inference
   # 6e03d6b (Dockerfile as is; /opt/conda re-layered for GHCR's 10 GB layer limit). Its launch.sh
   # writes GPU_IDS into both HIP_VISIBLE_DEVICES and ROCR_VISIBLE_DEVICES, which drops a pinned

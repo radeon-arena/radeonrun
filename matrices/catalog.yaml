@@ -263,7 +263,11 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
 
-  # Qwen4-35B-A3B: UD-Q4_K_M is 35 GB (two 32 GB cards), Q8_0 60 GB (four). llama.cpp learned the
+  # Qwen4-35B-A3B: the two-card UD-Q4_K_M row and the four-card Q8_0 row were sized by the whole
+  # GGUF (35 GB and 60 GB). The last shard is one tensor, per_layer_token_embd.weight (10.7 GiB in
+  # UD-Q4_K_M, 20.3 GiB in Q8_0), which llama.cpp leaves memory-mapped on the host (--lazy-mode
+  # auto) and reads on demand; only the first shard (22.0 GiB, 35.6 GiB) goes to VRAM, so
+  # UD-Q4_K_M also runs on one 32 GB card (see below). llama.cpp learned the
   # qwen4 architecture on 12-03 (ggml-org/llama.cpp 74e7f44), after every published InferStation
   # build, so these runs use a ROCm 7.2.1 build of llama.cpp 59b7165 for gfx1151, gfx1100 and gfx1201
   # in one image (published under the existing public halo-llamacpp package).
@@ -274,6 +278,31 @@ matrices:
     launch: {ref: r9700-llamacpp-hip-2gpu-2611, image: {ref: "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"}}
     device: r9700
     benchmark: halo-arena-v1
+
+  # UD-Q4_K_M on one R9700 (12-08), for a single-card comparison with Radiance IQ4R-V4 (a reader
+  # compared the two engines on one R9700, r/LocalLLaMA 12-06). VRAM held with 32 slots: 24.6 GiB,
+  # 27.1 GiB with the MTP draft model.
+  qwen4-35b-a3b-ud-q4-k-m-llamacpp-r9700:
+    name: Qwen4-35B-A3B
+    description: llama.cpp HIP serving Qwen4-35B-A3B UD-Q4_K_M on one Radeon AI PRO R9700
+    model: qwen4-35b-a3b-ud-q4-k-m-llamacpp
+    launch: {ref: r9700-llamacpp-hip-2611, image: {ref: "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"}}
+    device: r9700
+    benchmark: halo-arena-v1
+  qwen4-35b-a3b-ud-q4-k-m-llamacpp-chat512-r9700:
+    name: Qwen4-35B-A3B
+    description: llama.cpp 59b7165 serving Qwen4-35B-A3B UD-Q4_K_M on one Radeon AI PRO R9700, no speculative decoding, real prompts (pair of qwen4-35b-a3b-ud-q4-k-m-mtp-llamacpp-chat512-r9700)
+    model: qwen4-35b-a3b-ud-q4-k-m-llamacpp
+    launch: r9700-llamacpp-59b7165-1gpu
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-ud-q4-k-m-mtp-llamacpp-chat512-r9700:
+    name: Qwen4-35B-A3B
+    description: llama.cpp 59b7165 serving Qwen4-35B-A3B UD-Q4_K_M on one Radeon AI PRO R9700, speculative decoding with the official MTP head (MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf in the same repo), real prompts
+    model: {ref: "qwen4-35b-a3b-ud-q4-k-m-llamacpp", quantization: "UD-Q4_K_M + MTP", spec_args: "-md /models/Qwen4-35B-A3B/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf --spec-type draft-mtp", draft: {path: "/models/Qwen4-35B-A3B/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf"}}
+    launch: r9700-llamacpp-59b7165-1gpu-spec
+    device: r9700
+    benchmark: halo-arena-chat512-v1
 
   # Radiance on two R9700s, as suggested in the r/ROCm thread (12-05): the iq8r container, drafting
   # off (same as every other Qwen4 row) and on (the engine's default, the drafter in the container).
@@ -323,6 +352,52 @@ matrices:
     description: Radiance serving Qwen4-35B-A3B IQ4R-V4 on one Radeon AI PRO R9700 (tp 1, n-gram table on disk), DFlash2 speculative decoding (num-speculative-tokens auto), real prompts
     model: {ref: qwen4-35b-a3b-iq4r-v4-df2-radiance, quantization: IQ4R-V4 + DFlash2}
     launch: {ref: r9700-radiance-1gpu, defaults: {spec: auto}}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+
+  # Radiance on four R9700s (tp 4, n-gram table in host memory), the setup of a reader's server
+  # (r/LocalLLaMA, 12-06): drafting off on the leaderboard profile; with real prompts drafting off
+  # and four DFlash2 windows (the engine default, 3 fixed, 3 adaptive, 7 adaptive).
+  qwen4-35b-a3b-iq8r-radiance-r9700-4gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ8R across four Radeon AI PRO R9700 GPUs (tp 4, n-gram table in host memory), no speculative decoding
+    model: qwen4-35b-a3b-iq8r-df2-radiance
+    launch: {ref: r9700-radiance-4gpu}
+    device: r9700
+    benchmark: halo-arena-v1
+  qwen4-35b-a3b-iq8r-radiance-chat512-r9700-4gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ8R across four Radeon AI PRO R9700 GPUs (tp 4, n-gram table in host memory), no speculative decoding, real prompts
+    model: qwen4-35b-a3b-iq8r-df2-radiance
+    launch: {ref: r9700-radiance-4gpu}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq8r-dflash2-radiance-chat512-r9700-4gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ8R across four Radeon AI PRO R9700 GPUs (tp 4, n-gram table in host memory), DFlash2 speculative decoding (engine default), real prompts
+    model: qwen4-35b-a3b-iq8r-df2-radiance-dflash2
+    launch: {ref: r9700-radiance-4gpu, defaults: {spec: auto}}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq8r-dflash2-3-radiance-chat512-r9700-4gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ8R across four Radeon AI PRO R9700 GPUs (tp 4, n-gram table in host memory), DFlash2 speculative decoding with 3 draft tokens, real prompts
+    model: {ref: qwen4-35b-a3b-iq8r-df2-radiance, quantization: "IQ8R + DFlash2 (3 tokens)"}
+    launch: {ref: r9700-radiance-4gpu, defaults: {spec: "3"}}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq8r-dflash2-3-adaptive-radiance-chat512-r9700-4gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ8R across four Radeon AI PRO R9700 GPUs (tp 4, n-gram table in host memory), DFlash2 speculative decoding with up to 3 draft tokens (adaptive window), real prompts
+    model: {ref: qwen4-35b-a3b-iq8r-df2-radiance, quantization: "IQ8R + DFlash2 (3 tokens, adaptive)"}
+    launch: {ref: r9700-radiance-4gpu, defaults: {spec: "3", window: adaptive}}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq8r-dflash2-7-adaptive-radiance-chat512-r9700-4gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance serving Qwen4-35B-A3B IQ8R across four Radeon AI PRO R9700 GPUs (tp 4, n-gram table in host memory), DFlash2 speculative decoding with up to 7 draft tokens (adaptive window), real prompts
+    model: {ref: qwen4-35b-a3b-iq8r-df2-radiance, quantization: "IQ8R + DFlash2 (7 tokens, adaptive)"}
+    launch: {ref: r9700-radiance-4gpu, defaults: {spec: "7", window: adaptive}}
     device: r9700
     benchmark: halo-arena-chat512-v1
 
