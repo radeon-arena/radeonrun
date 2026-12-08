@@ -93,7 +93,7 @@ CASES = [
     ("mimo-v2.6-flash-rl-iq2-xs-m", "MiMo-V2.6-Flash-RL", "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
      inside(note="first MTP layer inside the model GGUF (one draft token, the heads are not chained)",
             extra="--spec-draft-n-max 1"),
-     {"w7900": 4}),
+     {"w7900": 4, "r9700": 4}),
     # Official GGUF keeps the MTP layers (785 nextn/mtp tensors); on Radeon Arena only on R9700.
     ("ornith-1.5-35b-a3b-q4-k-m", "Ornith-1.5-35B-A3B", "ornith-1.5-35b-a3b-q4-k-m", inside(), {"r9700": 1}),
     # The Unsloth GGUFs drop the MTP layers; the repos ship a DSpark drafter converted from the

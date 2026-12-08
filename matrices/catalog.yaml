@@ -2665,6 +2665,20 @@ matrices:
     launch: w7900-llamacpp-59b7165-4gpu-spec
     device: w7900
     benchmark: halo-arena-chat512-v1
+  mimo-v2.6-flash-rl-iq2-xs-m-llamacpp-chat512-r9700-4gpu:
+    name: MiMo-V2.6-Flash-RL
+    description: llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon AI PRO R9700s, no speculative decoding, real prompts (pair of mimo-v2.6-flash-rl-iq2-xs-m-mtp-llamacpp-chat512-r9700-4gpu)
+    model: mimo-v2.6-flash-rl-iq2-xs-m-llamacpp
+    launch: r9700-llamacpp-59b7165-4gpu
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  mimo-v2.6-flash-rl-iq2-xs-m-mtp-llamacpp-chat512-r9700-4gpu:
+    name: MiMo-V2.6-Flash-RL
+    description: llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon AI PRO R9700s, speculative decoding with the first MTP layer inside the model GGUF (one draft token, the heads are not chained), real prompts
+    model: {ref: "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp", quantization: "IQ2_XS_M + MTP", spec_args: "--spec-type draft-mtp --spec-draft-n-max 1"}
+    launch: r9700-llamacpp-59b7165-4gpu-spec
+    device: r9700
+    benchmark: halo-arena-chat512-v1
   ornith-1.5-35b-a3b-q4-k-m-llamacpp-chat512-r9700:
     name: Ornith-1.5-35B-A3B
     description: llama.cpp 59b7165 serving Ornith-1.5-35B-A3B Q4_K_M on one Radeon AI PRO R9700, no speculative decoding, real prompts (pair of ornith-1.5-35b-a3b-q4-k-m-mtp-llamacpp-chat512-r9700)
