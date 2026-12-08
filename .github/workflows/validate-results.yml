@@ -39,3 +39,5 @@ jobs:
       - name: Test GPU idle parser
         run: |
           python -c 'from scripts.check_gpu_idle import gpu_use_values; assert gpu_use_values("GPU[0] : GPU use (%): 7\nGPU[1] : GPU use (%): 0") == [7, 0]'
+      - name: Test GPU pick device numbering
+        run: python scripts/test-gpu-pick.py

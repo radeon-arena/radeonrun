@@ -6,7 +6,8 @@ Default: fail when any of the first --expected-gpus GPUs is busy (use above --ma
 --pick N: shared hosts have other users on some cards; choose N GPUs that are idle (use at or
 below --max-use %, VRAM allocated at or below --max-vram %, no process holding memory on it, in
 every one of --samples readings 2 s apart), print them as the last line (e.g. "6,7"), and fail
-when fewer than N are free. Cards are taken from the highest index down.
+when fewer than N are free. Cards are taken from the highest index down. Indices are the ones
+HIP / ROCr use (ROCR_VISIBLE_DEVICES), not rocm-smi's.
 """
 from __future__ import annotations
 
@@ -30,16 +31,13 @@ def indexed(text: str, label: str) -> dict[int, int]:
 
 def smi() -> subprocess.CompletedProcess:
     return subprocess.run(
-        ["rocm-smi", "--showuse", "--showmemuse"], capture_output=True, text=True, timeout=60,
-        check=False,
+        ["rocm-smi", "--showuse", "--showmemuse", "--showid"], capture_output=True, text=True,
+        timeout=60, check=False,
     )
 
 
-def kfd_held(min_mib: int = 256) -> dict[int, int]:
-    """GPU index -> MiB held by processes, from /sys/class/kfd (sees every user's processes).
-
-    GPU indices follow the order of the KFD topology nodes that have a gpu_id, as rocm-smi does.
-    """
+def kfd_order() -> dict[str, int]:
+    """KFD gpu_id -> device index as HIP / ROCr number the cards (KFD topology node order)."""
     nodes = []
     for path in glob.glob("/sys/class/kfd/kfd/topology/nodes/*/gpu_id"):
         try:
@@ -48,7 +46,25 @@ def kfd_held(min_mib: int = 256) -> dict[int, int]:
             continue
         if gid and gid != "0":
             nodes.append((int(path.split("/")[-2]), gid))
-    index = {gid: i for i, (_n, gid) in enumerate(sorted(nodes))}
+    return {gid: i for i, (_n, gid) in enumerate(sorted(nodes))}
+
+
+def hip_index(text: str, order: dict[str, int]) -> dict[int, int]:
+    """rocm-smi index -> HIP / ROCr index, from the GUID lines of `rocm-smi --showid`.
+
+    rocm-smi numbers the cards by PCI address, HIP and ROCr by KFD topology node, and the two
+    differ on multi-GPU hosts: on r9700x4 rocm-smi 0,1,2,3 are HIP 1,2,3,0, so another user's
+    card (rocm-smi 0) made the free HIP 0 look busy and two-card runs never found two cards.
+    The GUID rocm-smi prints is the card's KFD gpu_id. Empty when a card cannot be matched.
+    """
+    guid = {int(i): g for i, g in re.findall(r"GPU\[(\d+)\]\s*:\s*GUID:\s*(\d+)", text)}
+    hip = {i: order[g] for i, g in guid.items() if g in order}
+    return hip if guid and len(set(hip.values())) == len(guid) else {}
+
+
+def kfd_held(min_mib: int = 256) -> dict[int, int]:
+    """HIP / ROCr index -> MiB held by processes, from /sys/class/kfd (sees every user's processes)."""
+    index = kfd_order()
     held: dict[int, int] = {}
     for path in glob.glob("/sys/class/kfd/kfd/proc/*/vram_*"):
         gid = os.path.basename(path)[5:]
@@ -112,6 +128,10 @@ def pick(args: argparse.Namespace) -> int:
             return 2
         use = indexed(probe.stdout, "GPU use (%)")
         vram = indexed(probe.stdout, "GPU Memory Allocated (VRAM%)")
+        to_hip = hip_index(probe.stdout, kfd_order())
+        if set(to_hip) == set(use):
+            use = {to_hip[i]: v for i, v in use.items()}
+            vram = {to_hip[i]: v for i, v in vram.items() if i in to_hip}
         held = kfd_held()
         seen |= set(use)
         status = ", ".join(f"GPU{i}={use[i]}%/{vram.get(i, '?')}%vram/{held.get(i, 0)}MiB" for i in sorted(use))
