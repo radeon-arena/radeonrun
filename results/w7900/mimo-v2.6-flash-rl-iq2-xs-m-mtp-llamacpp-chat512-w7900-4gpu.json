@@ -15,43 +15,43 @@
   },
   "measurements": [
     {
-      "decode_toks_per_s": 36.15,
-      "decode_toks_per_s_per_req": 36.94,
-      "ttft_ms": 298.63,
-      "tpot_ms": 27.06,
+      "decode_toks_per_s": 55.61,
+      "decode_toks_per_s_per_req": 57.56,
+      "ttft_ms": 298.3,
+      "tpot_ms": 17.39,
       "prompt_tokens": 53.5,
       "prompt_tokens_min": 42,
       "prompt_tokens_max": 59,
-      "output_tokens": 1871,
-      "wall_s": 51.761,
+      "output_tokens": 1780,
+      "wall_s": 32.006,
       "requests_ok": 4,
       "requests_total": 4,
       "acceptance": {
         "source": "llama.cpp timings",
-        "draft_tokens": 3678,
-        "accepted_tokens": 638,
-        "rate": 0.173
+        "draft_tokens": 1210,
+        "accepted_tokens": 566,
+        "rate": 0.468
       },
       "decode_toks_per_s_runs": [
-        36.4,
-        36.15,
-        35.88
+        53.88,
+        55.61,
+        55.96
       ],
       "tasks": {
         "code": {
-          "decode_tps_median": 39.4,
+          "decode_tps_median": 63.31,
           "tokens": 512
         },
         "prose": {
-          "decode_tps_median": 34.73,
+          "decode_tps_median": 52.37,
           "tokens": 512
         },
         "explain": {
-          "decode_tps_median": 35.7,
-          "tokens": 314
+          "decode_tps_median": 54.43,
+          "tokens": 322
         },
         "sql": {
-          "decode_tps_median": 38.17,
+          "decode_tps_median": 60.7,
           "tokens": 436
         }
       },
@@ -60,81 +60,81 @@
       "tg": 512
     },
     {
-      "decode_toks_per_s": 32.98,
-      "decode_toks_per_s_per_req": 9.16,
-      "ttft_ms": 170.53,
-      "tpot_ms": 112.06,
+      "decode_toks_per_s": 56.33,
+      "decode_toks_per_s_per_req": 16.34,
+      "ttft_ms": 802.31,
+      "tpot_ms": 65.15,
       "prompt_tokens": 53.5,
       "prompt_tokens_min": 42,
       "prompt_tokens_max": 59,
-      "output_tokens": 1809,
-      "wall_s": 54.851,
+      "output_tokens": 1736,
+      "wall_s": 30.82,
       "requests_ok": 4,
       "requests_total": 4,
       "acceptance": {
         "source": "llama.cpp timings",
-        "draft_tokens": 3598,
-        "accepted_tokens": 603,
-        "rate": 0.168
+        "draft_tokens": 1157,
+        "accepted_tokens": 574,
+        "rate": 0.496
       },
       "decode_toks_per_s_runs": [
-        33.34,
-        32.89,
-        32.98
+        56.33,
+        57.45,
+        55.51
       ],
       "depth": 0,
       "concurrency": 4,
       "tg": 512
     },
     {
-      "decode_toks_per_s": 66.56,
-      "decode_toks_per_s_per_req": 4.78,
-      "ttft_ms": 429.29,
-      "tpot_ms": 212.41,
+      "decode_toks_per_s": 95.84,
+      "decode_toks_per_s_per_req": 6.77,
+      "ttft_ms": 467.69,
+      "tpot_ms": 152.15,
       "prompt_tokens": 53.94,
       "prompt_tokens_min": 42,
       "prompt_tokens_max": 60,
-      "output_tokens": 7138,
-      "wall_s": 107.248,
+      "output_tokens": 7211,
+      "wall_s": 75.244,
       "requests_ok": 16,
       "requests_total": 16,
       "acceptance": {
         "source": "llama.cpp timings",
-        "draft_tokens": 14113,
-        "accepted_tokens": 2408,
-        "rate": 0.171
+        "draft_tokens": 4832,
+        "accepted_tokens": 2363,
+        "rate": 0.489
       },
       "decode_toks_per_s_runs": [
-        65.48,
-        66.79,
-        66.56
+        93.55,
+        95.84,
+        96.52
       ],
       "depth": 0,
       "concurrency": 16,
       "tg": 512
     },
     {
-      "decode_toks_per_s": 90.92,
-      "decode_toks_per_s_per_req": 3.28,
-      "ttft_ms": 713.22,
-      "tpot_ms": 305.69,
+      "decode_toks_per_s": 134.4,
+      "decode_toks_per_s_per_req": 4.75,
+      "ttft_ms": 698.74,
+      "tpot_ms": 214.63,
       "prompt_tokens": 54.22,
       "prompt_tokens_min": 42,
       "prompt_tokens_max": 60,
-      "output_tokens": 14228,
-      "wall_s": 156.494,
+      "output_tokens": 14585,
+      "wall_s": 108.519,
       "requests_ok": 32,
       "requests_total": 32,
       "acceptance": {
         "source": "llama.cpp timings",
-        "draft_tokens": 28129,
-        "accepted_tokens": 4801,
-        "rate": 0.171
+        "draft_tokens": 9852,
+        "accepted_tokens": 4697,
+        "rate": 0.477
       },
       "decode_toks_per_s_runs": [
-        90.21,
-        90.92,
-        92.44
+        133.6,
+        134.4,
+        135.43
       ],
       "depth": 0,
       "concurrency": 32,
@@ -149,7 +149,7 @@
     "model": "/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf",
     "runtime": "llamacpp",
     "container": "llamacpp",
-    "command": "env HIP_VISIBLE_DEVICES=0,1,2,3 ROCR_VISIBLE_DEVICES=0,1,2,3 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0 --spec-type draft-mtp",
+    "command": "env HIP_VISIBLE_DEVICES=0,1,2,3 ROCR_VISIBLE_DEVICES=0,1,2,3 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0 --spec-type draft-mtp --spec-draft-n-max 1",
     "config_source": "matrix",
     "spec_files": {
       "matrix": "matrices/catalog.yaml#matrices.mimo-v2.6-flash-rl-iq2-xs-m-mtp-llamacpp-chat512-w7900-4gpu",
@@ -182,9 +182,9 @@
       "source": "TrevorJS/MiMo-V2.6-Flash-RL-GGUF",
       "quantization": "IQ2_XS_M + MTP",
       "id": "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
-      "spec_args": "--spec-type draft-mtp",
+      "spec_args": "--spec-type draft-mtp --spec-draft-n-max 1",
       "name": "MiMo-V2.6-Flash-RL",
-      "description": "llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon PRO W7900s, speculative decoding with the MTP layers inside the model GGUF, real prompts"
+      "description": "llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon PRO W7900s, speculative decoding with the first MTP layer inside the model GGUF (one draft token, the heads are not chained), real prompts"
     },
     "launch_spec": {
       "runtime": "llamacpp",
@@ -213,7 +213,7 @@
         "api": "chat"
       },
       "mods": [],
-      "command": "env HIP_VISIBLE_DEVICES=0,1,2,3 ROCR_VISIBLE_DEVICES=0,1,2,3 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0 --spec-type draft-mtp",
+      "command": "env HIP_VISIBLE_DEVICES=0,1,2,3 ROCR_VISIBLE_DEVICES=0,1,2,3 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0 --spec-type draft-mtp --spec-draft-n-max 1",
       "id": "w7900-llamacpp-59b7165-4gpu-spec",
       "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
       "config_source": "matrix",
@@ -275,5 +275,5 @@
     "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
     "served_by": "remote"
   },
-  "generated_at": "2026-12-07T20:53:35Z"
+  "generated_at": "2026-12-08T05:09:38Z"
 }
