@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-08T11:28:01.417782+00:00",
+  "generated_at": "2026-12-08T12:07:28.545220+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "04f7a53c94dcd48e3ef69fe7a93d54feb9c069d3",
-  "short_commit": "04f7a53",
+  "commit": "9aa7459babc15de59ee2d8bdffb4b0c757af87c6",
+  "short_commit": "9aa7459",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-dspark-llamacpp-chat512-halo.json",
@@ -390,6 +390,8 @@
       "mimo-v2.6-distill-qwen-9b-bf16-llamacpp-r9700.json",
       "mimo-v2.6-distill-qwen-9b-q4-k-m-llamacpp-r9700.json",
       "mimo-v2.6-distill-qwen-9b-q8-0-llamacpp-r9700.json",
+      "mimo-v2.6-flash-rl-iq2-xs-m-dflash-llamacpp-chat512-r9700-4gpu.json",
+      "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp-chat512-r9700-4gpu.json",
       "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp-r9700-4gpu.json",
       "minicpm-v-4.7-1b-f16-llamacpp-r9700.json",
       "minicpm-v-4.7-1b-q4-k-m-llamacpp-r9700.json",
@@ -151940,6 +151942,944 @@
               "depth": 0,
               "pp": 512,
               "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/r9700/mimo-v2.6-flash-rl-iq2-xs-m-dflash-llamacpp-chat512-r9700-4gpu.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.mimo-v2.6-flash-rl-iq2-xs-m-dflash-llamacpp-chat512-r9700-4gpu",
+          "model": "models/catalog.yaml#models.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+          "launch": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-4gpu-spec",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.mimo-v2.6-flash-rl-iq2-xs-m-dflash-llamacpp-chat512-r9700-4gpu",
+        "model_file": "models/catalog.yaml#models.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+        "launch_file": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-4gpu-spec",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-chat512-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "MiMo-V2.6-Flash-RL",
+          "description": "llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon AI PRO R9700s, speculative decoding with the official DFlash drafter (GGUF in the same repo), real prompts",
+          "metadata": {
+            "quantization": "IQ2_XS_M + DFlash"
+          },
+          "model": "/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf",
+          "source": "TrevorJS/MiMo-V2.6-Flash-RL-GGUF",
+          "model_revision": null,
+          "served_model_name": null,
+          "model_patches": [],
+          "runtime": "llamacpp",
+          "container": "llamacpp",
+          "image": {
+            "ref": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0,1,2,3",
+            "ROCR_VISIBLE_DEVICES": "0,1,2,3",
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+          },
+          "command": "llama-server -m /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf -ngl 999 -fa on --host {host} --port {port} -c {ctx} -np {nseq} --cache-ram 0 -md /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-DFlash-Q8_0.gguf --spec-type draft-dflash"
+        },
+        "data": {
+          "profile": "halo-arena-chat512-v1",
+          "framework": "real-prompts",
+          "methodology": {
+            "version": 1,
+            "api": "chat",
+            "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+            "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+            "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+            "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 58.25,
+              "decode_toks_per_s_per_req": 65.0,
+              "ttft_ms": 294.07,
+              "tpot_ms": 16.53,
+              "prompt_tokens": 53.5,
+              "prompt_tokens_min": 42,
+              "prompt_tokens_max": 59,
+              "output_tokens": 1889,
+              "wall_s": 32.427,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 2073,
+                "accepted_tokens": 1193,
+                "rate": 0.575
+              },
+              "decode_toks_per_s_runs": [
+                58.4,
+                58.25,
+                58.06
+              ],
+              "tasks": {
+                "code": {
+                  "decode_tps_median": 81.96,
+                  "tokens": 512
+                },
+                "prose": {
+                  "decode_tps_median": 45.1,
+                  "tokens": 512
+                },
+                "explain": {
+                  "decode_tps_median": 53.49,
+                  "tokens": 429
+                },
+                "sql": {
+                  "decode_tps_median": 76.5,
+                  "tokens": 436
+                }
+              },
+              "depth": 0,
+              "concurrency": 1,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 59.81,
+              "decode_toks_per_s_per_req": 18.52,
+              "ttft_ms": 950.98,
+              "tpot_ms": 57.51,
+              "prompt_tokens": 53.5,
+              "prompt_tokens_min": 42,
+              "prompt_tokens_max": 59,
+              "output_tokens": 1817,
+              "wall_s": 30.378,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 1897,
+                "accepted_tokens": 1180,
+                "rate": 0.622
+              },
+              "decode_toks_per_s_runs": [
+                59.81,
+                58.82,
+                59.97
+              ],
+              "depth": 0,
+              "concurrency": 4,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 101.78,
+              "decode_toks_per_s_per_req": 8.3,
+              "ttft_ms": 1804.95,
+              "tpot_ms": 123.55,
+              "prompt_tokens": 53.94,
+              "prompt_tokens_min": 42,
+              "prompt_tokens_max": 60,
+              "output_tokens": 7152,
+              "wall_s": 70.269,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 7712,
+                "accepted_tokens": 4562,
+                "rate": 0.592
+              },
+              "decode_toks_per_s_runs": [
+                101.78,
+                101.02,
+                102.12
+              ],
+              "depth": 0,
+              "concurrency": 16,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 132.23,
+              "decode_toks_per_s_per_req": 5.68,
+              "ttft_ms": 1116.93,
+              "tpot_ms": 181.72,
+              "prompt_tokens": 54.22,
+              "prompt_tokens_min": 42,
+              "prompt_tokens_max": 60,
+              "output_tokens": 14607,
+              "wall_s": 110.467,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 15710,
+                "accepted_tokens": 9330,
+                "rate": 0.594
+              },
+              "decode_toks_per_s_runs": [
+                130.51,
+                134.5,
+                132.23
+              ],
+              "depth": 0,
+              "concurrency": 32,
+              "tg": 512
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "MiMo-V2.6-Flash-RL",
+            "model": "/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf",
+            "runtime": "llamacpp",
+            "container": "llamacpp",
+            "command": "env HIP_VISIBLE_DEVICES=0,1,2,3 ROCR_VISIBLE_DEVICES=4,5,6,7 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0 -md /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-DFlash-Q8_0.gguf --spec-type draft-dflash",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.mimo-v2.6-flash-rl-iq2-xs-m-dflash-llamacpp-chat512-r9700-4gpu",
+              "model": "models/catalog.yaml#models.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+              "launch": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-4gpu-spec",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf",
+              "source": "TrevorJS/MiMo-V2.6-Flash-RL-GGUF",
+              "quantization": "IQ2_XS_M + DFlash",
+              "id": "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+              "spec_args": "-md /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-DFlash-Q8_0.gguf --spec-type draft-dflash",
+              "draft": {
+                "path": "/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-DFlash-Q8_0.gguf"
+              },
+              "name": "MiMo-V2.6-Flash-RL",
+              "description": "llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon AI PRO R9700s, speculative decoding with the official DFlash drafter (GGUF in the same repo), real prompts"
+            },
+            "launch_spec": {
+              "runtime": "llamacpp",
+              "backend": "ROCm/HIP",
+              "container": "llamacpp",
+              "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 4,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 32,
+                "ctx": 32768
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0,1,2,3",
+                "ROCR_VISIBLE_DEVICES": "4,5,6,7",
+                "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+              },
+              "client": {
+                "api": "chat"
+              },
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0,1,2,3 ROCR_VISIBLE_DEVICES=4,5,6,7 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0 -md /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-DFlash-Q8_0.gguf --spec-type draft-dflash",
+              "id": "r9700-llamacpp-59b7165-4gpu-spec",
+              "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.mimo-v2.6-flash-rl-iq2-xs-m-dflash-llamacpp-chat512-r9700-4gpu",
+                "model": "models/catalog.yaml#models.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+                "launch": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-4gpu-spec",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+            },
+            "benchmark_spec": {
+              "framework": "real-prompts",
+              "metadata": {
+                "name": "halo-arena-chat512-v1",
+                "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  512
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "warmup": 1,
+                "runs": 3,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "prompts": {
+                  "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+                  "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+                  "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+                  "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+                }
+              },
+              "id": "halo-arena-chat512-v1",
+              "file": "benchmarking/halo-arena-chat512-v1.yaml"
+            },
+            "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+          },
+          "generated_at": "2026-12-08T12:04:54Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf",
+          "source": "TrevorJS/MiMo-V2.6-Flash-RL-GGUF",
+          "quantization": "IQ2_XS_M + DFlash",
+          "id": "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+          "spec_args": "-md /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-DFlash-Q8_0.gguf --spec-type draft-dflash",
+          "draft": {
+            "path": "/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-DFlash-Q8_0.gguf"
+          },
+          "name": "MiMo-V2.6-Flash-RL",
+          "description": "llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon AI PRO R9700s, speculative decoding with the official DFlash drafter (GGUF in the same repo), real prompts"
+        },
+        "launch": {
+          "runtime": "llamacpp",
+          "backend": "ROCm/HIP",
+          "container": "llamacpp",
+          "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 4,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0,1,2,3",
+            "ROCR_VISIBLE_DEVICES": "4,5,6,7",
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+          },
+          "client": {
+            "api": "chat"
+          },
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0,1,2,3 ROCR_VISIBLE_DEVICES=4,5,6,7 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0 -md /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-DFlash-Q8_0.gguf --spec-type draft-dflash",
+          "id": "r9700-llamacpp-59b7165-4gpu-spec",
+          "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.mimo-v2.6-flash-rl-iq2-xs-m-dflash-llamacpp-chat512-r9700-4gpu",
+            "model": "models/catalog.yaml#models.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+            "launch": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-4gpu-spec",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+        },
+        "benchmark": {
+          "framework": "real-prompts",
+          "metadata": {
+            "name": "halo-arena-chat512-v1",
+            "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              512
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "warmup": 1,
+            "runs": 3,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "prompts": {
+              "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+              "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+              "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+              "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+            }
+          },
+          "id": "halo-arena-chat512-v1",
+          "file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "profile": "halo-arena-chat512-v1",
+          "profile_file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/r9700/mimo-v2.6-flash-rl-iq2-xs-m-llamacpp-chat512-r9700-4gpu.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp-chat512-r9700-4gpu",
+          "model": "models/catalog.yaml#models.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+          "launch": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-4gpu",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp-chat512-r9700-4gpu",
+        "model_file": "models/catalog.yaml#models.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+        "launch_file": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-4gpu",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-chat512-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "MiMo-V2.6-Flash-RL",
+          "description": "llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon AI PRO R9700s, no speculative decoding, real prompts (pair of mimo-v2.6-flash-rl-iq2-xs-m-dflash-llamacpp-chat512-r9700-4gpu)",
+          "metadata": {
+            "quantization": "IQ2_XS_M"
+          },
+          "model": "/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf",
+          "source": "TrevorJS/MiMo-V2.6-Flash-RL-GGUF",
+          "model_revision": null,
+          "served_model_name": null,
+          "model_patches": [],
+          "runtime": "llamacpp",
+          "container": "llamacpp",
+          "image": {
+            "ref": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0,1,2,3",
+            "ROCR_VISIBLE_DEVICES": "0,1,2,3",
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+          },
+          "command": "llama-server -m /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf -ngl 999 -fa on --host {host} --port {port} -c {ctx} -np {nseq} --cache-ram 0"
+        },
+        "data": {
+          "profile": "halo-arena-chat512-v1",
+          "framework": "real-prompts",
+          "methodology": {
+            "version": 1,
+            "api": "chat",
+            "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+            "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+            "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+            "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 57.42,
+              "decode_toks_per_s_per_req": 59.44,
+              "ttft_ms": 291.54,
+              "tpot_ms": 16.81,
+              "prompt_tokens": 53.5,
+              "prompt_tokens_min": 42,
+              "prompt_tokens_max": 59,
+              "output_tokens": 1885,
+              "wall_s": 32.827,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                57.48,
+                57.42,
+                57.28
+              ],
+              "tasks": {
+                "code": {
+                  "decode_tps_median": 59.39,
+                  "tokens": 512
+                },
+                "prose": {
+                  "decode_tps_median": 59.43,
+                  "tokens": 512
+                },
+                "explain": {
+                  "decode_tps_median": 59.45,
+                  "tokens": 425
+                },
+                "sql": {
+                  "decode_tps_median": 59.64,
+                  "tokens": 436
+                }
+              },
+              "depth": 0,
+              "concurrency": 1,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 100.13,
+              "decode_toks_per_s_per_req": 27.72,
+              "ttft_ms": 165.17,
+              "tpot_ms": 36.38,
+              "prompt_tokens": 53.5,
+              "prompt_tokens_min": 42,
+              "prompt_tokens_max": 59,
+              "output_tokens": 1815,
+              "wall_s": 18.126,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                97.5,
+                100.51,
+                100.13
+              ],
+              "depth": 0,
+              "concurrency": 4,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 113.53,
+              "decode_toks_per_s_per_req": 7.83,
+              "ttft_ms": 444.29,
+              "tpot_ms": 133.19,
+              "prompt_tokens": 53.94,
+              "prompt_tokens_min": 42,
+              "prompt_tokens_max": 60,
+              "output_tokens": 7258,
+              "wall_s": 63.929,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                105.07,
+                123.25,
+                113.53
+              ],
+              "depth": 0,
+              "concurrency": 16,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 158.96,
+              "decode_toks_per_s_per_req": 5.66,
+              "ttft_ms": 917.64,
+              "tpot_ms": 183.71,
+              "prompt_tokens": 54.22,
+              "prompt_tokens_min": 42,
+              "prompt_tokens_max": 60,
+              "output_tokens": 14222,
+              "wall_s": 89.468,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                164.38,
+                158.96,
+                158.41
+              ],
+              "depth": 0,
+              "concurrency": 32,
+              "tg": 512
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "MiMo-V2.6-Flash-RL",
+            "model": "/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf",
+            "runtime": "llamacpp",
+            "container": "llamacpp",
+            "command": "env HIP_VISIBLE_DEVICES=0,1,2,3 ROCR_VISIBLE_DEVICES=4,5,6,7 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp-chat512-r9700-4gpu",
+              "model": "models/catalog.yaml#models.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+              "launch": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-4gpu",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf",
+              "source": "TrevorJS/MiMo-V2.6-Flash-RL-GGUF",
+              "quantization": "IQ2_XS_M",
+              "id": "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+              "name": "MiMo-V2.6-Flash-RL",
+              "description": "llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon AI PRO R9700s, no speculative decoding, real prompts (pair of mimo-v2.6-flash-rl-iq2-xs-m-dflash-llamacpp-chat512-r9700-4gpu)"
+            },
+            "launch_spec": {
+              "runtime": "llamacpp",
+              "backend": "ROCm/HIP",
+              "container": "llamacpp",
+              "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 4,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 32,
+                "ctx": 32768
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0,1,2,3",
+                "ROCR_VISIBLE_DEVICES": "4,5,6,7",
+                "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+              },
+              "client": {
+                "api": "chat"
+              },
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0,1,2,3 ROCR_VISIBLE_DEVICES=4,5,6,7 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0",
+              "id": "r9700-llamacpp-59b7165-4gpu",
+              "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp-chat512-r9700-4gpu",
+                "model": "models/catalog.yaml#models.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+                "launch": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-4gpu",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+            },
+            "benchmark_spec": {
+              "framework": "real-prompts",
+              "metadata": {
+                "name": "halo-arena-chat512-v1",
+                "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  512
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "warmup": 1,
+                "runs": 3,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "prompts": {
+                  "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+                  "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+                  "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+                  "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+                }
+              },
+              "id": "halo-arena-chat512-v1",
+              "file": "benchmarking/halo-arena-chat512-v1.yaml"
+            },
+            "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+          },
+          "generated_at": "2026-12-08T11:52:03Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf",
+          "source": "TrevorJS/MiMo-V2.6-Flash-RL-GGUF",
+          "quantization": "IQ2_XS_M",
+          "id": "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+          "name": "MiMo-V2.6-Flash-RL",
+          "description": "llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon AI PRO R9700s, no speculative decoding, real prompts (pair of mimo-v2.6-flash-rl-iq2-xs-m-dflash-llamacpp-chat512-r9700-4gpu)"
+        },
+        "launch": {
+          "runtime": "llamacpp",
+          "backend": "ROCm/HIP",
+          "container": "llamacpp",
+          "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 4,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0,1,2,3",
+            "ROCR_VISIBLE_DEVICES": "4,5,6,7",
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+          },
+          "client": {
+            "api": "chat"
+          },
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0,1,2,3 ROCR_VISIBLE_DEVICES=4,5,6,7 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-IQ2_XS_M-v2.1-00001-of-00010.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0",
+          "id": "r9700-llamacpp-59b7165-4gpu",
+          "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp-chat512-r9700-4gpu",
+            "model": "models/catalog.yaml#models.mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+            "launch": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-4gpu",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+        },
+        "benchmark": {
+          "framework": "real-prompts",
+          "metadata": {
+            "name": "halo-arena-chat512-v1",
+            "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              512
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "warmup": 1,
+            "runs": 3,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "prompts": {
+              "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+              "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+              "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+              "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+            }
+          },
+          "id": "halo-arena-chat512-v1",
+          "file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "profile": "halo-arena-chat512-v1",
+          "profile_file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
               "concurrency": 32
             }
           ],
