@@ -36,9 +36,9 @@ def draft(path, source=None, spec_type=None, label="MTP", note=""):
     return dict(path=path, source=source, spec_type=spec_type, label=label, note=note)
 
 
-def inside(label="MTP", note="MTP layers inside the model GGUF"):
+def inside(label="MTP", note="MTP layers inside the model GGUF", extra=""):
     """Drafting from MTP layers in the model file itself (no separate draft GGUF)."""
-    return dict(path=None, source=None, spec_type=MTP, label=label, note=note)
+    return dict(path=None, source=None, spec_type=MTP, label=label, note=note, extra=extra)
 
 
 # slug (matrix prefix), display name, catalog model id, draft, {device: gpu count}
@@ -86,7 +86,13 @@ CASES = [
     ("ling-3.0-flash-q4-k-m", "Ling-3.0-flash", "ling-3.0-flash-q4-k-m-llamacpp", inside(),
      {"halo": 1, "w7900": 2, "r9700": 4}),
     ("glm-5.3-flash-ud-iq2-xxs", "GLM-5.3-Flash", "glm-5.3-flash-ud-iq2-xxs-llamacpp", inside(), {"w7900": 4, "r9700": 4}),
-    ("mimo-v2.6-flash-rl-iq2-xs-m", "MiMo-V2.6-Flash-RL", "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp", inside(),
+    # MiMo's MTP heads are not chained: each predicts its own offset from the main model's hidden
+    # state, while llama.cpp feeds one head's output into the next, so heads 2 and 3 draft noise
+    # (GGUF author TrevorJS's card; 12-07 run with llama.cpp's default 3 drafts: acceptance 0.17,
+    # slower than drafting off). Draft one token: only the first head.
+    ("mimo-v2.6-flash-rl-iq2-xs-m", "MiMo-V2.6-Flash-RL", "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+     inside(note="first MTP layer inside the model GGUF (one draft token, the heads are not chained)",
+            extra="--spec-draft-n-max 1"),
      {"w7900": 4}),
     # Official GGUF keeps the MTP layers (785 nextn/mtp tensors); on Radeon Arena only on R9700.
     ("ornith-1.5-35b-a3b-q4-k-m", "Ornith-1.5-35B-A3B", "ornith-1.5-35b-a3b-q4-k-m", inside(), {"r9700": 1}),
@@ -204,6 +210,8 @@ def gen_matrices(models: dict) -> str:
                 args.append(f"-md {d['path']}")
             if d["spec_type"]:
                 args.append(f"--spec-type {d['spec_type']}")
+            if d.get("extra"):
+                args.append(d["extra"])
             model = {"ref": model_id, "quantization": f"{quant} + {d['label']}", "spec_args": " ".join(args)}
             if d["path"]:
                 model["draft"] = {"path": d["path"], **({"source": d["source"]} if d["source"] else {})}
