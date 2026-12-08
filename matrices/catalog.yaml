@@ -2819,6 +2819,20 @@ matrices:
     launch: w7900-llamacpp-59b7165-1gpu-spec
     device: w7900
     benchmark: halo-arena-chat512-v1
+  minicpm5-15b-a2.5b-q4-k-m-llamacpp-chat512-r9700:
+    name: MiniCPM5-15B-A2.5B
+    description: llama.cpp 59b7165 serving MiniCPM5-15B-A2.5B Q4_K_M on one Radeon AI PRO R9700, no speculative decoding, real prompts (pair of minicpm5-15b-a2.5b-q4-k-m-dspark-llamacpp-chat512-r9700)
+    model: minicpm5-15b-a2.5b-q4-k-m-llamacpp
+    launch: r9700-llamacpp-59b7165-1gpu
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  minicpm5-15b-a2.5b-q4-k-m-dspark-llamacpp-chat512-r9700:
+    name: MiniCPM5-15B-A2.5B
+    description: llama.cpp 59b7165 serving MiniCPM5-15B-A2.5B Q4_K_M on one Radeon AI PRO R9700, speculative decoding with the official DSpark drafter, real prompts
+    model: {ref: "minicpm5-15b-a2.5b-q4-k-m-llamacpp", quantization: "Q4_K_M + DSpark", spec_args: "-md /models/MiniCPM5-15B-A2.5B-DSpark/MiniCPM5-15B-A2.5B-DSpark.gguf", draft: {path: "/models/MiniCPM5-15B-A2.5B-DSpark/MiniCPM5-15B-A2.5B-DSpark.gguf", source: "openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF"}}
+    launch: r9700-llamacpp-59b7165-1gpu-spec
+    device: r9700
+    benchmark: halo-arena-chat512-v1
   minicpm-v-4.7-1b-q8-0-llamacpp-chat512-halo:
     name: MiniCPM-V-4.7-1B
     description: llama.cpp 59b7165 serving MiniCPM-V-4.7-1B Q8_0 on Strix Halo (Radeon 8060S), no speculative decoding, real prompts (pair of minicpm-v-4.7-1b-q8-0-dspark-llamacpp-chat512-halo)

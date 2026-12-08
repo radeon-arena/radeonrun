@@ -108,7 +108,7 @@ CASES = [
     ("minicpm5-15b-a2.5b-q4-k-m", "MiniCPM5-15B-A2.5B", "minicpm5-15b-a2.5b-q4-k-m-llamacpp",
      draft("/models/MiniCPM5-15B-A2.5B-DSpark/MiniCPM5-15B-A2.5B-DSpark.gguf", "openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF",
            DFLASH, "DSpark", "official DSpark drafter"),
-     {"halo": 1, "w7900": 1}),
+     {"halo": 1, "w7900": 1, "r9700": 1}),
     ("minicpm-v-4.7-1b-q8-0", "MiniCPM-V-4.7-1B", "minicpm-v-4.7-1b-q8-0-llamacpp",
      draft("/models/MiniCPM-V-4.7-1B-DSpark/dspark-MiniCPM-V-4_7-1B-F16.gguf", "openbmb/MiniCPM-V-4.7-1B-DSpark-gguf",
            DFLASH, "DSpark", "official DSpark drafter"),
