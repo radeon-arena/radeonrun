@@ -86,14 +86,20 @@ CASES = [
     ("ling-3.0-flash-q4-k-m", "Ling-3.0-flash", "ling-3.0-flash-q4-k-m-llamacpp", inside(),
      {"halo": 1, "w7900": 2, "r9700": 4}),
     ("glm-5.3-flash-ud-iq2-xxs", "GLM-5.3-Flash", "glm-5.3-flash-ud-iq2-xxs-llamacpp", inside(), {"w7900": 4, "r9700": 4}),
-    # MiMo's MTP heads are not chained: each predicts its own offset from the main model's hidden
-    # state, while llama.cpp feeds one head's output into the next, so heads 2 and 3 draft noise
-    # (GGUF author TrevorJS's card; 12-07 run with llama.cpp's default 3 drafts: acceptance 0.17,
-    # slower than drafting off). Draft one token: only the first head.
+    # MiMo's speculative decoder is its 5-layer DFlash drafter (Xiaomi's model card); the GGUF repo
+    # ships it next to the model. llama.cpp's default 3 draft tokens, like the other models here
+    # (W7900, one request: 61.8 -> 73.5 tok/s; 5 or 7 draft tokens were slower).
+    ("mimo-v2.6-flash-rl-iq2-xs-m", "MiMo-V2.6-Flash-RL", "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
+     draft("/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-DFlash-Q8_0.gguf", spec_type="draft-dflash",
+           label="DFlash", note="official DFlash drafter (GGUF in the same repo)"),
+     {"w7900": 4}),
+    # R9700 pair as added on 12-08: the MTP layers inside the model GGUF instead. Its heads are not
+    # chained while llama.cpp chains them, so one draft token (first head only). The GGUF author
+    # does not recommend this path; on W7900 it was slower than drafting off (acceptance 0.47).
     ("mimo-v2.6-flash-rl-iq2-xs-m", "MiMo-V2.6-Flash-RL", "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp",
      inside(note="first MTP layer inside the model GGUF (one draft token, the heads are not chained)",
             extra="--spec-draft-n-max 1"),
-     {"w7900": 4, "r9700": 4}),
+     {"r9700": 4}),
     # Official GGUF keeps the MTP layers (785 nextn/mtp tensors); on Radeon Arena only on R9700.
     ("ornith-1.5-35b-a3b-q4-k-m", "Ornith-1.5-35B-A3B", "ornith-1.5-35b-a3b-q4-k-m", inside(), {"r9700": 1}),
     # The Unsloth GGUFs drop the MTP layers; the repos ship a DSpark drafter converted from the
