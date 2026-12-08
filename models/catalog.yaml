@@ -126,6 +126,10 @@ models:
   minicpm5-2b-f16-llamacpp: {path: /models/MiniCPM5-2B/MiniCPM5-2B-F16.gguf, source: openbmb/MiniCPM5-2B-GGUF, quantization: F16}
   minicpm5-2b-q8-0-llamacpp: {path: /models/MiniCPM5-2B/MiniCPM5-2B-Q8_0.gguf, source: openbmb/MiniCPM5-2B-GGUF, quantization: Q8_0}
   minicpm5-2b-q4-k-m-llamacpp: {path: /models/MiniCPM5-2B/MiniCPM5-2B-Q4_K_M.gguf, source: openbmb/MiniCPM5-2B-GGUF, quantization: Q4_K_M}
+  # MiniCPM5-15B-A2.5B (OpenBMB, 2026-11-18), MoE minicpm5_moe: needs llama.cpp b12847 or newer (59b7165 image).
+  minicpm5-15b-a2.5b-bf16-llamacpp: {path: /models/MiniCPM5-15B-A2.5B/MiniCPM5-15B-A2.5B-BF16.gguf, source: openbmb/MiniCPM5-15B-A2.5B-GGUF, quantization: BF16}
+  minicpm5-15b-a2.5b-q8-0-llamacpp: {path: /models/MiniCPM5-15B-A2.5B/MiniCPM5-15B-A2.5B-Q8_0.gguf, source: openbmb/MiniCPM5-15B-A2.5B-GGUF, quantization: Q8_0}
+  minicpm5-15b-a2.5b-q4-k-m-llamacpp: {path: /models/MiniCPM5-15B-A2.5B/MiniCPM5-15B-A2.5B-Q4_K_M.gguf, source: openbmb/MiniCPM5-15B-A2.5B-GGUF, quantization: Q4_K_M}
   lfm3-1.7b-bf16-llamacpp: {path: /models/LFM3-1.7B/LFM3-1.7B-BF16.gguf, source: LiquidAI/LFM3-1.7B-GGUF, quantization: BF16}
   lfm3-1.7b-q8-0-llamacpp: {path: /models/LFM3-1.7B/LFM3-1.7B-Q8_0.gguf, source: LiquidAI/LFM3-1.7B-GGUF, quantization: Q8_0}
   lfm3-1.7b-q4-k-m-llamacpp: {path: /models/LFM3-1.7B/LFM3-1.7B-Q4_K_M.gguf, source: LiquidAI/LFM3-1.7B-GGUF, quantization: Q4_K_M}
