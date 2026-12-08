@@ -428,6 +428,17 @@ matrices:
     device: r9700
     benchmark: halo-arena-v1
 
+  # Q8_0 on two R9700s (12-08): only the first shard (35.6 GiB) goes to VRAM, so it loads on two
+  # cards (38.5 GiB held with 32 slots). No result is published: on the shared host two runs gave
+  # 52.0 and 48.9 tok/s for one request but 149 and 91 in total at 32.
+  qwen4-35b-a3b-q8-0-llamacpp-r9700-2gpu:
+    name: Qwen4-35B-A3B
+    description: llama.cpp HIP serving Qwen4-35B-A3B Q8_0 across two Radeon AI PRO R9700 GPUs
+    model: qwen4-35b-a3b-q8-0-llamacpp
+    launch: {ref: r9700-llamacpp-hip-2gpu-2611, image: {ref: "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"}}
+    device: r9700
+    benchmark: halo-arena-v1
+
   qwen3.8-flash-next-ud-q3-k-xl-llamacpp-r9700-4gpu:
     name: Qwen3.8-Flash-Next
     description: llama.cpp HIP serving Qwen3.8-Flash-Next UD-Q3_K_XL across four Radeon AI PRO R9700 GPUs

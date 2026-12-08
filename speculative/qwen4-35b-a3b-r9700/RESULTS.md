@@ -37,3 +37,45 @@ acceptance source in its JSON reads "llama.cpp timings".
 
 The DFlash2 run measured with the leaderboard profile was removed from `results/r9700/`:
 its repeated prompt let the drafter guess almost every token, so it overstated the speedup.
+
+## Four R9700s, and llama.cpp on one R9700 (2026-12-08)
+
+Measured with the `halo-arena-chat512-v1` profile, which packages the same four tasks; the
+result files are in `results/r9700/` and on the leaderboard under tg512. "1 request" is the
+median of the four tasks, as above (the leaderboard's figure at concurrency 1 is the total
+output over the total time, which is lower).
+
+Radiance 2.6.0, IQ8R, tp 4 (launch `r9700-radiance-4gpu`): int8 KV, the n-gram table pinned in
+host RAM, 32 slots, 32K context. The setup follows a reader's four-card server (r/LocalLLaMA,
+12-06), who compared the same four DFlash2 settings.
+
+| DFlash2 | 1 request | 4 | 16 | 32 | Draft acceptance (1 request) |
+|---|---|---|---|---|---|
+| off | 219.4 | 631.8 | 1,397.2 | 1,881.3 | — |
+| 7 tokens, fixed window (`auto`) | 504.3 | 687.8 | 1,266.0 | 1,803.6 | 0.33 |
+| 3 tokens, fixed window | 447.8 | 835.9 | 1,491.2 | 2,165.9 | 0.56 |
+| 3 tokens, adaptive window | 449.4 | 820.6 | 1,690.3 | 2,184.9 | 0.58 |
+| 7 tokens, adaptive window | 514.8 | 771.4 | 1,534.9 | 2,211.4 | 0.48 |
+
+One request by task (code / prose / explanation / SQL), tok/s:
+
+- off: 219.3 / 211.9 / 219.6 / 219.5
+- 7 tokens, fixed window: 650.7 / 255.3 / 357.9 / 673.9
+- 3 tokens, fixed window: 522.6 / 299.7 / 373.0 / 524.9
+- 3 tokens, adaptive window: 525.2 / 301.1 / 373.7 / 526.8
+- 7 tokens, adaptive window: 643.8 / 296.1 / 385.8 / 664.2
+
+With the default (7 tokens, fixed window) the totals at 16 and 32 requests are below drafting
+off; the other three settings are above it at every load. The two-card pair of this profile
+(`qwen4-35b-a3b-iq8r-*-chat512-r9700-2gpu.json`) was measured on a different host, so it is not
+a two-card versus four-card comparison; there the default stays ahead of drafting off at every
+load.
+
+llama.cpp 59b7165, UD-Q4_K_M on one card (launches `r9700-llamacpp-59b7165-1gpu` and
+`r9700-llamacpp-59b7165-1gpu-spec`), measured on a different host from the one-GPU Radiance
+rows above:
+
+| Speculative | 1 request | 4 | 16 | 32 | Draft acceptance (1 request) |
+|---|---|---|---|---|---|
+| off | 62.8 | 177.7 | 333.9 | 411.3 | — |
+| MTP draft | 94.8 | 166.4 | 270.8 | 245.5 | 0.46 |
