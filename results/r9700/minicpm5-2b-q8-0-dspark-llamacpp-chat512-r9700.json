@@ -1,0 +1,286 @@
+{
+  "profile": "halo-arena-chat512-v1",
+  "framework": "real-prompts",
+  "methodology": {
+    "version": 1,
+    "api": "chat",
+    "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+    "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+    "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+    "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+  },
+  "measurements": [
+    {
+      "decode_toks_per_s": 201.67,
+      "decode_toks_per_s_per_req": 206.3,
+      "ttft_ms": 17.85,
+      "tpot_ms": 5.01,
+      "prompt_tokens": 56.75,
+      "prompt_tokens_min": 45,
+      "prompt_tokens_max": 65,
+      "output_tokens": 1677,
+      "wall_s": 8.315,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "acceptance": {
+        "source": "llama.cpp timings",
+        "draft_tokens": 1906,
+        "accepted_tokens": 1038,
+        "rate": 0.545
+      },
+      "decode_toks_per_s_runs": [
+        201.12,
+        201.67,
+        201.9
+      ],
+      "tasks": {
+        "code": {
+          "decode_tps_median": 243.78,
+          "tokens": 512
+        },
+        "prose": {
+          "decode_tps_median": 160.59,
+          "tokens": 512
+        },
+        "explain": {
+          "decode_tps_median": 168.82,
+          "tokens": 241
+        },
+        "sql": {
+          "decode_tps_median": 267.21,
+          "tokens": 412
+        }
+      },
+      "depth": 0,
+      "concurrency": 1,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 336.14,
+      "decode_toks_per_s_per_req": 120.84,
+      "ttft_ms": 19.36,
+      "tpot_ms": 9.14,
+      "prompt_tokens": 56.75,
+      "prompt_tokens_min": 45,
+      "prompt_tokens_max": 65,
+      "output_tokens": 1634,
+      "wall_s": 4.861,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "acceptance": {
+        "source": "llama.cpp timings",
+        "draft_tokens": 1841,
+        "accepted_tokens": 1015,
+        "rate": 0.551
+      },
+      "decode_toks_per_s_runs": [
+        322.39,
+        336.14,
+        338.67
+      ],
+      "depth": 0,
+      "concurrency": 4,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 357.09,
+      "decode_toks_per_s_per_req": 33.47,
+      "ttft_ms": 29.39,
+      "tpot_ms": 30.84,
+      "prompt_tokens": 56.75,
+      "prompt_tokens_min": 45,
+      "prompt_tokens_max": 65,
+      "output_tokens": 6526,
+      "wall_s": 18.275,
+      "requests_ok": 16,
+      "requests_total": 16,
+      "acceptance": {
+        "source": "llama.cpp timings",
+        "draft_tokens": 7503,
+        "accepted_tokens": 4004,
+        "rate": 0.534
+      },
+      "decode_toks_per_s_runs": [
+        368.07,
+        357.09,
+        356.33
+      ],
+      "depth": 0,
+      "concurrency": 16,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 372.19,
+      "decode_toks_per_s_per_req": 17.13,
+      "ttft_ms": 44.97,
+      "tpot_ms": 61.6,
+      "prompt_tokens": 56.75,
+      "prompt_tokens_min": 45,
+      "prompt_tokens_max": 65,
+      "output_tokens": 13027,
+      "wall_s": 35.001,
+      "requests_ok": 32,
+      "requests_total": 32,
+      "acceptance": {
+        "source": "llama.cpp timings",
+        "draft_tokens": 14908,
+        "accepted_tokens": 8020,
+        "rate": 0.538
+      },
+      "decode_toks_per_s_runs": [
+        374.58,
+        372.19,
+        371.82
+      ],
+      "depth": 0,
+      "concurrency": 32,
+      "tg": 512
+    }
+  ],
+  "failed_points": 0,
+  "skipped_points": 0,
+  "max_context": null,
+  "meta": {
+    "recipe": "MiniCPM5-2B",
+    "model": "/models/MiniCPM5-2B/MiniCPM5-2B-Q8_0.gguf",
+    "runtime": "llamacpp",
+    "container": "llamacpp",
+    "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=2 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/MiniCPM5-2B/MiniCPM5-2B-Q8_0.gguf -ngl 999 -fa on --host 0.0.0.0 --port 49151 -c 32768 -np 32 --cache-ram 0 -md /models/MiniCPM5-2B-DSpark/MiniCPM5-2.6B-DSpark.gguf",
+    "config_source": "matrix",
+    "spec_files": {
+      "matrix": "matrices/catalog.yaml#matrices.minicpm5-2b-q8-0-dspark-llamacpp-chat512-r9700",
+      "model": "models/catalog.yaml#models.minicpm5-2b-q8-0-llamacpp",
+      "launch": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-1gpu-spec",
+      "device": "devices/r9700.yaml",
+      "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+      "legacy_recipe": null
+    },
+    "device": {
+      "spec_version": "1",
+      "id": "r9700",
+      "result_key": "r9700",
+      "image_device": "r9700",
+      "label": "Radeon AI PRO R9700",
+      "gpu": "Radeon AI PRO R9700",
+      "arch": "gfx1201",
+      "arch_aliases": [
+        "gfx1200"
+      ],
+      "runner_labels": [
+        "self-hosted",
+        "gfx1201"
+      ],
+      "topology": {
+        "kind": "single-node",
+        "default_gpu_count": 1,
+        "runner_capacity": 8
+      }
+    },
+    "model_spec": {
+      "path": "/models/MiniCPM5-2B/MiniCPM5-2B-Q8_0.gguf",
+      "source": "openbmb/MiniCPM5-2B-GGUF",
+      "quantization": "Q8_0 + DSpark",
+      "id": "minicpm5-2b-q8-0-llamacpp",
+      "spec_args": "-md /models/MiniCPM5-2B-DSpark/MiniCPM5-2.6B-DSpark.gguf",
+      "draft": {
+        "path": "/models/MiniCPM5-2B-DSpark/MiniCPM5-2.6B-DSpark.gguf",
+        "source": "openbmb/MiniCPM5-2B-DSpark-GGUF"
+      },
+      "name": "MiniCPM5-2B",
+      "description": "llama.cpp 59b7165 serving MiniCPM5-2B Q8_0 on one Radeon AI PRO R9700, speculative decoding with the official DSpark drafter, real prompts"
+    },
+    "launch_spec": {
+      "runtime": "llamacpp",
+      "backend": "ROCm/HIP",
+      "container": "llamacpp",
+      "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "topology": {
+        "node_count": 1,
+        "gpu_count": 1,
+        "tensor_parallel_size": 1
+      },
+      "defaults": {
+        "port": 8000,
+        "host": "0.0.0.0",
+        "nseq": 32,
+        "ctx": 32768
+      },
+      "env": {
+        "HIP_VISIBLE_DEVICES": "0",
+        "ROCR_VISIBLE_DEVICES": "2",
+        "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+      },
+      "client": {
+        "api": "chat"
+      },
+      "mods": [],
+      "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=2 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/MiniCPM5-2B/MiniCPM5-2B-Q8_0.gguf -ngl 999 -fa on --host 0.0.0.0 --port 49151 -c 32768 -np 32 --cache-ram 0 -md /models/MiniCPM5-2B-DSpark/MiniCPM5-2.6B-DSpark.gguf",
+      "id": "r9700-llamacpp-59b7165-1gpu-spec",
+      "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "config_source": "matrix",
+      "spec_files": {
+        "matrix": "matrices/catalog.yaml#matrices.minicpm5-2b-q8-0-dspark-llamacpp-chat512-r9700",
+        "model": "models/catalog.yaml#models.minicpm5-2b-q8-0-llamacpp",
+        "launch": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-1gpu-spec",
+        "device": "devices/r9700.yaml",
+        "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+        "legacy_recipe": null
+      },
+      "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+    },
+    "benchmark_spec": {
+      "framework": "real-prompts",
+      "metadata": {
+        "name": "halo-arena-chat512-v1",
+        "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+        "version": "1"
+      },
+      "args": {
+        "depth": [
+          0
+        ],
+        "pp": [
+          512
+        ],
+        "tg": [
+          512
+        ],
+        "concurrency": [
+          1,
+          4,
+          16,
+          32
+        ],
+        "warmup": 1,
+        "runs": 3,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "prompts": {
+          "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+          "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+          "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+          "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+        }
+      },
+      "id": "halo-arena-chat512-v1",
+      "file": "benchmarking/halo-arena-chat512-v1.yaml"
+    },
+    "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+  },
+  "generated_at": "2026-12-08T01:58:02Z"
+}
