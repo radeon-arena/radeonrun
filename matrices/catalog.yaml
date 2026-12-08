@@ -2667,15 +2667,15 @@ matrices:
     benchmark: halo-arena-chat512-v1
   mimo-v2.6-flash-rl-iq2-xs-m-llamacpp-chat512-r9700-4gpu:
     name: MiMo-V2.6-Flash-RL
-    description: llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon AI PRO R9700s, no speculative decoding, real prompts (pair of mimo-v2.6-flash-rl-iq2-xs-m-mtp-llamacpp-chat512-r9700-4gpu)
+    description: llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon AI PRO R9700s, no speculative decoding, real prompts (pair of mimo-v2.6-flash-rl-iq2-xs-m-dflash-llamacpp-chat512-r9700-4gpu)
     model: mimo-v2.6-flash-rl-iq2-xs-m-llamacpp
     launch: r9700-llamacpp-59b7165-4gpu
     device: r9700
     benchmark: halo-arena-chat512-v1
-  mimo-v2.6-flash-rl-iq2-xs-m-mtp-llamacpp-chat512-r9700-4gpu:
+  mimo-v2.6-flash-rl-iq2-xs-m-dflash-llamacpp-chat512-r9700-4gpu:
     name: MiMo-V2.6-Flash-RL
-    description: llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon AI PRO R9700s, speculative decoding with the first MTP layer inside the model GGUF (one draft token, the heads are not chained), real prompts
-    model: {ref: "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp", quantization: "IQ2_XS_M + MTP", spec_args: "--spec-type draft-mtp --spec-draft-n-max 1"}
+    description: llama.cpp 59b7165 serving MiMo-V2.6-Flash-RL IQ2_XS_M on four Radeon AI PRO R9700s, speculative decoding with the official DFlash drafter (GGUF in the same repo), real prompts
+    model: {ref: "mimo-v2.6-flash-rl-iq2-xs-m-llamacpp", quantization: "IQ2_XS_M + DFlash", spec_args: "-md /models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-DFlash-Q8_0.gguf --spec-type draft-dflash", draft: {path: "/models/MiMo-V2.6-Flash-RL/MiMo-V2.6-Flash-RL-DFlash-Q8_0.gguf"}}
     launch: r9700-llamacpp-59b7165-4gpu-spec
     device: r9700
     benchmark: halo-arena-chat512-v1
