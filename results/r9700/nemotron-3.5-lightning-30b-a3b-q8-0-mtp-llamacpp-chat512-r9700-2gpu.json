@@ -1,0 +1,285 @@
+{
+  "profile": "halo-arena-chat512-v1",
+  "framework": "real-prompts",
+  "methodology": {
+    "version": 1,
+    "api": "chat",
+    "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+    "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+    "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+    "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+  },
+  "measurements": [
+    {
+      "decode_toks_per_s": 134.34,
+      "decode_toks_per_s_per_req": 141.02,
+      "ttft_ms": 106.11,
+      "tpot_ms": 7.34,
+      "prompt_tokens": 61.5,
+      "prompt_tokens_min": 48,
+      "prompt_tokens_max": 68,
+      "output_tokens": 1741,
+      "wall_s": 12.96,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "acceptance": {
+        "source": "llama.cpp timings",
+        "draft_tokens": 1779,
+        "accepted_tokens": 1144,
+        "rate": 0.643
+      },
+      "decode_toks_per_s_runs": [
+        133.73,
+        134.34,
+        135.07
+      ],
+      "tasks": {
+        "code": {
+          "decode_tps_median": 160.55,
+          "tokens": 512
+        },
+        "prose": {
+          "decode_tps_median": 114.8,
+          "tokens": 512
+        },
+        "explain": {
+          "decode_tps_median": 121.48,
+          "tokens": 229
+        },
+        "sql": {
+          "decode_tps_median": 161.01,
+          "tokens": 488
+        }
+      },
+      "depth": 0,
+      "concurrency": 1,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 204.55,
+      "decode_toks_per_s_per_req": 66.44,
+      "ttft_ms": 96.06,
+      "tpot_ms": 16.02,
+      "prompt_tokens": 61.5,
+      "prompt_tokens_min": 48,
+      "prompt_tokens_max": 68,
+      "output_tokens": 1735,
+      "wall_s": 8.482,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "acceptance": {
+        "source": "llama.cpp timings",
+        "draft_tokens": 1801,
+        "accepted_tokens": 1129,
+        "rate": 0.627
+      },
+      "decode_toks_per_s_runs": [
+        196.22,
+        204.67,
+        204.55
+      ],
+      "depth": 0,
+      "concurrency": 4,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 337.25,
+      "decode_toks_per_s_per_req": 27.99,
+      "ttft_ms": 327.74,
+      "tpot_ms": 36.03,
+      "prompt_tokens": 61.94,
+      "prompt_tokens_min": 48,
+      "prompt_tokens_max": 69,
+      "output_tokens": 6956,
+      "wall_s": 20.626,
+      "requests_ok": 16,
+      "requests_total": 16,
+      "acceptance": {
+        "source": "llama.cpp timings",
+        "draft_tokens": 7166,
+        "accepted_tokens": 4550,
+        "rate": 0.635
+      },
+      "decode_toks_per_s_runs": [
+        330.58,
+        345.21,
+        337.25
+      ],
+      "depth": 0,
+      "concurrency": 16,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 400.45,
+      "decode_toks_per_s_per_req": 17.31,
+      "ttft_ms": 649.53,
+      "tpot_ms": 59.99,
+      "prompt_tokens": 62.22,
+      "prompt_tokens_min": 48,
+      "prompt_tokens_max": 69,
+      "output_tokens": 14176,
+      "wall_s": 35.4,
+      "requests_ok": 32,
+      "requests_total": 32,
+      "acceptance": {
+        "source": "llama.cpp timings",
+        "draft_tokens": 14661,
+        "accepted_tokens": 9248,
+        "rate": 0.631
+      },
+      "decode_toks_per_s_runs": [
+        385.46,
+        400.45,
+        405.75
+      ],
+      "depth": 0,
+      "concurrency": 32,
+      "tg": 512
+    }
+  ],
+  "failed_points": 0,
+  "skipped_points": 0,
+  "max_context": null,
+  "meta": {
+    "recipe": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B",
+    "model": "/models/NVIDIA-Nemotron-3.5-Lightning-30B-A3B/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf",
+    "runtime": "llamacpp",
+    "container": "llamacpp",
+    "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,2 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/NVIDIA-Nemotron-3.5-Lightning-30B-A3B/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf -ngl 999 -fa on --host 0.0.0.0 --port 44661 -c 32768 -np 32 --cache-ram 0 -md /models/NVIDIA-Nemotron-3.5-Lightning-30B-A3B/mtp-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf --spec-type draft-mtp",
+    "config_source": "matrix",
+    "spec_files": {
+      "matrix": "matrices/catalog.yaml#matrices.nemotron-3.5-lightning-30b-a3b-q8-0-mtp-llamacpp-chat512-r9700-2gpu",
+      "model": "models/catalog.yaml#models.nemotron-3.5-lightning-30b-a3b-q8-0-llamacpp",
+      "launch": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-2gpu-spec",
+      "device": "devices/r9700.yaml",
+      "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+      "legacy_recipe": null
+    },
+    "device": {
+      "spec_version": "1",
+      "id": "r9700",
+      "result_key": "r9700",
+      "image_device": "r9700",
+      "label": "Radeon AI PRO R9700",
+      "gpu": "Radeon AI PRO R9700",
+      "arch": "gfx1201",
+      "arch_aliases": [
+        "gfx1200"
+      ],
+      "runner_labels": [
+        "self-hosted",
+        "gfx1201"
+      ],
+      "topology": {
+        "kind": "single-node",
+        "default_gpu_count": 1,
+        "runner_capacity": 8
+      }
+    },
+    "model_spec": {
+      "path": "/models/NVIDIA-Nemotron-3.5-Lightning-30B-A3B/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf",
+      "source": "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+      "quantization": "Q8_0 + MTP",
+      "id": "nemotron-3.5-lightning-30b-a3b-q8-0-llamacpp",
+      "spec_args": "-md /models/NVIDIA-Nemotron-3.5-Lightning-30B-A3B/mtp-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf --spec-type draft-mtp",
+      "draft": {
+        "path": "/models/NVIDIA-Nemotron-3.5-Lightning-30B-A3B/mtp-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf"
+      },
+      "name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B",
+      "description": "llama.cpp 59b7165 serving NVIDIA-Nemotron-3.5-Lightning-30B-A3B Q8_0 on two Radeon AI PRO R9700s, speculative decoding with the official MTP head (mtp-...-Q8_0.gguf in the same repo), real prompts"
+    },
+    "launch_spec": {
+      "runtime": "llamacpp",
+      "backend": "ROCm/HIP",
+      "container": "llamacpp",
+      "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "topology": {
+        "node_count": 1,
+        "gpu_count": 2,
+        "tensor_parallel_size": 1
+      },
+      "defaults": {
+        "port": 8000,
+        "host": "0.0.0.0",
+        "nseq": 32,
+        "ctx": 32768
+      },
+      "env": {
+        "HIP_VISIBLE_DEVICES": "0,1",
+        "ROCR_VISIBLE_DEVICES": "0,2",
+        "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+      },
+      "client": {
+        "api": "chat"
+      },
+      "mods": [],
+      "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,2 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/NVIDIA-Nemotron-3.5-Lightning-30B-A3B/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf -ngl 999 -fa on --host 0.0.0.0 --port 44661 -c 32768 -np 32 --cache-ram 0 -md /models/NVIDIA-Nemotron-3.5-Lightning-30B-A3B/mtp-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf --spec-type draft-mtp",
+      "id": "r9700-llamacpp-59b7165-2gpu-spec",
+      "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "config_source": "matrix",
+      "spec_files": {
+        "matrix": "matrices/catalog.yaml#matrices.nemotron-3.5-lightning-30b-a3b-q8-0-mtp-llamacpp-chat512-r9700-2gpu",
+        "model": "models/catalog.yaml#models.nemotron-3.5-lightning-30b-a3b-q8-0-llamacpp",
+        "launch": "launches/catalog.yaml#launches.r9700-llamacpp-59b7165-2gpu-spec",
+        "device": "devices/r9700.yaml",
+        "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+        "legacy_recipe": null
+      },
+      "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+    },
+    "benchmark_spec": {
+      "framework": "real-prompts",
+      "metadata": {
+        "name": "halo-arena-chat512-v1",
+        "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+        "version": "1"
+      },
+      "args": {
+        "depth": [
+          0
+        ],
+        "pp": [
+          512
+        ],
+        "tg": [
+          512
+        ],
+        "concurrency": [
+          1,
+          4,
+          16,
+          32
+        ],
+        "warmup": 1,
+        "runs": 3,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "prompts": {
+          "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+          "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+          "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+          "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+        }
+      },
+      "id": "halo-arena-chat512-v1",
+      "file": "benchmarking/halo-arena-chat512-v1.yaml"
+    },
+    "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+  },
+  "generated_at": "2026-12-08T09:52:43Z"
+}

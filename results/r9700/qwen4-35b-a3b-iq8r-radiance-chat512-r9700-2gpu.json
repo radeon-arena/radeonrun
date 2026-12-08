@@ -15,38 +15,38 @@
   },
   "measurements": [
     {
-      "decode_toks_per_s": 199.63,
-      "decode_toks_per_s_per_req": 201.99,
-      "ttft_ms": 32.16,
-      "tpot_ms": 4.96,
+      "decode_toks_per_s": 182.12,
+      "decode_toks_per_s_per_req": 184.84,
+      "ttft_ms": 33.27,
+      "tpot_ms": 5.44,
       "prompt_tokens": 67.5,
       "prompt_tokens_min": 56,
       "prompt_tokens_max": 73,
       "output_tokens": 2048,
-      "wall_s": 10.259,
+      "wall_s": 11.246,
       "requests_ok": 4,
       "requests_total": 4,
       "acceptance": null,
       "decode_toks_per_s_runs": [
-        199.47,
-        199.63,
-        199.69
+        182.82,
+        169.37,
+        182.12
       ],
       "tasks": {
         "code": {
-          "decode_tps_median": 202.06,
+          "decode_tps_median": 184.84,
           "tokens": 512
         },
         "prose": {
-          "decode_tps_median": 201.39,
+          "decode_tps_median": 185.15,
           "tokens": 512
         },
         "explain": {
-          "decode_tps_median": 201.91,
+          "decode_tps_median": 184.45,
           "tokens": 512
         },
         "sql": {
-          "decode_tps_median": 202.16,
+          "decode_tps_median": 184.84,
           "tokens": 512
         }
       },
@@ -55,66 +55,66 @@
       "tg": 512
     },
     {
-      "decode_toks_per_s": 460.29,
-      "decode_toks_per_s_per_req": 116.97,
-      "ttft_ms": 67.37,
-      "tpot_ms": 8.56,
+      "decode_toks_per_s": 415.15,
+      "decode_toks_per_s_per_req": 105.39,
+      "ttft_ms": 71.03,
+      "tpot_ms": 9.5,
       "prompt_tokens": 67.5,
       "prompt_tokens_min": 56,
       "prompt_tokens_max": 73,
       "output_tokens": 2048,
-      "wall_s": 4.449,
+      "wall_s": 4.933,
       "requests_ok": 4,
       "requests_total": 4,
       "acceptance": null,
       "decode_toks_per_s_runs": [
-        460.29,
-        460.22,
-        460.84
+        415.12,
+        415.89,
+        415.15
       ],
       "depth": 0,
       "concurrency": 4,
       "tg": 512
     },
     {
-      "decode_toks_per_s": 966.3,
-      "decode_toks_per_s_per_req": 61.14,
-      "ttft_ms": 105.34,
-      "tpot_ms": 16.36,
+      "decode_toks_per_s": 869.64,
+      "decode_toks_per_s_per_req": 54.94,
+      "ttft_ms": 109.66,
+      "tpot_ms": 18.21,
       "prompt_tokens": 67.94,
       "prompt_tokens_min": 56,
       "prompt_tokens_max": 74,
       "output_tokens": 8192,
-      "wall_s": 8.478,
+      "wall_s": 9.42,
       "requests_ok": 16,
       "requests_total": 16,
       "acceptance": null,
       "decode_toks_per_s_runs": [
-        966.3,
-        965.93,
-        967.36
+        869.62,
+        870.96,
+        869.64
       ],
       "depth": 0,
       "concurrency": 16,
       "tg": 512
     },
     {
-      "decode_toks_per_s": 1290.68,
-      "decode_toks_per_s_per_req": 40.87,
-      "ttft_ms": 157.55,
-      "tpot_ms": 24.47,
+      "decode_toks_per_s": 1205.26,
+      "decode_toks_per_s_per_req": 38.08,
+      "ttft_ms": 162.07,
+      "tpot_ms": 26.25,
       "prompt_tokens": 68.22,
       "prompt_tokens_min": 56,
       "prompt_tokens_max": 74,
       "output_tokens": 16384,
-      "wall_s": 12.694,
+      "wall_s": 13.594,
       "requests_ok": 32,
       "requests_total": 32,
       "acceptance": null,
       "decode_toks_per_s_runs": [
-        1305.12,
-        1266.3,
-        1290.68
+        1203.73,
+        1205.89,
+        1205.26
       ],
       "depth": 0,
       "concurrency": 32,
@@ -129,7 +129,7 @@
     "model": "/models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad",
     "runtime": "radiance",
     "container": "radiance",
-    "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=5,6 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 32, max-model-len: 32768, kv-cache-dtype: i8, num-speculative-tokens: 0}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+    "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,2 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 34663}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 32, max-model-len: 32768, kv-cache-dtype: i8, num-speculative-tokens: 0}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
     "config_source": "matrix",
     "spec_files": {
       "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-radiance-chat512-r9700-2gpu",
@@ -193,7 +193,7 @@
       },
       "env": {
         "HIP_VISIBLE_DEVICES": "0,1",
-        "ROCR_VISIBLE_DEVICES": "5,6"
+        "ROCR_VISIBLE_DEVICES": "0,2"
       },
       "client": {
         "api": "completions",
@@ -207,7 +207,7 @@
         "seccomp=unconfined"
       ],
       "mods": [],
-      "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=5,6 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 32, max-model-len: 32768, kv-cache-dtype: i8, num-speculative-tokens: 0}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+      "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,2 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 34663}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 32, max-model-len: 32768, kv-cache-dtype: i8, num-speculative-tokens: 0}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
       "id": "r9700-radiance-2gpu",
       "image_tag": "sha256:b613c28243102b0f748582cd52a9bdac086789f50e0d5ff370016fd152a39c4e",
       "config_source": "matrix",
@@ -269,5 +269,5 @@
     "image_digest": "sha256:b613c28243102b0f748582cd52a9bdac086789f50e0d5ff370016fd152a39c4e",
     "image_id": "sha256:b613c28243102b0f748582cd52a9bdac086789f50e0d5ff370016fd152a39c4e"
   },
-  "generated_at": "2026-12-08T08:00:43Z"
+  "generated_at": "2026-12-08T09:55:10Z"
 }

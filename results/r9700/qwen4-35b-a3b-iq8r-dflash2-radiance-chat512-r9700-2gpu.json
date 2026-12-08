@@ -15,15 +15,15 @@
   },
   "measurements": [
     {
-      "decode_toks_per_s": 320.5,
-      "decode_toks_per_s_per_req": 376.5,
-      "ttft_ms": 32.82,
-      "tpot_ms": 3.06,
+      "decode_toks_per_s": 297.2,
+      "decode_toks_per_s_per_req": 348.39,
+      "ttft_ms": 33.51,
+      "tpot_ms": 3.31,
       "prompt_tokens": 67.5,
       "prompt_tokens_min": 56,
       "prompt_tokens_max": 73,
       "output_tokens": 2048,
-      "wall_s": 6.39,
+      "wall_s": 6.891,
       "requests_ok": 4,
       "requests_total": 4,
       "acceptance": {
@@ -33,25 +33,25 @@
         "rate": 0.334
       },
       "decode_toks_per_s_runs": [
-        320.66,
-        320.33,
-        320.5
+        297.3,
+        297.2,
+        297.1
       ],
       "tasks": {
         "code": {
-          "decode_tps_median": 488.34,
+          "decode_tps_median": 451.86,
           "tokens": 512
         },
         "prose": {
-          "decode_tps_median": 221.48,
+          "decode_tps_median": 205.15,
           "tokens": 512
         },
         "explain": {
-          "decode_tps_median": 264.67,
+          "decode_tps_median": 244.92,
           "tokens": 512
         },
         "sql": {
-          "decode_tps_median": 526.82,
+          "decode_tps_median": 487.53,
           "tokens": 512
         }
       },
@@ -60,15 +60,15 @@
       "tg": 512
     },
     {
-      "decode_toks_per_s": 523.09,
-      "decode_toks_per_s_per_req": 204.03,
-      "ttft_ms": 66.25,
-      "tpot_ms": 5.45,
+      "decode_toks_per_s": 487.76,
+      "decode_toks_per_s_per_req": 190.9,
+      "ttft_ms": 69.8,
+      "tpot_ms": 5.83,
       "prompt_tokens": 67.5,
       "prompt_tokens_min": 56,
       "prompt_tokens_max": 73,
       "output_tokens": 2048,
-      "wall_s": 3.915,
+      "wall_s": 4.199,
       "requests_ok": 4,
       "requests_total": 4,
       "acceptance": {
@@ -78,63 +78,63 @@
         "rate": 0.342
       },
       "decode_toks_per_s_runs": [
-        486.35,
-        525.59,
-        523.09
+        487.76,
+        488.42,
+        486.95
       ],
       "depth": 0,
       "concurrency": 4,
       "tg": 512
     },
     {
-      "decode_toks_per_s": 998.61,
-      "decode_toks_per_s_per_req": 97.56,
-      "ttft_ms": 119.84,
-      "tpot_ms": 11.32,
+      "decode_toks_per_s": 924.98,
+      "decode_toks_per_s_per_req": 92.07,
+      "ttft_ms": 116.96,
+      "tpot_ms": 12.12,
       "prompt_tokens": 67.94,
       "prompt_tokens_min": 56,
       "prompt_tokens_max": 74,
       "output_tokens": 8192,
-      "wall_s": 8.203,
+      "wall_s": 8.856,
       "requests_ok": 16,
       "requests_total": 16,
       "acceptance": {
         "source": "llama.cpp timings",
-        "draft_tokens": 17661,
-        "accepted_tokens": 5696,
-        "rate": 0.323
+        "draft_tokens": 17738,
+        "accepted_tokens": 5682,
+        "rate": 0.32
       },
       "decode_toks_per_s_runs": [
-        995.77,
-        998.61,
-        999.97
+        936.56,
+        924.66,
+        924.98
       ],
       "depth": 0,
       "concurrency": 16,
       "tg": 512
     },
     {
-      "decode_toks_per_s": 1496.5,
-      "decode_toks_per_s_per_req": 72.98,
-      "ttft_ms": 166.01,
-      "tpot_ms": 14.98,
+      "decode_toks_per_s": 1416.69,
+      "decode_toks_per_s_per_req": 70.44,
+      "ttft_ms": 169.6,
+      "tpot_ms": 15.49,
       "prompt_tokens": 68.22,
       "prompt_tokens_min": 56,
       "prompt_tokens_max": 74,
       "output_tokens": 16384,
-      "wall_s": 10.948,
+      "wall_s": 11.565,
       "requests_ok": 32,
       "requests_total": 32,
       "acceptance": {
         "source": "llama.cpp timings",
-        "draft_tokens": 34755,
-        "accepted_tokens": 11453,
-        "rate": 0.33
+        "draft_tokens": 34643,
+        "accepted_tokens": 11465,
+        "rate": 0.331
       },
       "decode_toks_per_s_runs": [
-        1496.5,
-        1504.53,
-        1490.58
+        1416.66,
+        1416.69,
+        1417.52
       ],
       "depth": 0,
       "concurrency": 32,
@@ -149,7 +149,7 @@
     "model": "/models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad",
     "runtime": "radiance",
     "container": "radiance",
-    "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=5,6 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 32, max-model-len: 32768, kv-cache-dtype: i8, num-speculative-tokens: auto}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+    "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,2 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 48857}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 32, max-model-len: 32768, kv-cache-dtype: i8, num-speculative-tokens: auto}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
     "config_source": "matrix",
     "spec_files": {
       "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-dflash2-radiance-chat512-r9700-2gpu",
@@ -213,7 +213,7 @@
       },
       "env": {
         "HIP_VISIBLE_DEVICES": "0,1",
-        "ROCR_VISIBLE_DEVICES": "5,6"
+        "ROCR_VISIBLE_DEVICES": "0,2"
       },
       "client": {
         "api": "completions",
@@ -227,7 +227,7 @@
         "seccomp=unconfined"
       ],
       "mods": [],
-      "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=5,6 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 32, max-model-len: 32768, kv-cache-dtype: i8, num-speculative-tokens: auto}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+      "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,2 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 48857}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 32, max-model-len: 32768, kv-cache-dtype: i8, num-speculative-tokens: auto}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
       "id": "r9700-radiance-2gpu-spec",
       "image_tag": "sha256:b613c28243102b0f748582cd52a9bdac086789f50e0d5ff370016fd152a39c4e",
       "config_source": "matrix",
@@ -289,5 +289,5 @@
     "image_digest": "sha256:b613c28243102b0f748582cd52a9bdac086789f50e0d5ff370016fd152a39c4e",
     "image_id": "sha256:b613c28243102b0f748582cd52a9bdac086789f50e0d5ff370016fd152a39c4e"
   },
-  "generated_at": "2026-12-08T08:02:37Z"
+  "generated_at": "2026-12-08T09:57:05Z"
 }
