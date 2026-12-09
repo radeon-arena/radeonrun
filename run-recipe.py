@@ -444,7 +444,9 @@ def _curl_download(repo: str, revision: str | None, files: list | None, include,
             continue
         out.parent.mkdir(parents=True, exist_ok=True)
         part = out.with_name(out.name + ".part")     # never leave a partial file under the real name
-        url = f"https://huggingface.co/{repo}/resolve/{urllib.parse.quote(rev, safe='')}/{urllib.parse.quote(name)}"
+        # HF_ENDPOINT (a mirror, as huggingface_hub reads it) also applies to this fallback.
+        endpoint = os.environ.get("HF_ENDPOINT", "https://huggingface.co").rstrip("/")
+        url = f"{endpoint}/{repo}/resolve/{urllib.parse.quote(rev, safe='')}/{urllib.parse.quote(name)}"
         print(f"[setup] curl {repo}@{rev} {name}")
         rc = subprocess.call(["curl", "-fL", "-C", "-", "--retry", "10", "--retry-delay", "15",
                               "--retry-all-errors", "--connect-timeout", "30", "-sS",
@@ -1002,7 +1004,8 @@ def main() -> int:
         # model directory is persistent).
         if args.cleanup or (recipe.get("_model") or {}).get("cleanup"):
             teardown_model(recipe)
-        if rc == 0 and strata_volume:
+        # With --remote-server the server ran elsewhere: there is no local volume (and maybe no docker).
+        if rc == 0 and strata_volume and not args.remote_server:
             # main() imports subprocess locally further down, so the name is local here.
             import subprocess as _sp
             _sp.run(_docker("volume", "rm", "-f", strata_volume),
