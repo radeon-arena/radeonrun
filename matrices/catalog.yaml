@@ -828,7 +828,7 @@ matrices:
   # rows use 0.2.29 and its recommended size, UD-Q4_K_XL, with drafting off like every other Qwen4
   # leaderboard row (DRAFTING=off; Strata's default would use the MTP layer). The engine still
   # reports a few "suffix drafts" with DRAFTING=off (Strix Halo, 12-09: 5 to 9 of 128 tokens in the
-  # single requests its log itemises); Strata documents no switch for them. The llama.cpp rows
+  # single requests its log itemises); its docs/DOCKER.md lists no setting for them. The llama.cpp rows
   # serve the same two files with the llama.cpp build of the other Qwen4 rows.
   qwen4-35b-a3b-ud-q4-k-xl-strata:
     name: Qwen4-35B-A3B
