@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-09T12:00:00.815246+00:00",
+  "generated_at": "2026-12-09T15:01:39.900452+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "d2e9b3239077794cc53fefa8d12e2b08e4f33229",
-  "short_commit": "d2e9b32",
+  "commit": "9699900e088086be3fb24a851609e3f53865c059",
+  "short_commit": "9699900",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-dspark-llamacpp-chat512-halo.json",
@@ -337,6 +337,9 @@
       "qwen3.8-flash-next-ud-q5-k-xl-strata-w7900.json",
       "qwen3.8-flash-next-ud-q6-k-xl-llamacpp-vs-strata-w7900.json",
       "qwen3.8-flash-next-ud-q6-k-xl-strata-w7900.json",
+      "qwen4-35b-a3b-fp8-vllm-w7900-2gpu.json",
+      "qwen4-35b-a3b-fp8-vllm-w7900.json",
+      "qwen4-35b-a3b-iq8r-radiance-w7900-2gpu.json",
       "qwen4-35b-a3b-q8-0-llamacpp-chat512-w7900-2gpu.json",
       "qwen4-35b-a3b-q8-0-llamacpp-w7900-2gpu.json",
       "qwen4-35b-a3b-q8-0-mtp-llamacpp-chat512-w7900-2gpu.json",
@@ -344,6 +347,7 @@
       "qwen4-35b-a3b-ud-q4-k-m-llamacpp-w7900.json",
       "qwen4-35b-a3b-ud-q4-k-m-mtp-llamacpp-chat512-w7900.json",
       "qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata-w7900.json",
+      "qwen4-35b-a3b-ud-q4-k-xl-strata-w7900.json",
       "swift-1.5-qwen3.8-flash-next-iq2-xs-strata-w7900.json",
       "swift-1.5-qwen3.8-flash-next-iq3-s-strata-w7900.json",
       "swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-w7900.json"
