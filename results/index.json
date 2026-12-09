@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-08T12:52:21.422281+00:00",
+  "generated_at": "2026-12-09T02:48:35.859342+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "6211603f96f0b82b139fd0460f2adde6a38d434c",
-  "short_commit": "6211603",
+  "commit": "9f81262a32171f4ee7b273711ce5fcd9dec440a5",
+  "short_commit": "9f81262",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-dspark-llamacpp-chat512-halo.json",
@@ -403,6 +403,7 @@
       "minicpm-v-4.7-35b-a3b-q4-k-m-llamacpp-chat512-r9700.json",
       "minicpm-v-4.7-35b-a3b-q4-k-m-llamacpp-r9700.json",
       "minicpm-v-4.7-35b-a3b-q8-0-llamacpp-r9700-2gpu.json",
+      "minicpm5-15b-a2.5b-bf16-llamacpp-r9700-2gpu.json",
       "minicpm5-15b-a2.5b-q4-k-m-dspark-llamacpp-chat512-r9700.json",
       "minicpm5-15b-a2.5b-q4-k-m-llamacpp-chat512-r9700.json",
       "minicpm5-15b-a2.5b-q4-k-m-llamacpp-r9700.json",
