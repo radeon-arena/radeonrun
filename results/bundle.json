@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-09T02:48:35.859342+00:00",
+  "generated_at": "2026-12-09T12:00:00.815246+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "9f81262a32171f4ee7b273711ce5fcd9dec440a5",
-  "short_commit": "9f81262",
+  "commit": "d2e9b3239077794cc53fefa8d12e2b08e4f33229",
+  "short_commit": "d2e9b32",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-dspark-llamacpp-chat512-halo.json",
@@ -158,10 +158,13 @@
       "qwen3.8-flash-next-ud-q3-k-xl-mtp-llamacpp-chat512-halo.json",
       "qwen3.8-flash-next-ud-q4-k-xl-strata.json",
       "qwen3.8-flash-next-ud-q5-k-xl-strata.json",
+      "qwen4-35b-a3b-fp8-vllm.json",
       "qwen4-35b-a3b-q8-0-llamacpp.json",
       "qwen4-35b-a3b-ud-q4-k-m-llamacpp-chat512-halo.json",
       "qwen4-35b-a3b-ud-q4-k-m-llamacpp.json",
       "qwen4-35b-a3b-ud-q4-k-m-mtp-llamacpp-chat512-halo.json",
+      "qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata.json",
+      "qwen4-35b-a3b-ud-q4-k-xl-strata.json",
       "step-3.5-flash-q4-k-s-llamacpp.json",
       "swift-1.5-qwen3.8-flash-next-iq2-xs-strata.json",
       "swift-1.5-qwen3.8-flash-next-iq3-xxs-strata.json"
@@ -340,6 +343,7 @@
       "qwen4-35b-a3b-ud-q4-k-m-llamacpp-chat512-w7900.json",
       "qwen4-35b-a3b-ud-q4-k-m-llamacpp-w7900.json",
       "qwen4-35b-a3b-ud-q4-k-m-mtp-llamacpp-chat512-w7900.json",
+      "qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata-w7900.json",
       "swift-1.5-qwen3.8-flash-next-iq2-xs-strata-w7900.json",
       "swift-1.5-qwen3.8-flash-next-iq3-s-strata-w7900.json",
       "swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-w7900.json"
@@ -56991,6 +56995,395 @@
         }
       },
       {
+        "file": "results/strix/qwen4-35b-a3b-fp8-vllm.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-vllm",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-vllm",
+          "launch": "launches/catalog.yaml#launches.vllm-rocm-nightly-qwen4",
+          "device": "devices/halo.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-vllm",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-vllm",
+        "launch_file": "launches/catalog.yaml#launches.vllm-rocm-nightly-qwen4",
+        "device_file": "devices/halo.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 on Strix Halo, no speculative decoding",
+          "metadata": {
+            "quantization": "FP8"
+          },
+          "model": "/models/Qwen4-35B-A3B-FP8",
+          "source": "Qwen/Qwen4-35B-A3B-FP8",
+          "model_revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+          "served_model_name": "qwen4",
+          "model_patches": [],
+          "runtime": "vllm",
+          "container": "vllm",
+          "image": {
+            "ref": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 32768
+          },
+          "env": {
+            "VLLM_ROCM_USE_AITER": "0",
+            "HIP_VISIBLE_DEVICES": "0"
+          },
+          "command": "vllm serve /models/Qwen4-35B-A3B-FP8 --served-model-name qwen4 --host {host} --port {port} --trust-remote-code --max-model-len {ctx} --max-num-seqs {nseq} --gpu-memory-utilization 0.80"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 14.8,
+              "decode_toks_per_s_per_req": 16.45,
+              "prefill_toks_per_s": 590.37,
+              "prompt_tokens": 512,
+              "prompt_tokens_min": 512,
+              "prompt_tokens_max": 512,
+              "ttft_ms": 928.06,
+              "tpot_ms": 60.81,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 30.24,
+              "decode_toks_per_s_per_req": 9.08,
+              "prefill_toks_per_s": 271.35,
+              "prompt_tokens": 512,
+              "prompt_tokens_min": 512,
+              "prompt_tokens_max": 512,
+              "ttft_ms": 2844.75,
+              "tpot_ms": 110.72,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 64.06,
+              "decode_toks_per_s_per_req": 5.52,
+              "prefill_toks_per_s": 119.05,
+              "prompt_tokens": 512,
+              "prompt_tokens_min": 512,
+              "prompt_tokens_max": 512,
+              "ttft_ms": 8116.39,
+              "tpot_ms": 185.81,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 78.4,
+              "decode_toks_per_s_per_req": 3.63,
+              "prefill_toks_per_s": 79.34,
+              "prompt_tokens": 512,
+              "prompt_tokens_min": 512,
+              "prompt_tokens_max": 512,
+              "ttft_ms": 14993.33,
+              "tpot_ms": 287.99,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B-FP8",
+            "runtime": "vllm",
+            "container": "vllm",
+            "command": "env VLLM_ROCM_USE_AITER=0 HIP_VISIBLE_DEVICES=0 vllm serve /models/Qwen4-35B-A3B-FP8 --served-model-name qwen4 --host 0.0.0.0 --port 8000 --trust-remote-code --max-model-len 32768 --max-num-seqs 32 --gpu-memory-utilization 0.80",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-vllm",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-vllm",
+              "launch": "launches/catalog.yaml#launches.vllm-rocm-nightly-qwen4",
+              "device": "devices/halo.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "halo",
+              "result_key": "strix",
+              "image_device": "halo",
+              "label": "Strix Halo",
+              "gpu": "Radeon 8060S (Strix Halo)",
+              "arch": "gfx1151",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1151"
+              ],
+              "topology": {
+                "kind": "single-gpu",
+                "default_gpu_count": 1,
+                "runner_capacity": 1
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B-FP8",
+              "source": "Qwen/Qwen4-35B-A3B-FP8",
+              "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+              "served_name": "qwen4",
+              "quantization": "FP8",
+              "id": "qwen4-35b-a3b-fp8-vllm",
+              "name": "Qwen4-35B-A3B",
+              "description": "vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 on Strix Halo, no speculative decoding"
+            },
+            "launch_spec": {
+              "runtime": "vllm",
+              "backend": "ROCm/HIP (vLLM nightly, ROCm 10.1)",
+              "container": "vllm",
+              "image": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 32,
+                "ctx": 32768
+              },
+              "env": {
+                "VLLM_ROCM_USE_AITER": "0",
+                "HIP_VISIBLE_DEVICES": "0"
+              },
+              "client": {
+                "ready_timeout_s": 3600
+              },
+              "mods": [],
+              "command": "env VLLM_ROCM_USE_AITER=0 HIP_VISIBLE_DEVICES=0 vllm serve /models/Qwen4-35B-A3B-FP8 --served-model-name qwen4 --host 0.0.0.0 --port 8000 --trust-remote-code --max-model-len 32768 --max-num-seqs 32 --gpu-memory-utilization 0.80",
+              "id": "vllm-rocm-nightly-qwen4",
+              "image_tag": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-vllm",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-vllm",
+                "launch": "launches/catalog.yaml#launches.vllm-rocm-nightly-qwen4",
+                "device": "devices/halo.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+              "image_resolved": "vllm/vllm-openai-rocm@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+              "image_digest": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+              "image_id": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+            "image_requested": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+            "image_tag": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+            "image_resolved": "vllm/vllm-openai-rocm@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+            "image_digest": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+            "image_id": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-09T11:24:57Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "halo",
+          "result_key": "strix",
+          "image_device": "halo",
+          "label": "Strix Halo",
+          "gpu": "Radeon 8060S (Strix Halo)",
+          "arch": "gfx1151",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1151"
+          ],
+          "topology": {
+            "kind": "single-gpu",
+            "default_gpu_count": 1,
+            "runner_capacity": 1
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B-FP8",
+          "source": "Qwen/Qwen4-35B-A3B-FP8",
+          "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+          "served_name": "qwen4",
+          "quantization": "FP8",
+          "id": "qwen4-35b-a3b-fp8-vllm",
+          "name": "Qwen4-35B-A3B",
+          "description": "vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 on Strix Halo, no speculative decoding"
+        },
+        "launch": {
+          "runtime": "vllm",
+          "backend": "ROCm/HIP (vLLM nightly, ROCm 10.1)",
+          "container": "vllm",
+          "image": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 32768
+          },
+          "env": {
+            "VLLM_ROCM_USE_AITER": "0",
+            "HIP_VISIBLE_DEVICES": "0"
+          },
+          "client": {
+            "ready_timeout_s": 3600
+          },
+          "mods": [],
+          "command": "env VLLM_ROCM_USE_AITER=0 HIP_VISIBLE_DEVICES=0 vllm serve /models/Qwen4-35B-A3B-FP8 --served-model-name qwen4 --host 0.0.0.0 --port 8000 --trust-remote-code --max-model-len 32768 --max-num-seqs 32 --gpu-memory-utilization 0.80",
+          "id": "vllm-rocm-nightly-qwen4",
+          "image_tag": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-vllm",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-vllm",
+            "launch": "launches/catalog.yaml#launches.vllm-rocm-nightly-qwen4",
+            "device": "devices/halo.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+          "image_resolved": "vllm/vllm-openai-rocm@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+          "image_digest": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+          "image_id": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
         "file": "results/strix/qwen4-35b-a3b-q8-0-llamacpp.json",
         "config_source": "matrix",
         "spec_files": {
@@ -58618,6 +59011,809 @@
               "depth": 0,
               "pp": null,
               "tg": 512,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/strix/qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+          "launch": "launches/catalog.yaml#launches.llamacpp-hip-2611",
+          "device": "devices/halo.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+        "launch_file": "launches/catalog.yaml#launches.llamacpp-hip-2611",
+        "device_file": "devices/halo.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "llama.cpp HIP serving Qwen4-35B-A3B UD-Q4_K_XL on Strix Halo (the files of the Strata row)",
+          "metadata": {
+            "quantization": "UD-Q4_K_XL"
+          },
+          "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "model_revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "llamacpp",
+          "container": "llamacpp",
+          "image": {
+            "ref": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 32768
+          },
+          "env": {
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+          },
+          "command": "llama-server -m /models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf -ngl 999 -fa on --host {host} --port {port} -c {ctx} -np {nseq}"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 35.5,
+              "decode_toks_per_s_per_req": 41.81,
+              "prefill_toks_per_s": 941.72,
+              "prompt_tokens": 588,
+              "prompt_tokens_min": 588,
+              "prompt_tokens_max": 588,
+              "ttft_ms": 567.6,
+              "tpot_ms": 23.92,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 85.51,
+              "decode_toks_per_s_per_req": 31.71,
+              "prefill_toks_per_s": 262.47,
+              "prompt_tokens": 588.5,
+              "prompt_tokens_min": 587,
+              "prompt_tokens_max": 590,
+              "ttft_ms": 1982.25,
+              "tpot_ms": 31.53,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 101.18,
+              "decode_toks_per_s_per_req": 9.78,
+              "prefill_toks_per_s": 79.91,
+              "prompt_tokens": 587.88,
+              "prompt_tokens_min": 583,
+              "prompt_tokens_max": 590,
+              "ttft_ms": 6973.16,
+              "tpot_ms": 103.57,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 128.85,
+              "decode_toks_per_s_per_req": 6.86,
+              "prefill_toks_per_s": 47.57,
+              "prompt_tokens": 588.09,
+              "prompt_tokens_min": 586,
+              "prompt_tokens_max": 590,
+              "ttft_ms": 12318.95,
+              "tpot_ms": 150.98,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+            "runtime": "llamacpp",
+            "container": "llamacpp",
+            "command": "env LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+              "launch": "launches/catalog.yaml#launches.llamacpp-hip-2611",
+              "device": "devices/halo.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "halo",
+              "result_key": "strix",
+              "image_device": "halo",
+              "label": "Strix Halo",
+              "gpu": "Radeon 8060S (Strix Halo)",
+              "arch": "gfx1151",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1151"
+              ],
+              "topology": {
+                "kind": "single-gpu",
+                "default_gpu_count": 1,
+                "runner_capacity": 1
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+              "source": "unsloth/Qwen4-35B-A3B-GGUF",
+              "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+              "served_name": "strata-bench",
+              "quantization": "UD-Q4_K_XL",
+              "strata": {
+                "family": "qwen4-35b-a3b",
+                "model": "UD-Q4_K_XL",
+                "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+              },
+              "id": "qwen4-35b-a3b-ud-q4-k-xl",
+              "name": "Qwen4-35B-A3B",
+              "description": "llama.cpp HIP serving Qwen4-35B-A3B UD-Q4_K_XL on Strix Halo (the files of the Strata row)"
+            },
+            "launch_spec": {
+              "runtime": "llamacpp",
+              "backend": "ROCm/HIP",
+              "container": "llamacpp",
+              "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 32,
+                "ctx": 32768
+              },
+              "env": {
+                "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+              },
+              "mods": [],
+              "command": "env LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32",
+              "id": "llamacpp-hip-2611",
+              "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+                "launch": "launches/catalog.yaml#launches.llamacpp-hip-2611",
+                "device": "devices/halo.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+          },
+          "generated_at": "2026-12-09T10:48:31Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "halo",
+          "result_key": "strix",
+          "image_device": "halo",
+          "label": "Strix Halo",
+          "gpu": "Radeon 8060S (Strix Halo)",
+          "arch": "gfx1151",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1151"
+          ],
+          "topology": {
+            "kind": "single-gpu",
+            "default_gpu_count": 1,
+            "runner_capacity": 1
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+          "served_name": "strata-bench",
+          "quantization": "UD-Q4_K_XL",
+          "strata": {
+            "family": "qwen4-35b-a3b",
+            "model": "UD-Q4_K_XL",
+            "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+          },
+          "id": "qwen4-35b-a3b-ud-q4-k-xl",
+          "name": "Qwen4-35B-A3B",
+          "description": "llama.cpp HIP serving Qwen4-35B-A3B UD-Q4_K_XL on Strix Halo (the files of the Strata row)"
+        },
+        "launch": {
+          "runtime": "llamacpp",
+          "backend": "ROCm/HIP",
+          "container": "llamacpp",
+          "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 32768
+          },
+          "env": {
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+          },
+          "mods": [],
+          "command": "env LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32",
+          "id": "llamacpp-hip-2611",
+          "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+            "launch": "launches/catalog.yaml#launches.llamacpp-hip-2611",
+            "device": "devices/halo.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/strix/qwen4-35b-a3b-ud-q4-k-xl-strata.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-strata",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+          "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+          "device": "devices/halo.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-strata",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker-0229",
+        "device_file": "devices/halo.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on Strix Halo, MTP draft layer off (DRAFTING=off)",
+          "metadata": {
+            "quantization": "UD-Q4_K_XL"
+          },
+          "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "model_revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick"
+          },
+          "env": {
+            "DRAFTING": "off"
+          },
+          "command": "env MODEL_PATH=/models/Qwen4-35B-A3B/UD-Q4_K_XL FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize",
+            "api": "chat"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 35.76,
+              "decode_toks_per_s_per_req": 47.52,
+              "prefill_toks_per_s": 578.3,
+              "prompt_tokens": 609,
+              "prompt_tokens_min": 609,
+              "prompt_tokens_max": 609,
+              "ttft_ms": 906.4,
+              "tpot_ms": 21.04,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 55.25,
+              "decode_toks_per_s_per_req": 19.51,
+              "prefill_toks_per_s": 287.86,
+              "prompt_tokens": 610.5,
+              "prompt_tokens_min": 609,
+              "prompt_tokens_max": 612,
+              "ttft_ms": 2514.28,
+              "tpot_ms": 52.77,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 55.65,
+              "decode_toks_per_s_per_req": 17.33,
+              "prefill_toks_per_s": 92.02,
+              "prompt_tokens": 610.25,
+              "prompt_tokens_min": 609,
+              "prompt_tokens_max": 612,
+              "ttft_ms": 16300.44,
+              "tpot_ms": 58.6,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 56.05,
+              "decode_toks_per_s_per_req": 17.03,
+              "prefill_toks_per_s": 50.24,
+              "prompt_tokens": 609.53,
+              "prompt_tokens_min": 606,
+              "prompt_tokens_max": 612,
+              "ttft_ms": 34474.63,
+              "tpot_ms": 59.33,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env DRAFTING=off env MODEL_PATH=/models/Qwen4-35B-A3B/UD-Q4_K_XL FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-strata",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+              "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+              "device": "devices/halo.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "halo",
+              "result_key": "strix",
+              "image_device": "halo",
+              "label": "Strix Halo",
+              "gpu": "Radeon 8060S (Strix Halo)",
+              "arch": "gfx1151",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1151"
+              ],
+              "topology": {
+                "kind": "single-gpu",
+                "default_gpu_count": 1,
+                "runner_capacity": 1
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+              "source": "unsloth/Qwen4-35B-A3B-GGUF",
+              "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+              "served_name": "strata-bench",
+              "quantization": "UD-Q4_K_XL",
+              "strata": {
+                "family": "qwen4-35b-a3b",
+                "model": "UD-Q4_K_XL",
+                "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+              },
+              "id": "qwen4-35b-a3b-ud-q4-k-xl",
+              "name": "Qwen4-35B-A3B",
+              "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on Strix Halo, no speculative decoding"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768,
+                "tune": "quick"
+              },
+              "env": {
+                "DRAFTING": "off"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env DRAFTING=off env MODEL_PATH=/models/Qwen4-35B-A3B/UD-Q4_K_XL FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+              "id": "strata-docker-0229",
+              "image_tag": "sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-strata",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+                "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+                "device": "devices/halo.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+              "image_resolved": "ghcr.io/niko1221/strata@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+              "image_digest": "sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+              "image_id": "sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+            "image_tag": "sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+            "image_resolved": "ghcr.io/niko1221/strata@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+            "image_digest": "sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+            "image_id": "sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-09T10:41:59Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "halo",
+          "result_key": "strix",
+          "image_device": "halo",
+          "label": "Strix Halo",
+          "gpu": "Radeon 8060S (Strix Halo)",
+          "arch": "gfx1151",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1151"
+          ],
+          "topology": {
+            "kind": "single-gpu",
+            "default_gpu_count": 1,
+            "runner_capacity": 1
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+          "served_name": "strata-bench",
+          "quantization": "UD-Q4_K_XL",
+          "strata": {
+            "family": "qwen4-35b-a3b",
+            "model": "UD-Q4_K_XL",
+            "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+          },
+          "id": "qwen4-35b-a3b-ud-q4-k-xl",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on Strix Halo, no speculative decoding"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick"
+          },
+          "env": {
+            "DRAFTING": "off"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env DRAFTING=off env MODEL_PATH=/models/Qwen4-35B-A3B/UD-Q4_K_XL FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+          "id": "strata-docker-0229",
+          "image_tag": "sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-strata",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+            "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+            "device": "devices/halo.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+          "image_resolved": "ghcr.io/niko1221/strata@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+          "image_digest": "sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+          "image_id": "sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
               "concurrency": 32
             }
           ],
@@ -131924,6 +133120,402 @@
               "depth": 0,
               "pp": null,
               "tg": 512,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/w7900/qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata-w7900.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata-w7900",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+          "launch": "launches/catalog.yaml#launches.w7900-llamacpp-hip-2611",
+          "device": "devices/w7900.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata-w7900",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+        "launch_file": "launches/catalog.yaml#launches.w7900-llamacpp-hip-2611",
+        "device_file": "devices/w7900.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "llama.cpp HIP serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon PRO W7900 (the files of the Strata row)",
+          "metadata": {
+            "quantization": "UD-Q4_K_XL"
+          },
+          "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "model_revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "llamacpp",
+          "container": "llamacpp",
+          "image": {
+            "ref": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2"
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib",
+            "HSA_NO_SCRATCH_RECLAIM": "1",
+            "HIP_FORCE_DEV_KERNARG": "1"
+          },
+          "command": "llama-server -m /models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf -ngl 999 -fa on --host {host} --port {port} -c {ctx} -np {nseq} --cache-ram 0"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 53.89,
+              "decode_toks_per_s_per_req": 61.88,
+              "prefill_toks_per_s": 1672.38,
+              "prompt_tokens": 588,
+              "prompt_tokens_min": 588,
+              "prompt_tokens_max": 588,
+              "ttft_ms": 322.31,
+              "tpot_ms": 16.16,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 132.7,
+              "decode_toks_per_s_per_req": 47.45,
+              "prefill_toks_per_s": 446.11,
+              "prompt_tokens": 586.5,
+              "prompt_tokens_min": 584,
+              "prompt_tokens_max": 588,
+              "ttft_ms": 1173.11,
+              "tpot_ms": 21.08,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 154.3,
+              "decode_toks_per_s_per_req": 13.99,
+              "prefill_toks_per_s": 142.16,
+              "prompt_tokens": 587.88,
+              "prompt_tokens_min": 583,
+              "prompt_tokens_max": 590,
+              "ttft_ms": 4041.33,
+              "tpot_ms": 72.24,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 203.99,
+              "decode_toks_per_s_per_req": 10.39,
+              "prefill_toks_per_s": 86.16,
+              "prompt_tokens": 587.41,
+              "prompt_tokens_min": 584,
+              "prompt_tokens_max": 590,
+              "ttft_ms": 7190.89,
+              "tpot_ms": 99.92,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+            "runtime": "llamacpp",
+            "container": "llamacpp",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata-w7900",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+              "launch": "launches/catalog.yaml#launches.w7900-llamacpp-hip-2611",
+              "device": "devices/w7900.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "w7900",
+              "result_key": "w7900",
+              "image_device": "w7900",
+              "label": "Radeon PRO W7900",
+              "gpu": "Radeon PRO W7900",
+              "arch": "gfx1100",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1100"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 2
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+              "source": "unsloth/Qwen4-35B-A3B-GGUF",
+              "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+              "served_name": "strata-bench",
+              "quantization": "UD-Q4_K_XL",
+              "strata": {
+                "family": "qwen4-35b-a3b",
+                "model": "UD-Q4_K_XL",
+                "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+              },
+              "id": "qwen4-35b-a3b-ud-q4-k-xl",
+              "name": "Qwen4-35B-A3B",
+              "description": "llama.cpp HIP serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon PRO W7900 (the files of the Strata row)"
+            },
+            "launch_spec": {
+              "runtime": "llamacpp",
+              "backend": "ROCm/HIP",
+              "container": "llamacpp",
+              "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 32,
+                "ctx": 32768
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "0",
+                "LD_LIBRARY_PATH": "/app:/opt/rocm/lib",
+                "HSA_NO_SCRATCH_RECLAIM": "1",
+                "HIP_FORCE_DEV_KERNARG": "1"
+              },
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0",
+              "id": "w7900-llamacpp-hip-2611",
+              "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata-w7900",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+                "launch": "launches/catalog.yaml#launches.w7900-llamacpp-hip-2611",
+                "device": "devices/w7900.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-09T10:37:43Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "w7900",
+          "result_key": "w7900",
+          "image_device": "w7900",
+          "label": "Radeon PRO W7900",
+          "gpu": "Radeon PRO W7900",
+          "arch": "gfx1100",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1100"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 2
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+          "served_name": "strata-bench",
+          "quantization": "UD-Q4_K_XL",
+          "strata": {
+            "family": "qwen4-35b-a3b",
+            "model": "UD-Q4_K_XL",
+            "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+          },
+          "id": "qwen4-35b-a3b-ud-q4-k-xl",
+          "name": "Qwen4-35B-A3B",
+          "description": "llama.cpp HIP serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon PRO W7900 (the files of the Strata row)"
+        },
+        "launch": {
+          "runtime": "llamacpp",
+          "backend": "ROCm/HIP",
+          "container": "llamacpp",
+          "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 32,
+            "ctx": 32768
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "LD_LIBRARY_PATH": "/app:/opt/rocm/lib",
+            "HSA_NO_SCRATCH_RECLAIM": "1",
+            "HIP_FORCE_DEV_KERNARG": "1"
+          },
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=/app:/opt/rocm/lib HSA_NO_SCRATCH_RECLAIM=1 HIP_FORCE_DEV_KERNARG=1 llama-server -m /models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0",
+          "id": "w7900-llamacpp-hip-2611",
+          "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata-w7900",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+            "launch": "launches/catalog.yaml#launches.w7900-llamacpp-hip-2611",
+            "device": "devices/w7900.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
               "concurrency": 32
             }
           ],
