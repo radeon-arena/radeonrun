@@ -46,7 +46,9 @@ launches:
 
   # Radiance 2.7.0 on RDNA3 / RDNA3.5 (12-09): Qwen4-35B-A3B on Radeon PRO W7900 (gfx1100) and Strix
   # Halo (gfx1151). 2.6.0 did not start Qwen4 on the W7900 (12-07: no loaded kernel plugin declares
-  # op 'hc_write_read'). Settings as the R9700 launches of the same card count.
+  # op 'hc_write_read'); 2.7.0 does (12-09, two W7900s, IQ8R). On Strix Halo 2.7.0 stops while loading
+  # IQ4R-V4 ("'blk.0.ffn_hc_norm.weight' was placed on the mapped tier ... its stored form is not the
+  # container's"), so halo-radiance-1gpu has no result. Settings as the R9700 launches of the same card count.
   # The image is Docker Hub's stilldeadcode/radiance:2.7.0 (same digest), copied to GHCR by
   # push-image.yml because the W7900 node cannot reach Docker Hub.
   w7900-radiance-2gpu:
