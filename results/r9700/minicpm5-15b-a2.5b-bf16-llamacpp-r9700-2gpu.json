@@ -1,0 +1,202 @@
+{
+  "profile": "halo-arena-v1",
+  "framework": "llama-benchy",
+  "methodology": {
+    "version": 2,
+    "prompt_policy": "server-tokenized-distinct-prefix",
+    "timing_window": "completion-requests-only",
+    "prompt_tokens_source": "server-usage-or-preflight-tokenize"
+  },
+  "measurements": [
+    {
+      "decode_toks_per_s": 59.62,
+      "decode_toks_per_s_per_req": 66.75,
+      "prefill_toks_per_s": 2239.56,
+      "prompt_tokens": 584,
+      "prompt_tokens_min": 584,
+      "prompt_tokens_max": 584,
+      "ttft_ms": 243.6,
+      "tpot_ms": 14.98,
+      "requests_ok": 1,
+      "requests_total": 1,
+      "depth": 0,
+      "concurrency": 1,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 97.65,
+      "decode_toks_per_s_per_req": 28.58,
+      "prefill_toks_per_s": 1033.54,
+      "prompt_tokens": 584,
+      "prompt_tokens_min": 582,
+      "prompt_tokens_max": 585,
+      "ttft_ms": 773.76,
+      "tpot_ms": 35.13,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "depth": 0,
+      "concurrency": 4,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 209.62,
+      "decode_toks_per_s_per_req": 17.21,
+      "prefill_toks_per_s": 453.96,
+      "prompt_tokens": 585,
+      "prompt_tokens_min": 583,
+      "prompt_tokens_max": 587,
+      "ttft_ms": 2178.2,
+      "tpot_ms": 59.08,
+      "requests_ok": 16,
+      "requests_total": 16,
+      "depth": 0,
+      "concurrency": 16,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 313.29,
+      "decode_toks_per_s_per_req": 15.11,
+      "prefill_toks_per_s": 285.62,
+      "prompt_tokens": 584.59,
+      "prompt_tokens_min": 582,
+      "prompt_tokens_max": 587,
+      "ttft_ms": 4052.24,
+      "tpot_ms": 69.72,
+      "requests_ok": 32,
+      "requests_total": 32,
+      "depth": 0,
+      "concurrency": 32,
+      "pp": 512,
+      "tg": 128
+    }
+  ],
+  "failed_points": 0,
+  "skipped_points": 0,
+  "max_context": null,
+  "meta": {
+    "recipe": "MiniCPM5-15B-A2.5B",
+    "model": "/models/MiniCPM5-15B-A2.5B/MiniCPM5-15B-A2.5B-BF16.gguf",
+    "runtime": "llamacpp",
+    "container": "llamacpp",
+    "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=6,7 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/MiniCPM5-15B-A2.5B/MiniCPM5-15B-A2.5B-BF16.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0",
+    "config_source": "matrix",
+    "spec_files": {
+      "matrix": "matrices/catalog.yaml#matrices.minicpm5-15b-a2.5b-bf16-llamacpp-r9700-2gpu",
+      "model": "models/catalog.yaml#models.minicpm5-15b-a2.5b-bf16-llamacpp",
+      "launch": "launches/catalog.yaml#launches.r9700-llamacpp-hip-2gpu-2611",
+      "device": "devices/r9700.yaml",
+      "benchmark": "benchmarking/halo-arena-v1.yaml",
+      "legacy_recipe": null
+    },
+    "device": {
+      "spec_version": "1",
+      "id": "r9700",
+      "result_key": "r9700",
+      "image_device": "r9700",
+      "label": "Radeon AI PRO R9700",
+      "gpu": "Radeon AI PRO R9700",
+      "arch": "gfx1201",
+      "arch_aliases": [
+        "gfx1200"
+      ],
+      "runner_labels": [
+        "self-hosted",
+        "gfx1201"
+      ],
+      "topology": {
+        "kind": "single-node",
+        "default_gpu_count": 1,
+        "runner_capacity": 8
+      }
+    },
+    "model_spec": {
+      "path": "/models/MiniCPM5-15B-A2.5B/MiniCPM5-15B-A2.5B-BF16.gguf",
+      "source": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+      "quantization": "BF16",
+      "id": "minicpm5-15b-a2.5b-bf16-llamacpp",
+      "name": "MiniCPM5-15B-A2.5B",
+      "description": "llama.cpp HIP (59b7165) serving MiniCPM5-15B-A2.5B BF16 across two Radeon AI PRO R9700 GPUs"
+    },
+    "launch_spec": {
+      "runtime": "llamacpp",
+      "backend": "ROCm/HIP",
+      "container": "llamacpp",
+      "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "topology": {
+        "node_count": 1,
+        "gpu_count": 2,
+        "tensor_parallel_size": 1
+      },
+      "defaults": {
+        "port": 8000,
+        "host": "0.0.0.0",
+        "nseq": 32,
+        "ctx": 32768
+      },
+      "env": {
+        "HIP_VISIBLE_DEVICES": "0,1",
+        "ROCR_VISIBLE_DEVICES": "6,7",
+        "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+      },
+      "mods": [],
+      "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=6,7 LD_LIBRARY_PATH=/app:/opt/rocm/lib llama-server -m /models/MiniCPM5-15B-A2.5B/MiniCPM5-15B-A2.5B-BF16.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0",
+      "id": "r9700-llamacpp-hip-2gpu-2611",
+      "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "config_source": "matrix",
+      "spec_files": {
+        "matrix": "matrices/catalog.yaml#matrices.minicpm5-15b-a2.5b-bf16-llamacpp-r9700-2gpu",
+        "model": "models/catalog.yaml#models.minicpm5-15b-a2.5b-bf16-llamacpp",
+        "launch": "launches/catalog.yaml#launches.r9700-llamacpp-hip-2gpu-2611",
+        "device": "devices/r9700.yaml",
+        "benchmark": "benchmarking/halo-arena-v1.yaml",
+        "legacy_recipe": null
+      },
+      "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+    },
+    "benchmark_spec": {
+      "framework": "llama-benchy",
+      "metadata": {
+        "name": "halo-arena-v1",
+        "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+        "version": "1"
+      },
+      "args": {
+        "depth": [
+          0
+        ],
+        "pp": [
+          512
+        ],
+        "tg": [
+          128
+        ],
+        "concurrency": [
+          1,
+          4,
+          16,
+          32
+        ],
+        "prefix_caching": true,
+        "warmup": 1,
+        "runs": 3
+      },
+      "id": "halo-arena-v1",
+      "file": "benchmarking/halo-arena-v1.yaml"
+    },
+    "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+  },
+  "generated_at": "2026-12-09T02:45:43Z"
+}
