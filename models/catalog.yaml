@@ -66,8 +66,24 @@ models:
   # resolves); the UD-Q4_K_M and Q8_0 files are byte-identical at 85a5118 (same LFS SHA-256).
   qwen4-35b-a3b-ud-q4-k-m-llamacpp: {path: /models/Qwen4-35B-A3B/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf, source: unsloth/Qwen4-35B-A3B-GGUF, revision: 85a51187d937d87d799be9a10fa30732ee31432c, quantization: UD-Q4_K_M}
   qwen4-35b-a3b-q8-0-llamacpp: {path: /models/Qwen4-35B-A3B/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf, source: unsloth/Qwen4-35B-A3B-GGUF, revision: 85a51187d937d87d799be9a10fa30732ee31432c, quantization: Q8_0}
+  # UD-Q4_K_XL: the size Strata recommends for Qwen4-35B-A3B (0.2.26 and later) and downloads from
+  # this same commit; llama.cpp runs the same two files for the comparison rows.
+  qwen4-35b-a3b-ud-q4-k-xl:
+    path: /models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+    source: unsloth/Qwen4-35B-A3B-GGUF
+    revision: 85a51187d937d87d799be9a10fa30732ee31432c
+    served_name: strata-bench
+    quantization: "UD-Q4_K_XL"
+    strata: {family: qwen4-35b-a3b, model: UD-Q4_K_XL, path: /models/Qwen4-35B-A3B/UD-Q4_K_XL}
   # Radiance's own container (rotated int8 + the RadixArk DFlash2 drafter), 54.19 GiB; the build
   # Radiance's README links for Qwen4-35B-A3B and the one users ran on R9700 (r/ROCm, 12-05).
+  # Qwen's own block-FP8 release served by vLLM (same files as qwen4-35b-a3b-fp8-sglang).
+  qwen4-35b-a3b-fp8-vllm:
+    path: /models/Qwen4-35B-A3B-FP8
+    source: Qwen/Qwen4-35B-A3B-FP8
+    revision: 4d35041fcd017a5608bd83bb65388757919d029c
+    served_name: qwen4
+    quantization: FP8
   # Qwen's own block-FP8 release (the repo also ships tokenizer-compat/, a plain fast tokenizer the
   # RDNA4 SGLang build loads instead of the remote-code one).
   qwen4-35b-a3b-fp8-sglang:

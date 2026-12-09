@@ -44,6 +44,68 @@ launches:
     command: >-
       sh -c 'mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 1, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: i8, ngram-placement: disk, num-speculative-tokens: {spec}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'
 
+  # Radiance 2.7.0 on RDNA3 / RDNA3.5 (12-09): Qwen4-35B-A3B on Radeon PRO W7900 (gfx1100) and Strix
+  # Halo (gfx1151). 2.6.0 did not start Qwen4 on the W7900 (12-07: no loaded kernel plugin declares
+  # op 'hc_write_read'). Settings as the R9700 launches of the same card count.
+  # The image is Docker Hub's stilldeadcode/radiance:2.7.0 (same digest), copied to GHCR by
+  # push-image.yml because the W7900 node cannot reach Docker Hub.
+  w7900-radiance-2gpu:
+    runtime: radiance
+    backend: ROCm/HIP (Radiance engine)
+    container: radiance
+    shell: /bin/sh
+    image:
+      ref: ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 2, tensor_parallel_size: 2}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768, spec: "0"}
+    env:
+      HIP_VISIBLE_DEVICES: "0,1"
+      ROCR_VISIBLE_DEVICES: "0,1"
+    client: {api: completions, ready_timeout_s: 5400}
+    docker_args: ["--init", "--ulimit", "memlock=-1:-1", "--security-opt", "seccomp=unconfined"]
+    mods: []
+    command: >-
+      sh -c 'mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 2, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: i8, num-speculative-tokens: {spec}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'
+
+  w7900-radiance-1gpu:
+    runtime: radiance
+    backend: ROCm/HIP (Radiance engine)
+    container: radiance
+    shell: /bin/sh
+    image:
+      ref: ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768, spec: "0"}
+    env:
+      HIP_VISIBLE_DEVICES: "0"
+      ROCR_VISIBLE_DEVICES: "0"
+    client: {api: completions, ready_timeout_s: 5400}
+    docker_args: ["--init", "--ulimit", "memlock=-1:-1", "--security-opt", "seccomp=unconfined"]
+    mods: []
+    command: >-
+      sh -c 'mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 1, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: i8, ngram-placement: disk, num-speculative-tokens: {spec}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'
+
+  halo-radiance-1gpu:
+    runtime: radiance
+    backend: ROCm/HIP (Radiance engine)
+    container: radiance
+    shell: /bin/sh
+    image:
+      ref: ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768, spec: "0"}
+    env:
+      HIP_VISIBLE_DEVICES: "0"
+      ROCR_VISIBLE_DEVICES: "0"
+    client: {api: completions, ready_timeout_s: 5400}
+    docker_args: ["--init", "--ulimit", "memlock=-1:-1", "--security-opt", "seccomp=unconfined"]
+    mods: []
+    command: >-
+      sh -c 'mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 1, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: i8, ngram-placement: disk, num-speculative-tokens: {spec}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'
+
   # Four R9700s (tp 4), the setup of a reader's server (r/LocalLLaMA, 12-06): n-gram table pinned
   # in host memory, int8 KV. draft-window fixed drafts num-speculative-tokens every step, adaptive
   # makes that the ceiling. Otherwise as r9700-radiance-2gpu.
@@ -166,6 +228,73 @@ launches:
     mods: []
     command: >-
       llama-server -m {model.path} -ngl 999 -fa off --no-mmap --host {host} --port {port} -c {ctx} -np {nseq}
+
+  # vLLM for Qwen4-35B-A3B (12-09). Qwen4 support was merged into vLLM on 12-04 (#71659), after every
+  # InferStation vLLM image; the day-0 image vllm/vllm-openai-rocm:qwen4 had no gfx1151 kernels
+  # (12-04, Strix Halo: "device kernel image is invalid"). These launches use upstream's ROCm 10.1
+  # nightly of 12-09 (vLLM 0.35.0rc1.dev597+g2ef14f90f, PyTorch 2.14.0+rocm10.1.0; PYTORCH_ROCM_ARCH
+  # lists gfx1100 and gfx1151). AITER is built for gfx942 / gfx950 only, so it is off.
+  vllm-rocm-nightly-qwen4:
+    runtime: vllm
+    backend: ROCm/HIP (vLLM nightly, ROCm 10.1)
+    container: vllm
+    image:
+      ref: docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      VLLM_ROCM_USE_AITER: "0"
+      HIP_VISIBLE_DEVICES: "0"
+    client: {ready_timeout_s: 3600}
+    mods: []
+    command: >-
+      vllm serve {model.path} --served-model-name {model.served_name}
+      --host {host} --port {port} --trust-remote-code
+      --max-model-len {ctx} --max-num-seqs {nseq} --gpu-memory-utilization 0.80
+
+  w7900-vllm-rocm-nightly-qwen4-tp1:
+    runtime: vllm
+    backend: ROCm/HIP (vLLM nightly, ROCm 10.1)
+    container: vllm
+    image:
+      ref: docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      VLLM_ROCM_USE_AITER: "0"
+      HIP_VISIBLE_DEVICES: "0"
+      ROCR_VISIBLE_DEVICES: "0"
+    client: {ready_timeout_s: 3600}
+    mods: []
+    command: >-
+      vllm serve {model.path} --served-model-name {model.served_name}
+      --host {host} --port {port} --trust-remote-code
+      --max-model-len {ctx} --max-num-seqs {nseq} --gpu-memory-utilization 0.90
+
+  w7900-vllm-rocm-nightly-qwen4-tp2:
+    runtime: vllm
+    backend: ROCm/HIP (vLLM nightly, ROCm 10.1)
+    container: vllm
+    image:
+      ref: docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 2, tensor_parallel_size: 2}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      VLLM_ROCM_USE_AITER: "0"
+      HIP_VISIBLE_DEVICES: "0,1"
+      ROCR_VISIBLE_DEVICES: "0,1"
+      NCCL_PROTO: "Simple"
+      NCCL_P2P_DISABLE: "1"
+    client: {ready_timeout_s: 3600}
+    mods: []
+    command: >-
+      vllm serve {model.path} --served-model-name {model.served_name}
+      --host {host} --port {port} --trust-remote-code
+      --max-model-len {ctx} --max-num-seqs {nseq} --gpu-memory-utilization 0.90
+      --tensor-parallel-size 2
 
   vllm-bf16-triton:
     runtime: vllm
@@ -719,6 +848,34 @@ launches:
         halo: {ref: "ghcr.io/niko1221/strata:0.2.22-rocm-gfx1151@sha256:3401ea9ea802cf62fa4b4cfc42fecd12972faa816bd781d4ac300303cacc6429"}
         r9700: {ref: "ghcr.io/niko1221/strata:0.2.22-rocm-gfx120x@sha256:091093e311d7fceb39fe93df3a7db3741b2d2cc6999d71a685441280437be18b"}
         w7900: {ref: "ghcr.io/niko1221/strata:0.2.22-rocm-gfx110x@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec"}
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    # PARALLEL is left to Strata ("fitted to the card"); a fixed 8 slots did not fit a 32 GB R9700.
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 4, ctx: 32768, tune: quick}
+    env: {}
+    client: {api: chat, api_key: radeonrun-local-bench, ready_timeout_s: 7200}
+    # As in Strata's docs/DOCKER.md: pinned host memory for the experts kept in RAM.
+    # STRATA_ENGINE_READY_S: a first start on a fresh /data volume tunes hipBLASLt while loading;
+    # on Strix Halo the large Qwen3.8 packs overran Strata's 900 s default (12-03, UD-Q2_K_XL).
+    docker_args: ["--ulimit", "memlock=-1:-1", "--shm-size", "2g"]
+    mods: []
+    command: >-
+      env MODEL_PATH={model.strata.path} FAMILY={model.strata.family} MODEL={model.strata.model}
+      PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune}
+      STRATA_ENGINE_READY_S=3600
+      /opt/strata/entrypoint.sh run
+
+  # strata-docker on Strata 0.2.29, the first release line with Qwen4-35B-A3B (0.2.26; AMD engine
+  # 0.2.27). The 0.2.22 rows keep their image.
+  strata-docker-0229:
+    runtime: strata
+    backend: ROCm/HIP (Strata engine)
+    container: strata
+    image:
+      by_device:
+        halo: {ref: "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9"}
+        r9700: {ref: "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"}
+        w7900: {ref: "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e"}
       build: {enabled: false}
     topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
     # PARALLEL is left to Strata ("fitted to the card"); a fixed 8 slots did not fit a 32 GB R9700.
