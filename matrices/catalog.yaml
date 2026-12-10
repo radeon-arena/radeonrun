@@ -887,10 +887,14 @@ matrices:
   # llama.cpp's off / on pairs. Radiance drafts with the container's DFlash2 drafter
   # (num-speculative-tokens auto, the engine default): that loads on Strix Halo; on W7900 (one card
   # and two) 2.7.0 stops at load with "weight 'dflash.draft_head.weight' is wanted in two stored
-  # forms", so those two matrices have no result. Strata has one row per device: 0.2.29 has no
-  # drafter for Qwen4 to switch (DRAFTING=mtp and the default auto both log "Drafting: off (DFlash2
-  # is for Qwen3.8-Flash-Next only)" and start the engine exactly like DRAFTING=off, W7900 12-10),
-  # while the `--spec 2` suffix drafts are always on.
+  # forms", so those two matrices have no result.
+  # Strata's MTP drafter (DRAFTING=mtp) was on only where Strata fetched the model itself: Strix
+  # Halo, no MODEL_PATH, log "Drafting: MTP", engine started with `--mtp .../mtp-rt --spec 3`. With
+  # local files (MODEL_PATH, W7900) DRAFTING=mtp and the default auto both log "Drafting: off" and
+  # start the engine exactly like DRAFTING=off, so W7900 has the off row only; whether that comes
+  # from MODEL_PATH or from the RX 7000 engine package was not determined. With DRAFTING=off the
+  # engine still runs `--spec 2` suffix drafts. The Strix Halo Strata rows (12-09 and 12-10) were
+  # all measured with Strata's own download, not MODEL_PATH.
   qwen4-35b-a3b-iq4r-v4-radiance-chat512-halo:
     name: Qwen4-35B-A3B
     description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on Strix Halo (tp 1, n-gram table on disk), no speculative decoding, real prompts
@@ -910,6 +914,16 @@ matrices:
     description: Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on Strix Halo, DRAFTING=off (engine suffix drafts stay on), real prompts
     model: qwen4-35b-a3b-ud-q4-k-xl
     launch: {ref: strata-docker-0229, env: {DRAFTING: "off"}}
+    device: halo
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-ud-q4-k-xl-mtp-strata-chat512:
+    name: Qwen4-35B-A3B
+    description: Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on Strix Halo, MTP drafter on (DRAFTING=mtp, model fetched by Strata), real prompts
+    model: {ref: qwen4-35b-a3b-ud-q4-k-xl, quantization: UD-Q4_K_XL + MTP}
+    launch:
+      ref: strata-docker-0229
+      env: {DRAFTING: "mtp"}
+      command: env FAMILY={model.strata.family} MODEL={model.strata.model} PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run
     device: halo
     benchmark: halo-arena-chat512-v1
   qwen4-35b-a3b-iq4r-v4-radiance-chat512-w7900:
