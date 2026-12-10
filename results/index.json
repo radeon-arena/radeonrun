@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-10T05:50:42.869217+00:00",
+  "generated_at": "2026-12-10T06:46:00.450171+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "c1dd8ace26b7aac3ecb4d80ab3f85aae7ced2fd2",
-  "short_commit": "c1dd8ac",
+  "commit": "53f2968535e00b880d4629a86f7c7e48ab3b9a16",
+  "short_commit": "53f2968",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-dspark-llamacpp-chat512-halo.json",
@@ -526,6 +526,12 @@
       "qwen4-35b-a3b-ud-q4-k-m-llamacpp-r9700.json",
       "qwen4-35b-a3b-ud-q4-k-m-mtp-llamacpp-chat512-r9700-2gpu.json",
       "qwen4-35b-a3b-ud-q4-k-m-mtp-llamacpp-chat512-r9700.json",
+      "qwen4-35b-a3b-ud-q4-k-xl-chat512-strata-r9700.json",
+      "qwen4-35b-a3b-ud-q4-k-xl-mtp-chat512-strata-r9700.json",
+      "qwen4-35b-a3b-ud-q4-k-xl-strata-r9700.json",
+      "qwen4-35b-a3b-ultra-chat512-strata-r9700.json",
+      "qwen4-35b-a3b-ultra-mtp-chat512-strata-r9700.json",
+      "qwen4-35b-a3b-ultra-strata-r9700.json",
       "swift-1.5-qwen3.8-flash-next-iq2-xs-strata-r9700.json",
       "swift-1.5-qwen3.8-flash-next-iq3-s-strata-r9700.json",
       "swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-r9700.json"

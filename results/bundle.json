@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-10T05:50:42.869217+00:00",
+  "generated_at": "2026-12-10T06:46:00.450171+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "c1dd8ace26b7aac3ecb4d80ab3f85aae7ced2fd2",
-  "short_commit": "c1dd8ac",
+  "commit": "53f2968535e00b880d4629a86f7c7e48ab3b9a16",
+  "short_commit": "53f2968",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-dspark-llamacpp-chat512-halo.json",
@@ -526,6 +526,12 @@
       "qwen4-35b-a3b-ud-q4-k-m-llamacpp-r9700.json",
       "qwen4-35b-a3b-ud-q4-k-m-mtp-llamacpp-chat512-r9700-2gpu.json",
       "qwen4-35b-a3b-ud-q4-k-m-mtp-llamacpp-chat512-r9700.json",
+      "qwen4-35b-a3b-ud-q4-k-xl-chat512-strata-r9700.json",
+      "qwen4-35b-a3b-ud-q4-k-xl-mtp-chat512-strata-r9700.json",
+      "qwen4-35b-a3b-ud-q4-k-xl-strata-r9700.json",
+      "qwen4-35b-a3b-ultra-chat512-strata-r9700.json",
+      "qwen4-35b-a3b-ultra-mtp-chat512-strata-r9700.json",
+      "qwen4-35b-a3b-ultra-strata-r9700.json",
       "swift-1.5-qwen3.8-flash-next-iq2-xs-strata-r9700.json",
       "swift-1.5-qwen3.8-flash-next-iq3-s-strata-r9700.json",
       "swift-1.5-qwen3.8-flash-next-iq3-xxs-strata-r9700.json"
@@ -209743,6 +209749,2958 @@
               "depth": 0,
               "pp": null,
               "tg": 512,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/r9700/qwen4-35b-a3b-ud-q4-k-xl-chat512-strata-r9700.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-chat512-strata-r9700",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+          "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-chat512-strata-r9700",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker-0229",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-chat512-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700, DRAFTING=off (engine suffix drafts stay on), real prompts",
+          "metadata": {
+            "quantization": "UD-Q4_K_XL"
+          },
+          "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "model_revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "DRAFTING": "off"
+          },
+          "command": "env MODEL_PATH=/models/Qwen4-35B-A3B/UD-Q4_K_XL FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-chat512-v1",
+          "framework": "real-prompts",
+          "methodology": {
+            "version": 1,
+            "api": "chat",
+            "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+            "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+            "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+            "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 80.69,
+              "decode_toks_per_s_per_req": 81.24,
+              "ttft_ms": 103.04,
+              "tpot_ms": 12.21,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 25.381,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 376,
+                "accepted_tokens": 165,
+                "rate": 0.439
+              },
+              "decode_toks_per_s_runs": [
+                80.36,
+                80.69,
+                81.38
+              ],
+              "tasks": {
+                "code": {
+                  "decode_tps_median": 83.87,
+                  "tokens": 512
+                },
+                "prose": {
+                  "decode_tps_median": 78.61,
+                  "tokens": 512
+                },
+                "explain": {
+                  "decode_tps_median": 78.49,
+                  "tokens": 512
+                },
+                "sql": {
+                  "decode_tps_median": 91.09,
+                  "tokens": 512
+                }
+              },
+              "depth": 0,
+              "concurrency": 1,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 155.3,
+              "decode_toks_per_s_per_req": 40.88,
+              "ttft_ms": 667.36,
+              "tpot_ms": 24.44,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 13.187,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                155.1,
+                155.3,
+                156.4
+              ],
+              "depth": 0,
+              "concurrency": 4,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 154.5,
+              "decode_toks_per_s_per_req": 39.99,
+              "ttft_ms": 20800.44,
+              "tpot_ms": 24.88,
+              "prompt_tokens": 67.94,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 8192,
+              "wall_s": 53.022,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                154.76,
+                154.04,
+                154.5
+              ],
+              "depth": 0,
+              "concurrency": 16,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 154.15,
+              "decode_toks_per_s_per_req": 40.03,
+              "ttft_ms": 47260.02,
+              "tpot_ms": 24.99,
+              "prompt_tokens": 68.22,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 16384,
+              "wall_s": 106.285,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                154.21,
+                154.13,
+                154.15
+              ],
+              "depth": 0,
+              "concurrency": 32,
+              "tg": 512
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B/UD-Q4_K_XL FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=off STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-chat512-strata-r9700",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+              "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+              "source": "unsloth/Qwen4-35B-A3B-GGUF",
+              "revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c",
+              "served_name": "strata-bench",
+              "quantization": "UD-Q4_K_XL",
+              "strata": {
+                "family": "qwen4-35b-a3b",
+                "model": "UD-Q4_K_XL",
+                "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+              },
+              "id": "qwen4-35b-a3b-ud-q4-k-xl",
+              "name": "Qwen4-35B-A3B",
+              "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700, no speculative decoding, real prompts"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768,
+                "tune": "quick",
+                "drafting": "off"
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "6"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B/UD-Q4_K_XL FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=off STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+              "id": "strata-docker-0229",
+              "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-chat512-strata-r9700",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+                "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+            },
+            "benchmark_spec": {
+              "framework": "real-prompts",
+              "metadata": {
+                "name": "halo-arena-chat512-v1",
+                "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  512
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "warmup": 1,
+                "runs": 3,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "prompts": {
+                  "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+                  "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+                  "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+                  "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+                }
+              },
+              "id": "halo-arena-chat512-v1",
+              "file": "benchmarking/halo-arena-chat512-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+          },
+          "generated_at": "2026-12-09T04:36:26Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c",
+          "served_name": "strata-bench",
+          "quantization": "UD-Q4_K_XL",
+          "strata": {
+            "family": "qwen4-35b-a3b",
+            "model": "UD-Q4_K_XL",
+            "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+          },
+          "id": "qwen4-35b-a3b-ud-q4-k-xl",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700, no speculative decoding, real prompts"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick",
+            "drafting": "off"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "6"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B/UD-Q4_K_XL FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=off STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+          "id": "strata-docker-0229",
+          "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-chat512-strata-r9700",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+            "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+        },
+        "benchmark": {
+          "framework": "real-prompts",
+          "metadata": {
+            "name": "halo-arena-chat512-v1",
+            "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              512
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "warmup": 1,
+            "runs": 3,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "prompts": {
+              "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+              "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+              "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+              "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+            }
+          },
+          "id": "halo-arena-chat512-v1",
+          "file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "profile": "halo-arena-chat512-v1",
+          "profile_file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/r9700/qwen4-35b-a3b-ud-q4-k-xl-mtp-chat512-strata-r9700.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-mtp-chat512-strata-r9700",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+          "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-mtp-chat512-strata-r9700",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker-0229",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-chat512-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700, MTP drafter on (DRAFTING=mtp, model fetched by Strata), real prompts",
+          "metadata": {
+            "quantization": "UD-Q4_K_XL + MTP"
+          },
+          "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "model_revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "DRAFTING": "mtp"
+          },
+          "command": "env FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-chat512-v1",
+          "framework": "real-prompts",
+          "methodology": {
+            "version": 1,
+            "api": "chat",
+            "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+            "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+            "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+            "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 130.13,
+              "decode_toks_per_s_per_req": 140.09,
+              "ttft_ms": 103.01,
+              "tpot_ms": 7.5,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 15.738,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 1513,
+                "accepted_tokens": 1168,
+                "rate": 0.772
+              },
+              "decode_toks_per_s_runs": [
+                129.37,
+                130.3,
+                130.13
+              ],
+              "tasks": {
+                "code": {
+                  "decode_tps_median": 151.28,
+                  "tokens": 512
+                },
+                "prose": {
+                  "decode_tps_median": 109.85,
+                  "tokens": 512
+                },
+                "explain": {
+                  "decode_tps_median": 128.91,
+                  "tokens": 512
+                },
+                "sql": {
+                  "decode_tps_median": 154.39,
+                  "tokens": 512
+                }
+              },
+              "depth": 0,
+              "concurrency": 1,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 161.43,
+              "decode_toks_per_s_per_req": 41.94,
+              "ttft_ms": 489.86,
+              "tpot_ms": 23.81,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 12.687,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                157.39,
+                161.43,
+                161.48
+              ],
+              "depth": 0,
+              "concurrency": 4,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 159.38,
+              "decode_toks_per_s_per_req": 41.25,
+              "ttft_ms": 19989.92,
+              "tpot_ms": 24.21,
+              "prompt_tokens": 67.94,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 8192,
+              "wall_s": 51.399,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                160.29,
+                159.0,
+                159.38
+              ],
+              "depth": 0,
+              "concurrency": 16,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 159.69,
+              "decode_toks_per_s_per_req": 41.15,
+              "ttft_ms": 45391.47,
+              "tpot_ms": 24.25,
+              "prompt_tokens": 68.22,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 16384,
+              "wall_s": 102.599,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                158.46,
+                160.16,
+                159.69
+              ],
+              "depth": 0,
+              "concurrency": 32,
+              "tg": 512
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 DRAFTING=mtp env FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-mtp-chat512-strata-r9700",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+              "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+              "source": "unsloth/Qwen4-35B-A3B-GGUF",
+              "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+              "served_name": "strata-bench",
+              "quantization": "UD-Q4_K_XL + MTP",
+              "strata": {
+                "family": "qwen4-35b-a3b",
+                "model": "UD-Q4_K_XL",
+                "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+              },
+              "id": "qwen4-35b-a3b-ud-q4-k-xl",
+              "name": "Qwen4-35B-A3B",
+              "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700, MTP drafter on (DRAFTING=mtp, model fetched by Strata), real prompts"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768,
+                "tune": "quick"
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "6",
+                "DRAFTING": "mtp"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 DRAFTING=mtp env FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+              "id": "strata-docker-0229",
+              "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-mtp-chat512-strata-r9700",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+                "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+            },
+            "benchmark_spec": {
+              "framework": "real-prompts",
+              "metadata": {
+                "name": "halo-arena-chat512-v1",
+                "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  512
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "warmup": 1,
+                "runs": 3,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "prompts": {
+                  "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+                  "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+                  "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+                  "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+                }
+              },
+              "id": "halo-arena-chat512-v1",
+              "file": "benchmarking/halo-arena-chat512-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+          },
+          "generated_at": "2026-12-10T06:38:55Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+          "served_name": "strata-bench",
+          "quantization": "UD-Q4_K_XL + MTP",
+          "strata": {
+            "family": "qwen4-35b-a3b",
+            "model": "UD-Q4_K_XL",
+            "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+          },
+          "id": "qwen4-35b-a3b-ud-q4-k-xl",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700, MTP drafter on (DRAFTING=mtp, model fetched by Strata), real prompts"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "6",
+            "DRAFTING": "mtp"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 DRAFTING=mtp env FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+          "id": "strata-docker-0229",
+          "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-mtp-chat512-strata-r9700",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+            "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+        },
+        "benchmark": {
+          "framework": "real-prompts",
+          "metadata": {
+            "name": "halo-arena-chat512-v1",
+            "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              512
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "warmup": 1,
+            "runs": 3,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "prompts": {
+              "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+              "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+              "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+              "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+            }
+          },
+          "id": "halo-arena-chat512-v1",
+          "file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "profile": "halo-arena-chat512-v1",
+          "profile_file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/r9700/qwen4-35b-a3b-ud-q4-k-xl-strata-r9700.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-strata-r9700",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+          "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-strata-r9700",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker-0229",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700, MTP draft layer off (DRAFTING=off)",
+          "metadata": {
+            "quantization": "UD-Q4_K_XL"
+          },
+          "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "model_revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "DRAFTING": "off"
+          },
+          "command": "env MODEL_PATH=/models/Qwen4-35B-A3B/UD-Q4_K_XL FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize",
+            "api": "chat"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 71.07,
+              "decode_toks_per_s_per_req": 80.97,
+              "prefill_toks_per_s": 2332.89,
+              "prompt_tokens": 610,
+              "prompt_tokens_min": 610,
+              "prompt_tokens_max": 610,
+              "ttft_ms": 231.82,
+              "tpot_ms": 12.35,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 114.08,
+              "decode_toks_per_s_per_req": 36.18,
+              "prefill_toks_per_s": 926.87,
+              "prompt_tokens": 610.75,
+              "prompt_tokens_min": 609,
+              "prompt_tokens_max": 612,
+              "ttft_ms": 893.46,
+              "tpot_ms": 28.08,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 113.3,
+              "decode_toks_per_s_per_req": 32.72,
+              "prefill_toks_per_s": 300.69,
+              "prompt_tokens": 609.94,
+              "prompt_tokens_min": 606,
+              "prompt_tokens_max": 612,
+              "ttft_ms": 7668.47,
+              "tpot_ms": 30.84,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 112.33,
+              "decode_toks_per_s_per_req": 31.89,
+              "prefill_toks_per_s": 160.53,
+              "prompt_tokens": 609.53,
+              "prompt_tokens_min": 606,
+              "prompt_tokens_max": 612,
+              "ttft_ms": 16740.54,
+              "tpot_ms": 31.56,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B/UD-Q4_K_XL FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=off STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-strata-r9700",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+              "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+              "source": "unsloth/Qwen4-35B-A3B-GGUF",
+              "revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c",
+              "served_name": "strata-bench",
+              "quantization": "UD-Q4_K_XL",
+              "strata": {
+                "family": "qwen4-35b-a3b",
+                "model": "UD-Q4_K_XL",
+                "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+              },
+              "id": "qwen4-35b-a3b-ud-q4-k-xl",
+              "name": "Qwen4-35B-A3B",
+              "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700, no speculative decoding"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768,
+                "tune": "quick",
+                "drafting": "off"
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "6"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B/UD-Q4_K_XL FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=off STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+              "id": "strata-docker-0229",
+              "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-strata-r9700",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+                "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+          },
+          "generated_at": "2026-12-09T04:20:40Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c",
+          "served_name": "strata-bench",
+          "quantization": "UD-Q4_K_XL",
+          "strata": {
+            "family": "qwen4-35b-a3b",
+            "model": "UD-Q4_K_XL",
+            "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+          },
+          "id": "qwen4-35b-a3b-ud-q4-k-xl",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700, no speculative decoding"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick",
+            "drafting": "off"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "6"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B/UD-Q4_K_XL FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=off STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+          "id": "strata-docker-0229",
+          "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-strata-r9700",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+            "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/r9700/qwen4-35b-a3b-ultra-chat512-strata-r9700.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-chat512-strata-r9700",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+          "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-chat512-strata-r9700",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker-0229",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-chat512-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B Ultra (Strata's own build) on one Radeon AI PRO R9700, DRAFTING=off, real prompts",
+          "metadata": {
+            "quantization": "Strata Ultra"
+          },
+          "model": "/models/Qwen4-35B-A3B-Strata/Ultra",
+          "source": "strata-engine/Qwen4-35B-A3B-Strata",
+          "model_revision": "be0314cb8e869650794a139c336a62af475ec561",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "DRAFTING": "off"
+          },
+          "command": "env MODEL_PATH=/models/Qwen4-35B-A3B-Strata/Ultra FAMILY=qwen4-35b-a3b MODEL=Ultra PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-chat512-v1",
+          "framework": "real-prompts",
+          "methodology": {
+            "version": 1,
+            "api": "chat",
+            "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+            "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+            "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+            "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 82.1,
+              "decode_toks_per_s_per_req": 83.7,
+              "ttft_ms": 123.37,
+              "tpot_ms": 11.96,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 24.945,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                81.81,
+                82.1,
+                82.13
+              ],
+              "tasks": {
+                "code": {
+                  "decode_tps_median": 83.9,
+                  "tokens": 512
+                },
+                "prose": {
+                  "decode_tps_median": 83.14,
+                  "tokens": 512
+                },
+                "explain": {
+                  "decode_tps_median": 83.53,
+                  "tokens": 512
+                },
+                "sql": {
+                  "decode_tps_median": 83.87,
+                  "tokens": 512
+                }
+              },
+              "depth": 0,
+              "concurrency": 1,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 81.9,
+              "decode_toks_per_s_per_req": 83.45,
+              "ttft_ms": 9500.88,
+              "tpot_ms": 11.99,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 25.007,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                82.12,
+                81.85,
+                81.9
+              ],
+              "depth": 0,
+              "concurrency": 4,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 81.89,
+              "decode_toks_per_s_per_req": 83.43,
+              "ttft_ms": 47056.33,
+              "tpot_ms": 12.0,
+              "prompt_tokens": 67.94,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 8192,
+              "wall_s": 100.04,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                81.9,
+                81.89,
+                81.87
+              ],
+              "depth": 0,
+              "concurrency": 16,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 81.89,
+              "decode_toks_per_s_per_req": 83.46,
+              "ttft_ms": 97067.94,
+              "tpot_ms": 12.0,
+              "prompt_tokens": 68.22,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 16384,
+              "wall_s": 200.079,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                81.85,
+                81.89,
+                81.89
+              ],
+              "depth": 0,
+              "concurrency": 32,
+              "tg": 512
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B-Strata/Ultra",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B-Strata/Ultra FAMILY=qwen4-35b-a3b MODEL=Ultra PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=off STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-chat512-strata-r9700",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+              "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B-Strata/Ultra",
+              "source": "strata-engine/Qwen4-35B-A3B-Strata",
+              "revision": "be0314cb8e869650794a139c336a62af475ec561",
+              "served_name": "strata-bench",
+              "quantization": "Strata Ultra",
+              "files": [
+                "Qwen4-35B-A3B-Ultra.strata",
+                "Qwen4-35B-A3B-PLE-Q4.gguf",
+                "Qwen4-35B-A3B-MTP.strata",
+                "tokenizer/chat_template.jinja",
+                "tokenizer/generation_config.json",
+                "tokenizer/tiktoken.model",
+                "tokenizer/tokenizer.json",
+                "tokenizer/tokenizer_config.json"
+              ],
+              "strata": {
+                "family": "qwen4-35b-a3b",
+                "model": "Ultra",
+                "path": "/models/Qwen4-35B-A3B-Strata/Ultra"
+              },
+              "id": "qwen4-35b-a3b-strata-ultra",
+              "name": "Qwen4-35B-A3B",
+              "description": "Strata 0.2.29 serving Qwen4-35B-A3B Ultra (Strata's own build) on one Radeon AI PRO R9700, no speculative decoding, real prompts"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768,
+                "tune": "quick",
+                "drafting": "off"
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "6"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B-Strata/Ultra FAMILY=qwen4-35b-a3b MODEL=Ultra PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=off STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+              "id": "strata-docker-0229",
+              "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-chat512-strata-r9700",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+                "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+            },
+            "benchmark_spec": {
+              "framework": "real-prompts",
+              "metadata": {
+                "name": "halo-arena-chat512-v1",
+                "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  512
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "warmup": 1,
+                "runs": 3,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "prompts": {
+                  "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+                  "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+                  "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+                  "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+                }
+              },
+              "id": "halo-arena-chat512-v1",
+              "file": "benchmarking/halo-arena-chat512-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+          },
+          "generated_at": "2026-12-09T05:22:09Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B-Strata/Ultra",
+          "source": "strata-engine/Qwen4-35B-A3B-Strata",
+          "revision": "be0314cb8e869650794a139c336a62af475ec561",
+          "served_name": "strata-bench",
+          "quantization": "Strata Ultra",
+          "files": [
+            "Qwen4-35B-A3B-Ultra.strata",
+            "Qwen4-35B-A3B-PLE-Q4.gguf",
+            "Qwen4-35B-A3B-MTP.strata",
+            "tokenizer/chat_template.jinja",
+            "tokenizer/generation_config.json",
+            "tokenizer/tiktoken.model",
+            "tokenizer/tokenizer.json",
+            "tokenizer/tokenizer_config.json"
+          ],
+          "strata": {
+            "family": "qwen4-35b-a3b",
+            "model": "Ultra",
+            "path": "/models/Qwen4-35B-A3B-Strata/Ultra"
+          },
+          "id": "qwen4-35b-a3b-strata-ultra",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B Ultra (Strata's own build) on one Radeon AI PRO R9700, no speculative decoding, real prompts"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick",
+            "drafting": "off"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "6"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B-Strata/Ultra FAMILY=qwen4-35b-a3b MODEL=Ultra PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=off STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+          "id": "strata-docker-0229",
+          "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-chat512-strata-r9700",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+            "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+        },
+        "benchmark": {
+          "framework": "real-prompts",
+          "metadata": {
+            "name": "halo-arena-chat512-v1",
+            "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              512
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "warmup": 1,
+            "runs": 3,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "prompts": {
+              "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+              "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+              "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+              "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+            }
+          },
+          "id": "halo-arena-chat512-v1",
+          "file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "profile": "halo-arena-chat512-v1",
+          "profile_file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/r9700/qwen4-35b-a3b-ultra-mtp-chat512-strata-r9700.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-mtp-chat512-strata-r9700",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+          "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-mtp-chat512-strata-r9700",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker-0229",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-chat512-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B Ultra (Strata's own build) on one Radeon AI PRO R9700, MTP draft layer on (DRAFTING=mtp), real prompts",
+          "metadata": {
+            "quantization": "Strata Ultra + MTP"
+          },
+          "model": "/models/Qwen4-35B-A3B-Strata/Ultra",
+          "source": "strata-engine/Qwen4-35B-A3B-Strata",
+          "model_revision": "be0314cb8e869650794a139c336a62af475ec561",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "DRAFTING": "mtp"
+          },
+          "command": "env MODEL_PATH=/models/Qwen4-35B-A3B-Strata/Ultra FAMILY=qwen4-35b-a3b MODEL=Ultra PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-chat512-v1",
+          "framework": "real-prompts",
+          "methodology": {
+            "version": 1,
+            "api": "chat",
+            "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+            "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+            "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+            "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 122.03,
+              "decode_toks_per_s_per_req": 134.78,
+              "ttft_ms": 127.82,
+              "tpot_ms": 7.96,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 16.783,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 1606,
+                "accepted_tokens": 1136,
+                "rate": 0.707
+              },
+              "decode_toks_per_s_runs": [
+                124.08,
+                122.03,
+                121.76
+              ],
+              "tasks": {
+                "code": {
+                  "decode_tps_median": 148.57,
+                  "tokens": 512
+                },
+                "prose": {
+                  "decode_tps_median": 98.11,
+                  "tokens": 512
+                },
+                "explain": {
+                  "decode_tps_median": 125.55,
+                  "tokens": 512
+                },
+                "sql": {
+                  "decode_tps_median": 144.01,
+                  "tokens": 512
+                }
+              },
+              "depth": 0,
+              "concurrency": 1,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 123.3,
+              "decode_toks_per_s_per_req": 135.23,
+              "ttft_ms": 5935.58,
+              "tpot_ms": 7.87,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 16.609,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 1594,
+                "accepted_tokens": 1146,
+                "rate": 0.719
+              },
+              "decode_toks_per_s_runs": [
+                122.88,
+                123.3,
+                123.42
+              ],
+              "depth": 0,
+              "concurrency": 4,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 122.07,
+              "decode_toks_per_s_per_req": 132.61,
+              "ttft_ms": 32407.52,
+              "tpot_ms": 7.95,
+              "prompt_tokens": 67.94,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 8192,
+              "wall_s": 67.108,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 6399,
+                "accepted_tokens": 4572,
+                "rate": 0.714
+              },
+              "decode_toks_per_s_runs": [
+                121.45,
+                122.07,
+                123.12
+              ],
+              "depth": 0,
+              "concurrency": 16,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 122.86,
+              "decode_toks_per_s_per_req": 134.31,
+              "ttft_ms": 65252.69,
+              "tpot_ms": 7.9,
+              "prompt_tokens": 68.22,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 16384,
+              "wall_s": 133.358,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 12803,
+                "accepted_tokens": 9126,
+                "rate": 0.713
+              },
+              "decode_toks_per_s_runs": [
+                122.86,
+                122.87,
+                122.82
+              ],
+              "depth": 0,
+              "concurrency": 32,
+              "tg": 512
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B-Strata/Ultra",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B-Strata/Ultra FAMILY=qwen4-35b-a3b MODEL=Ultra PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=mtp STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-mtp-chat512-strata-r9700",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+              "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B-Strata/Ultra",
+              "source": "strata-engine/Qwen4-35B-A3B-Strata",
+              "revision": "be0314cb8e869650794a139c336a62af475ec561",
+              "served_name": "strata-bench",
+              "quantization": "Strata Ultra + MTP",
+              "files": [
+                "Qwen4-35B-A3B-Ultra.strata",
+                "Qwen4-35B-A3B-PLE-Q4.gguf",
+                "Qwen4-35B-A3B-MTP.strata",
+                "tokenizer/chat_template.jinja",
+                "tokenizer/generation_config.json",
+                "tokenizer/tiktoken.model",
+                "tokenizer/tokenizer.json",
+                "tokenizer/tokenizer_config.json"
+              ],
+              "strata": {
+                "family": "qwen4-35b-a3b",
+                "model": "Ultra",
+                "path": "/models/Qwen4-35B-A3B-Strata/Ultra"
+              },
+              "id": "qwen4-35b-a3b-strata-ultra",
+              "name": "Qwen4-35B-A3B",
+              "description": "Strata 0.2.29 serving Qwen4-35B-A3B Ultra (Strata's own build) on one Radeon AI PRO R9700, speculative decoding with the MTP draft layer, real prompts"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768,
+                "tune": "quick",
+                "drafting": "mtp"
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "6"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B-Strata/Ultra FAMILY=qwen4-35b-a3b MODEL=Ultra PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=mtp STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+              "id": "strata-docker-0229",
+              "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-mtp-chat512-strata-r9700",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+                "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+            },
+            "benchmark_spec": {
+              "framework": "real-prompts",
+              "metadata": {
+                "name": "halo-arena-chat512-v1",
+                "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  512
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "warmup": 1,
+                "runs": 3,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "prompts": {
+                  "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+                  "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+                  "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+                  "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+                }
+              },
+              "id": "halo-arena-chat512-v1",
+              "file": "benchmarking/halo-arena-chat512-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+          },
+          "generated_at": "2026-12-09T05:37:40Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B-Strata/Ultra",
+          "source": "strata-engine/Qwen4-35B-A3B-Strata",
+          "revision": "be0314cb8e869650794a139c336a62af475ec561",
+          "served_name": "strata-bench",
+          "quantization": "Strata Ultra + MTP",
+          "files": [
+            "Qwen4-35B-A3B-Ultra.strata",
+            "Qwen4-35B-A3B-PLE-Q4.gguf",
+            "Qwen4-35B-A3B-MTP.strata",
+            "tokenizer/chat_template.jinja",
+            "tokenizer/generation_config.json",
+            "tokenizer/tiktoken.model",
+            "tokenizer/tokenizer.json",
+            "tokenizer/tokenizer_config.json"
+          ],
+          "strata": {
+            "family": "qwen4-35b-a3b",
+            "model": "Ultra",
+            "path": "/models/Qwen4-35B-A3B-Strata/Ultra"
+          },
+          "id": "qwen4-35b-a3b-strata-ultra",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B Ultra (Strata's own build) on one Radeon AI PRO R9700, speculative decoding with the MTP draft layer, real prompts"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick",
+            "drafting": "mtp"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "6"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B-Strata/Ultra FAMILY=qwen4-35b-a3b MODEL=Ultra PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=mtp STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+          "id": "strata-docker-0229",
+          "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-mtp-chat512-strata-r9700",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+            "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+        },
+        "benchmark": {
+          "framework": "real-prompts",
+          "metadata": {
+            "name": "halo-arena-chat512-v1",
+            "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              512
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "warmup": 1,
+            "runs": 3,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "prompts": {
+              "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+              "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+              "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+              "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+            }
+          },
+          "id": "halo-arena-chat512-v1",
+          "file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "profile": "halo-arena-chat512-v1",
+          "profile_file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/r9700/qwen4-35b-a3b-ultra-strata-r9700.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-strata-r9700",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+          "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+          "device": "devices/r9700.yaml",
+          "benchmark": "benchmarking/halo-arena-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-strata-r9700",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker-0229",
+        "device_file": "devices/r9700.yaml",
+        "benchmark_file": "benchmarking/halo-arena-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B Ultra (Strata's own build) on one Radeon AI PRO R9700, MTP draft layer off (DRAFTING=off)",
+          "metadata": {
+            "quantization": "Strata Ultra"
+          },
+          "model": "/models/Qwen4-35B-A3B-Strata/Ultra",
+          "source": "strata-engine/Qwen4-35B-A3B-Strata",
+          "model_revision": "be0314cb8e869650794a139c336a62af475ec561",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "DRAFTING": "off"
+          },
+          "command": "env MODEL_PATH=/models/Qwen4-35B-A3B-Strata/Ultra FAMILY=qwen4-35b-a3b MODEL=Ultra PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-v1",
+          "framework": "llama-benchy",
+          "methodology": {
+            "version": 2,
+            "prompt_policy": "server-tokenized-distinct-prefix",
+            "timing_window": "completion-requests-only",
+            "prompt_tokens_source": "server-usage-or-preflight-tokenize",
+            "api": "chat"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 73.61,
+              "decode_toks_per_s_per_req": 82.77,
+              "prefill_toks_per_s": 2675.07,
+              "prompt_tokens": 609,
+              "prompt_tokens_min": 609,
+              "prompt_tokens_max": 609,
+              "ttft_ms": 203.48,
+              "tpot_ms": 12.08,
+              "requests_ok": 1,
+              "requests_total": 1,
+              "depth": 0,
+              "concurrency": 1,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 73.37,
+              "decode_toks_per_s_per_req": 82.63,
+              "prefill_toks_per_s": 741.79,
+              "prompt_tokens": 610.75,
+              "prompt_tokens_min": 609,
+              "prompt_tokens_max": 612,
+              "ttft_ms": 2831.29,
+              "tpot_ms": 12.1,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "depth": 0,
+              "concurrency": 4,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 73.42,
+              "decode_toks_per_s_per_req": 82.79,
+              "prefill_toks_per_s": 166.92,
+              "prompt_tokens": 610.25,
+              "prompt_tokens_min": 609,
+              "prompt_tokens_max": 612,
+              "ttft_ms": 13320.17,
+              "tpot_ms": 12.08,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "depth": 0,
+              "concurrency": 16,
+              "pp": 512,
+              "tg": 128
+            },
+            {
+              "decode_toks_per_s": 73.33,
+              "decode_toks_per_s_per_req": 82.37,
+              "prefill_toks_per_s": 118.73,
+              "prompt_tokens": 610.09,
+              "prompt_tokens_min": 608,
+              "prompt_tokens_max": 612,
+              "ttft_ms": 27220.38,
+              "tpot_ms": 12.14,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "depth": 0,
+              "concurrency": 32,
+              "pp": 512,
+              "tg": 128
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B-Strata/Ultra",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B-Strata/Ultra FAMILY=qwen4-35b-a3b MODEL=Ultra PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=off STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-strata-r9700",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+              "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+              "device": "devices/r9700.yaml",
+              "benchmark": "benchmarking/halo-arena-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "r9700",
+              "result_key": "r9700",
+              "image_device": "r9700",
+              "label": "Radeon AI PRO R9700",
+              "gpu": "Radeon AI PRO R9700",
+              "arch": "gfx1201",
+              "arch_aliases": [
+                "gfx1200"
+              ],
+              "runner_labels": [
+                "self-hosted",
+                "gfx1201"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 8
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B-Strata/Ultra",
+              "source": "strata-engine/Qwen4-35B-A3B-Strata",
+              "revision": "be0314cb8e869650794a139c336a62af475ec561",
+              "served_name": "strata-bench",
+              "quantization": "Strata Ultra",
+              "files": [
+                "Qwen4-35B-A3B-Ultra.strata",
+                "Qwen4-35B-A3B-PLE-Q4.gguf",
+                "Qwen4-35B-A3B-MTP.strata",
+                "tokenizer/chat_template.jinja",
+                "tokenizer/generation_config.json",
+                "tokenizer/tiktoken.model",
+                "tokenizer/tokenizer.json",
+                "tokenizer/tokenizer_config.json"
+              ],
+              "strata": {
+                "family": "qwen4-35b-a3b",
+                "model": "Ultra",
+                "path": "/models/Qwen4-35B-A3B-Strata/Ultra"
+              },
+              "id": "qwen4-35b-a3b-strata-ultra",
+              "name": "Qwen4-35B-A3B",
+              "description": "Strata 0.2.29 serving Qwen4-35B-A3B Ultra (Strata's own build) on one Radeon AI PRO R9700, no speculative decoding"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768,
+                "tune": "quick",
+                "drafting": "off"
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "6"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B-Strata/Ultra FAMILY=qwen4-35b-a3b MODEL=Ultra PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=off STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+              "id": "strata-docker-0229",
+              "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-strata-r9700",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+                "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+                "device": "devices/r9700.yaml",
+                "benchmark": "benchmarking/halo-arena-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+              "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+            },
+            "benchmark_spec": {
+              "framework": "llama-benchy",
+              "metadata": {
+                "name": "halo-arena-v1",
+                "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  128
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "prefix_caching": true,
+                "warmup": 1,
+                "runs": 3
+              },
+              "id": "halo-arena-v1",
+              "file": "benchmarking/halo-arena-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+            "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+          },
+          "generated_at": "2026-12-09T05:00:50Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "r9700",
+          "result_key": "r9700",
+          "image_device": "r9700",
+          "label": "Radeon AI PRO R9700",
+          "gpu": "Radeon AI PRO R9700",
+          "arch": "gfx1201",
+          "arch_aliases": [
+            "gfx1200"
+          ],
+          "runner_labels": [
+            "self-hosted",
+            "gfx1201"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 8
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B-Strata/Ultra",
+          "source": "strata-engine/Qwen4-35B-A3B-Strata",
+          "revision": "be0314cb8e869650794a139c336a62af475ec561",
+          "served_name": "strata-bench",
+          "quantization": "Strata Ultra",
+          "files": [
+            "Qwen4-35B-A3B-Ultra.strata",
+            "Qwen4-35B-A3B-PLE-Q4.gguf",
+            "Qwen4-35B-A3B-MTP.strata",
+            "tokenizer/chat_template.jinja",
+            "tokenizer/generation_config.json",
+            "tokenizer/tiktoken.model",
+            "tokenizer/tokenizer.json",
+            "tokenizer/tokenizer_config.json"
+          ],
+          "strata": {
+            "family": "qwen4-35b-a3b",
+            "model": "Ultra",
+            "path": "/models/Qwen4-35B-A3B-Strata/Ultra"
+          },
+          "id": "qwen4-35b-a3b-strata-ultra",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B Ultra (Strata's own build) on one Radeon AI PRO R9700, no speculative decoding"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick",
+            "drafting": "off"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "6"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=6 env MODEL_PATH=/models/Qwen4-35B-A3B-Strata/Ultra FAMILY=qwen4-35b-a3b MODEL=Ultra PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick DRAFTING=off STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+          "id": "strata-docker-0229",
+          "image_tag": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ultra-strata-r9700",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-strata-ultra",
+            "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+            "device": "devices/r9700.yaml",
+            "benchmark": "benchmarking/halo-arena-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_resolved": "ghcr.io/niko1221/strata@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_digest": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151",
+          "image_id": "sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+        },
+        "benchmark": {
+          "framework": "llama-benchy",
+          "metadata": {
+            "name": "halo-arena-v1",
+            "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              128
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "prefix_caching": true,
+            "warmup": 1,
+            "runs": 3
+          },
+          "id": "halo-arena-v1",
+          "file": "benchmarking/halo-arena-v1.yaml",
+          "profile": "halo-arena-v1",
+          "profile_file": "benchmarking/halo-arena-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": 512,
+              "tg": 128,
               "concurrency": 32
             }
           ],
