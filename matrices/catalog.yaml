@@ -926,6 +926,57 @@ matrices:
       command: env FAMILY={model.strata.family} MODEL={model.strata.model} PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run
     device: halo
     benchmark: halo-arena-chat512-v1
+  # Strata 0.2.29 on one R9700 (12-09, card 6 of the eight-card host): Unsloth UD-Q4_K_XL (files at
+  # unsloth/Qwen4-35B-A3B-GGUF 252c8a4) and Strata's own Ultra build, Strata's own choice of
+  # request slots (UD-Q4_K_XL: 4; Ultra: 1, so its total throughput does not grow with concurrency).
+  # VRAM held: UD-Q4_K_XL 26.2 GiB, Ultra with the MTP layer 31.0 GiB. With DRAFTING=mtp and
+  # MODEL_PATH set, UD-Q4_K_XL served with "Drafting: off" (twice, 12-09: setup builds no draft
+  # layer from files it did not download), so its MTP row lets Strata fetch the model, as on Halo.
+  qwen4-35b-a3b-ud-q4-k-xl-strata-r9700:
+    name: Qwen4-35B-A3B
+    description: "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700, MTP draft layer off (DRAFTING=off)"
+    model: qwen4-35b-a3b-ud-q4-k-xl
+    launch: {ref: strata-docker-0229, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0", DRAFTING: "off"}}
+    device: r9700
+    benchmark: halo-arena-v1
+  qwen4-35b-a3b-ud-q4-k-xl-chat512-strata-r9700:
+    name: Qwen4-35B-A3B
+    description: "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700, DRAFTING=off (engine suffix drafts stay on), real prompts"
+    model: qwen4-35b-a3b-ud-q4-k-xl
+    launch: {ref: strata-docker-0229, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0", DRAFTING: "off"}}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-ud-q4-k-xl-mtp-chat512-strata-r9700:
+    name: Qwen4-35B-A3B
+    description: "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon AI PRO R9700, MTP drafter on (DRAFTING=mtp, model fetched by Strata), real prompts"
+    model: {ref: qwen4-35b-a3b-ud-q4-k-xl, quantization: UD-Q4_K_XL + MTP}
+    launch:
+      ref: strata-docker-0229
+      env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0", DRAFTING: "mtp"}
+      command: env FAMILY={model.strata.family} MODEL={model.strata.model} PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-ultra-strata-r9700:
+    name: Qwen4-35B-A3B
+    description: "Strata 0.2.29 serving Qwen4-35B-A3B Ultra (Strata's own build) on one Radeon AI PRO R9700, MTP draft layer off (DRAFTING=off)"
+    model: qwen4-35b-a3b-strata-ultra
+    launch: {ref: strata-docker-0229, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0", DRAFTING: "off"}}
+    device: r9700
+    benchmark: halo-arena-v1
+  qwen4-35b-a3b-ultra-chat512-strata-r9700:
+    name: Qwen4-35B-A3B
+    description: "Strata 0.2.29 serving Qwen4-35B-A3B Ultra (Strata's own build) on one Radeon AI PRO R9700, DRAFTING=off, real prompts"
+    model: qwen4-35b-a3b-strata-ultra
+    launch: {ref: strata-docker-0229, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0", DRAFTING: "off"}}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-ultra-mtp-chat512-strata-r9700:
+    name: Qwen4-35B-A3B
+    description: "Strata 0.2.29 serving Qwen4-35B-A3B Ultra (Strata's own build) on one Radeon AI PRO R9700, MTP draft layer on (DRAFTING=mtp), real prompts"
+    model: {ref: qwen4-35b-a3b-strata-ultra, quantization: Strata Ultra + MTP}
+    launch: {ref: strata-docker-0229, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0", DRAFTING: "mtp"}}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
   qwen4-35b-a3b-iq4r-v4-radiance-chat512-w7900:
     name: Qwen4-35B-A3B
     description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on one Radeon PRO W7900 (tp 1, n-gram table on disk), no speculative decoding, real prompts

@@ -75,6 +75,16 @@ models:
     served_name: strata-bench
     quantization: "UD-Q4_K_XL"
     strata: {family: qwen4-35b-a3b, model: UD-Q4_K_XL, path: /models/Qwen4-35B-A3B/UD-Q4_K_XL}
+  # Strata's own "Ultra" build of Qwen4-35B-A3B (12-09), with the Q4 n-gram table, the MTP draft
+  # layer and the tokenizer files next to it.
+  qwen4-35b-a3b-strata-ultra:
+    path: /models/Qwen4-35B-A3B-Strata/Ultra
+    source: strata-engine/Qwen4-35B-A3B-Strata
+    revision: be0314cb8e869650794a139c336a62af475ec561
+    served_name: strata-bench
+    quantization: "Strata Ultra"
+    files: [Qwen4-35B-A3B-Ultra.strata, Qwen4-35B-A3B-PLE-Q4.gguf, Qwen4-35B-A3B-MTP.strata, tokenizer/chat_template.jinja, tokenizer/generation_config.json, tokenizer/tiktoken.model, tokenizer/tokenizer.json, tokenizer/tokenizer_config.json]
+    strata: {family: qwen4-35b-a3b, model: Ultra, path: /models/Qwen4-35B-A3B-Strata/Ultra}
   # Radiance's own container (rotated int8 + the RadixArk DFlash2 drafter), 54.19 GiB; the build
   # Radiance's README links for Qwen4-35B-A3B and the one users ran on R9700 (r/ROCm, 12-05).
   # Qwen's own block-FP8 release served by vLLM (same files as qwen4-35b-a3b-fp8-sglang).
