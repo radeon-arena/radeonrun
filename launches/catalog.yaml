@@ -168,6 +168,29 @@ launches:
       exec() { export ROCR_VISIBLE_DEVICES="$phys" HIP_VISIBLE_DEVICES=0,1 GPU_DEVICE_ORDINAL=0,1 CUDA_VISIBLE_DEVICES=0,1; builtin exec "$@"; };
       cd /opt/rdna4-inference && source scripts/launch.sh qwen4 --port {port} --context-length {ctx} --max-running {nseq}'
 
+  # Same build with the preset's QWEN4_SPEC=mtp: the in-checkpoint MTP head through NEXTN
+  # (3 steps, top-k 1, 4 draft tokens).
+  r9700-sglang-rdna4-qwen4-2gpu-mtp:
+    runtime: sglang
+    backend: ROCm/HIP (SGLang v1.0.0 + RDNA4 patches)
+    container: sglang
+    image:
+      ref: ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 2, tensor_parallel_size: 2}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      HIP_VISIBLE_DEVICES: "0,1"
+      ROCR_VISIBLE_DEVICES: "0,1"
+    client: {api: completions, ready_timeout_s: 5400}
+    mods: []
+    command: >-
+      bash -c 'phys="${ROCR_VISIBLE_DEVICES:-0,1}"; unset HIP_VISIBLE_DEVICES ROCR_VISIBLE_DEVICES;
+      export GPU_IDS=0,1 TP=2 QWEN4_SPEC=mtp SGLANG_SECURE_LAUNCH=0 MODEL={model.path}
+      EXTRA_ARGS="--served-model-name {model.served_name}";
+      exec() { export ROCR_VISIBLE_DEVICES="$phys" HIP_VISIBLE_DEVICES=0,1 GPU_DEVICE_ORDINAL=0,1 CUDA_VISIBLE_DEVICES=0,1; builtin exec "$@"; };
+      cd /opt/rdna4-inference && source scripts/launch.sh qwen4 --port {port} --context-length {ctx} --max-running {nseq}'
+
   r9700-radiance-2gpu-spec:
     runtime: radiance
     backend: ROCm/HIP (Radiance engine)
@@ -309,6 +332,158 @@ launches:
       --host {host} --port {port} --trust-remote-code
       --max-model-len {ctx} --max-num-seqs {nseq} --gpu-memory-utilization 0.90
       --tensor-parallel-size 2
+
+  # Qwen4 on the vLLM nightly, 12-10: two R9700s, and the MTP head the checkpoint ships
+  # (--speculative-config method mtp, 3 tokens, as in vLLM's Qwen4 recipe) on every device.
+  r9700-vllm-rocm-nightly-qwen4-tp2:
+    runtime: vllm
+    backend: ROCm/HIP (vLLM nightly, ROCm 10.1)
+    container: vllm
+    image:
+      ref: docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 2, tensor_parallel_size: 2}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      VLLM_ROCM_USE_AITER: "0"
+      HIP_VISIBLE_DEVICES: "0,1"
+      ROCR_VISIBLE_DEVICES: "0,1"
+      NCCL_PROTO: "Simple"
+      NCCL_P2P_DISABLE: "1"
+    client: {ready_timeout_s: 3600}
+    mods: []
+    command: >-
+      vllm serve {model.path} --served-model-name {model.served_name}
+      --host {host} --port {port} --trust-remote-code
+      --max-model-len {ctx} --max-num-seqs {nseq} --gpu-memory-utilization 0.90
+      --tensor-parallel-size 2
+
+  r9700-vllm-rocm-nightly-qwen4-tp2-mtp:
+    runtime: vllm
+    backend: ROCm/HIP (vLLM nightly, ROCm 10.1)
+    container: vllm
+    image:
+      ref: docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 2, tensor_parallel_size: 2}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      VLLM_ROCM_USE_AITER: "0"
+      HIP_VISIBLE_DEVICES: "0,1"
+      ROCR_VISIBLE_DEVICES: "0,1"
+      NCCL_PROTO: "Simple"
+      NCCL_P2P_DISABLE: "1"
+    client: {ready_timeout_s: 3600}
+    mods: []
+    command: >-
+      vllm serve {model.path} --served-model-name {model.served_name}
+      --host {host} --port {port} --trust-remote-code
+      --max-model-len {ctx} --max-num-seqs {nseq} --gpu-memory-utilization 0.90
+      --tensor-parallel-size 2 --speculative-config '{"method": "mtp", "num_speculative_tokens": 3}'
+
+  vllm-rocm-nightly-qwen4-mtp:
+    runtime: vllm
+    backend: ROCm/HIP (vLLM nightly, ROCm 10.1)
+    container: vllm
+    image:
+      ref: docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      VLLM_ROCM_USE_AITER: "0"
+      HIP_VISIBLE_DEVICES: "0"
+    client: {ready_timeout_s: 3600}
+    mods: []
+    command: >-
+      vllm serve {model.path} --served-model-name {model.served_name}
+      --host {host} --port {port} --trust-remote-code
+      --max-model-len {ctx} --max-num-seqs {nseq} --gpu-memory-utilization 0.80 --speculative-config '{"method": "mtp", "num_speculative_tokens": 3}'
+
+  w7900-vllm-rocm-nightly-qwen4-tp1-mtp:
+    runtime: vllm
+    backend: ROCm/HIP (vLLM nightly, ROCm 10.1)
+    container: vllm
+    image:
+      ref: docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      VLLM_ROCM_USE_AITER: "0"
+      HIP_VISIBLE_DEVICES: "0"
+      ROCR_VISIBLE_DEVICES: "0"
+    client: {ready_timeout_s: 3600}
+    mods: []
+    command: >-
+      vllm serve {model.path} --served-model-name {model.served_name}
+      --host {host} --port {port} --trust-remote-code
+      --max-model-len {ctx} --max-num-seqs {nseq} --gpu-memory-utilization 0.90 --speculative-config '{"method": "mtp", "num_speculative_tokens": 3}'
+
+  # One W7900 with the MTP head: at 0.90 only 0.42 GiB is left for the KV cache (1.32 GiB is needed
+  # for one 32768-token request), so the pair below runs at 0.98, drafting off and on.
+  w7900-vllm-rocm-nightly-qwen4-tp1-u98:
+    runtime: vllm
+    backend: ROCm/HIP (vLLM nightly, ROCm 10.1)
+    container: vllm
+    image:
+      ref: docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      VLLM_ROCM_USE_AITER: "0"
+      HIP_VISIBLE_DEVICES: "0"
+      ROCR_VISIBLE_DEVICES: "0"
+    client: {ready_timeout_s: 3600}
+    mods: []
+    command: >-
+      vllm serve {model.path} --served-model-name {model.served_name}
+      --host {host} --port {port} --trust-remote-code
+      --max-model-len {ctx} --max-num-seqs {nseq} --gpu-memory-utilization 0.98
+
+  w7900-vllm-rocm-nightly-qwen4-tp1-mtp-u98:
+    runtime: vllm
+    backend: ROCm/HIP (vLLM nightly, ROCm 10.1)
+    container: vllm
+    image:
+      ref: docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      VLLM_ROCM_USE_AITER: "0"
+      HIP_VISIBLE_DEVICES: "0"
+      ROCR_VISIBLE_DEVICES: "0"
+    client: {ready_timeout_s: 3600}
+    mods: []
+    command: >-
+      vllm serve {model.path} --served-model-name {model.served_name}
+      --host {host} --port {port} --trust-remote-code
+      --max-model-len {ctx} --max-num-seqs {nseq} --gpu-memory-utilization 0.98 --speculative-config '{"method": "mtp", "num_speculative_tokens": 3}'
+
+  w7900-vllm-rocm-nightly-qwen4-tp2-mtp:
+    runtime: vllm
+    backend: ROCm/HIP (vLLM nightly, ROCm 10.1)
+    container: vllm
+    image:
+      ref: docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 2, tensor_parallel_size: 2}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      VLLM_ROCM_USE_AITER: "0"
+      HIP_VISIBLE_DEVICES: "0,1"
+      ROCR_VISIBLE_DEVICES: "0,1"
+      NCCL_PROTO: "Simple"
+      NCCL_P2P_DISABLE: "1"
+    client: {ready_timeout_s: 3600}
+    mods: []
+    command: >-
+      vllm serve {model.path} --served-model-name {model.served_name}
+      --host {host} --port {port} --trust-remote-code
+      --max-model-len {ctx} --max-num-seqs {nseq} --gpu-memory-utilization 0.90
+      --tensor-parallel-size 2 --speculative-config '{"method": "mtp", "num_speculative_tokens": 3}'
 
   vllm-bf16-triton:
     runtime: vllm

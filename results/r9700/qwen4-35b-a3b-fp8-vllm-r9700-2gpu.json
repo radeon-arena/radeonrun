@@ -1,0 +1,207 @@
+{
+  "profile": "halo-arena-v1",
+  "framework": "llama-benchy",
+  "methodology": {
+    "version": 2,
+    "prompt_policy": "server-tokenized-distinct-prefix",
+    "timing_window": "completion-requests-only",
+    "prompt_tokens_source": "server-usage-or-preflight-tokenize"
+  },
+  "measurements": [
+    {
+      "decode_toks_per_s": 49.3,
+      "decode_toks_per_s_per_req": 51.77,
+      "prefill_toks_per_s": 4166.2,
+      "prompt_tokens": 512,
+      "prompt_tokens_min": 512,
+      "prompt_tokens_max": 512,
+      "ttft_ms": 142.21,
+      "tpot_ms": 19.32,
+      "requests_ok": 1,
+      "requests_total": 1,
+      "depth": 0,
+      "concurrency": 1,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 127.95,
+      "decode_toks_per_s_per_req": 34.68,
+      "prefill_toks_per_s": 2261.18,
+      "prompt_tokens": 512,
+      "prompt_tokens_min": 512,
+      "prompt_tokens_max": 512,
+      "ttft_ms": 322.93,
+      "tpot_ms": 28.86,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "depth": 0,
+      "concurrency": 4,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 376.36,
+      "decode_toks_per_s_per_req": 28.11,
+      "prefill_toks_per_s": 995.59,
+      "prompt_tokens": 512,
+      "prompt_tokens_min": 512,
+      "prompt_tokens_max": 512,
+      "ttft_ms": 837.23,
+      "tpot_ms": 35.76,
+      "requests_ok": 16,
+      "requests_total": 16,
+      "depth": 0,
+      "concurrency": 16,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 533.45,
+      "decode_toks_per_s_per_req": 20.33,
+      "prefill_toks_per_s": 813.57,
+      "prompt_tokens": 512,
+      "prompt_tokens_min": 512,
+      "prompt_tokens_max": 512,
+      "ttft_ms": 1229.29,
+      "tpot_ms": 49.55,
+      "requests_ok": 32,
+      "requests_total": 32,
+      "depth": 0,
+      "concurrency": 32,
+      "pp": 512,
+      "tg": 128
+    }
+  ],
+  "failed_points": 0,
+  "skipped_points": 0,
+  "max_context": null,
+  "meta": {
+    "recipe": "Qwen4-35B-A3B",
+    "model": "/models/Qwen4-35B-A3B-FP8",
+    "runtime": "vllm",
+    "container": "vllm",
+    "command": "env VLLM_ROCM_USE_AITER=0 HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=6,7 NCCL_PROTO=Simple NCCL_P2P_DISABLE=1 vllm serve /models/Qwen4-35B-A3B-FP8 --served-model-name qwen4 --host 0.0.0.0 --port 8000 --trust-remote-code --max-model-len 32768 --max-num-seqs 32 --gpu-memory-utilization 0.90 --tensor-parallel-size 2",
+    "config_source": "matrix",
+    "spec_files": {
+      "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-vllm-r9700-2gpu",
+      "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-vllm",
+      "launch": "launches/catalog.yaml#launches.r9700-vllm-rocm-nightly-qwen4-tp2",
+      "device": "devices/r9700.yaml",
+      "benchmark": "benchmarking/halo-arena-v1.yaml",
+      "legacy_recipe": null
+    },
+    "device": {
+      "spec_version": "1",
+      "id": "r9700",
+      "result_key": "r9700",
+      "image_device": "r9700",
+      "label": "Radeon AI PRO R9700",
+      "gpu": "Radeon AI PRO R9700",
+      "arch": "gfx1201",
+      "arch_aliases": [
+        "gfx1200"
+      ],
+      "runner_labels": [
+        "self-hosted",
+        "gfx1201"
+      ],
+      "topology": {
+        "kind": "single-node",
+        "default_gpu_count": 1,
+        "runner_capacity": 8
+      }
+    },
+    "model_spec": {
+      "path": "/models/Qwen4-35B-A3B-FP8",
+      "source": "Qwen/Qwen4-35B-A3B-FP8",
+      "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+      "served_name": "qwen4",
+      "quantization": "FP8",
+      "id": "qwen4-35b-a3b-fp8-vllm",
+      "name": "Qwen4-35B-A3B",
+      "description": "vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 across two Radeon AI PRO R9700 GPUs (tp 2), no speculative decoding"
+    },
+    "launch_spec": {
+      "runtime": "vllm",
+      "backend": "ROCm/HIP (vLLM nightly, ROCm 10.1)",
+      "container": "vllm",
+      "image": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+      "topology": {
+        "node_count": 1,
+        "gpu_count": 2,
+        "tensor_parallel_size": 2
+      },
+      "defaults": {
+        "port": 8000,
+        "host": "0.0.0.0",
+        "nseq": 32,
+        "ctx": 32768
+      },
+      "env": {
+        "VLLM_ROCM_USE_AITER": "0",
+        "HIP_VISIBLE_DEVICES": "0,1",
+        "ROCR_VISIBLE_DEVICES": "6,7",
+        "NCCL_PROTO": "Simple",
+        "NCCL_P2P_DISABLE": "1"
+      },
+      "client": {
+        "ready_timeout_s": 3600
+      },
+      "mods": [],
+      "command": "env VLLM_ROCM_USE_AITER=0 HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=6,7 NCCL_PROTO=Simple NCCL_P2P_DISABLE=1 vllm serve /models/Qwen4-35B-A3B-FP8 --served-model-name qwen4 --host 0.0.0.0 --port 8000 --trust-remote-code --max-model-len 32768 --max-num-seqs 32 --gpu-memory-utilization 0.90 --tensor-parallel-size 2",
+      "id": "r9700-vllm-rocm-nightly-qwen4-tp2",
+      "image_tag": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+      "config_source": "matrix",
+      "spec_files": {
+        "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-vllm-r9700-2gpu",
+        "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-vllm",
+        "launch": "launches/catalog.yaml#launches.r9700-vllm-rocm-nightly-qwen4-tp2",
+        "device": "devices/r9700.yaml",
+        "benchmark": "benchmarking/halo-arena-v1.yaml",
+        "legacy_recipe": null
+      },
+      "image_requested": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+      "image_resolved": "vllm/vllm-openai-rocm@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+      "image_digest": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+      "image_id": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26"
+    },
+    "benchmark_spec": {
+      "framework": "llama-benchy",
+      "metadata": {
+        "name": "halo-arena-v1",
+        "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+        "version": "1"
+      },
+      "args": {
+        "depth": [
+          0
+        ],
+        "pp": [
+          512
+        ],
+        "tg": [
+          128
+        ],
+        "concurrency": [
+          1,
+          4,
+          16,
+          32
+        ],
+        "prefix_caching": true,
+        "warmup": 1,
+        "runs": 3
+      },
+      "id": "halo-arena-v1",
+      "file": "benchmarking/halo-arena-v1.yaml"
+    },
+    "image": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+    "image_requested": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+    "image_tag": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+    "image_resolved": "vllm/vllm-openai-rocm@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+    "image_digest": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+    "image_id": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26"
+  },
+  "generated_at": "2026-12-10T09:52:04Z"
+}

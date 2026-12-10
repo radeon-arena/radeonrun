@@ -409,6 +409,21 @@ matrices:
     launch: {ref: r9700-sglang-rdna4-qwen4-2gpu}
     device: r9700
     benchmark: halo-arena-v1
+  qwen4-35b-a3b-fp8-sglang-rdna4-chat512-r9700-2gpu:
+    name: Qwen4-35B-A3B
+    description: SGLang v1.0.0 with RDNA4 patches (mattbucci 2x-R9700 build, 6e03d6b) serving Qwen4-35B-A3B FP8 across two Radeon AI PRO R9700 GPUs (tp 2), no speculative decoding, real prompts
+    model: qwen4-35b-a3b-fp8-sglang
+    launch: {ref: r9700-sglang-rdna4-qwen4-2gpu}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  # bench.py reads no acceptance counters from SGLang; its own log shows an accept rate of about 0.48.
+  qwen4-35b-a3b-fp8-mtp-sglang-rdna4-chat512-r9700-2gpu:
+    name: Qwen4-35B-A3B
+    description: SGLang v1.0.0 with RDNA4 patches (mattbucci 2x-R9700 build, 6e03d6b) serving Qwen4-35B-A3B FP8 across two Radeon AI PRO R9700 GPUs (tp 2), speculative decoding with the checkpoint's MTP head (NEXTN, 4 draft tokens), real prompts
+    model: {ref: "qwen4-35b-a3b-fp8-sglang", quantization: "FP8 + MTP"}
+    launch: {ref: r9700-sglang-rdna4-qwen4-2gpu-mtp}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
 
   # No leaderboard result: halo-arena-v1 repeats one sentence, so the drafter guesses almost
   # every token and the speedup is overstated. Real-prompt numbers: speculative/qwen4-35b-a3b-r9700/.
@@ -1092,6 +1107,89 @@ matrices:
     launch: {ref: w7900-vllm-rocm-nightly-qwen4-tp2}
     device: w7900
     benchmark: halo-arena-v1
+
+  # Qwen4-35B-A3B on vLLM, 12-10: two R9700s, and drafting off / on with real prompts on every device.
+  # qwen4-35b-a3b-fp8-mtp-vllm-chat512-w7900 has no result: on one W7900 at --gpu-memory-utilization 0.90 the
+  # MTP head leaves 0.42 GiB for the KV cache and the server stops at load; the -u98- pair runs at 0.98.
+  # The R9700 runs shared the host with other teams' jobs, and vLLM itself drove the host load above 130
+  # while loading and serving, so the usual 'host too busy' rejection was switched off for them.
+  qwen4-35b-a3b-fp8-vllm-r9700-2gpu:
+    name: Qwen4-35B-A3B
+    description: vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 across two Radeon AI PRO R9700 GPUs (tp 2), no speculative decoding
+    model: qwen4-35b-a3b-fp8-vllm
+    launch: {ref: r9700-vllm-rocm-nightly-qwen4-tp2}
+    device: r9700
+    benchmark: halo-arena-v1
+  qwen4-35b-a3b-fp8-vllm-chat512-r9700-2gpu:
+    name: Qwen4-35B-A3B
+    description: vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 across two Radeon AI PRO R9700 GPUs (tp 2), no speculative decoding, real prompts
+    model: qwen4-35b-a3b-fp8-vllm
+    launch: {ref: r9700-vllm-rocm-nightly-qwen4-tp2}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-fp8-mtp-vllm-chat512-r9700-2gpu:
+    name: Qwen4-35B-A3B
+    description: vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 across two Radeon AI PRO R9700 GPUs (tp 2), speculative decoding with the checkpoint's MTP head (3 tokens), real prompts
+    model: {ref: "qwen4-35b-a3b-fp8-vllm", quantization: "FP8 + MTP"}
+    launch: {ref: r9700-vllm-rocm-nightly-qwen4-tp2-mtp}
+    device: r9700
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-fp8-vllm-chat512-halo:
+    name: Qwen4-35B-A3B
+    description: vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 on Strix Halo, no speculative decoding, real prompts
+    model: qwen4-35b-a3b-fp8-vllm
+    launch: {ref: vllm-rocm-nightly-qwen4}
+    device: halo
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-fp8-mtp-vllm-chat512-halo:
+    name: Qwen4-35B-A3B
+    description: vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 on Strix Halo, speculative decoding with the checkpoint's MTP head (3 tokens), real prompts
+    model: {ref: "qwen4-35b-a3b-fp8-vllm", quantization: "FP8 + MTP"}
+    launch: {ref: vllm-rocm-nightly-qwen4-mtp}
+    device: halo
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-fp8-vllm-chat512-w7900:
+    name: Qwen4-35B-A3B
+    description: vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 on one Radeon PRO W7900, no speculative decoding, real prompts
+    model: qwen4-35b-a3b-fp8-vllm
+    launch: {ref: w7900-vllm-rocm-nightly-qwen4-tp1}
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-fp8-mtp-vllm-chat512-w7900:
+    name: Qwen4-35B-A3B
+    description: vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 on one Radeon PRO W7900, speculative decoding with the checkpoint's MTP head (3 tokens), real prompts
+    model: {ref: "qwen4-35b-a3b-fp8-vllm", quantization: "FP8 + MTP"}
+    launch: {ref: w7900-vllm-rocm-nightly-qwen4-tp1-mtp}
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-fp8-vllm-u98-chat512-w7900:
+    name: Qwen4-35B-A3B
+    description: vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 on one Radeon PRO W7900, no speculative decoding, --gpu-memory-utilization 0.98, real prompts
+    model: {ref: "qwen4-35b-a3b-fp8-vllm", quantization: "FP8 (GPU memory 0.98)"}
+    launch: {ref: w7900-vllm-rocm-nightly-qwen4-tp1-u98}
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-fp8-mtp-vllm-u98-chat512-w7900:
+    name: Qwen4-35B-A3B
+    description: vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 on one Radeon PRO W7900, speculative decoding with the checkpoint's MTP head (3 tokens), --gpu-memory-utilization 0.98, real prompts
+    model: {ref: "qwen4-35b-a3b-fp8-vllm", quantization: "FP8 + MTP (GPU memory 0.98)"}
+    launch: {ref: w7900-vllm-rocm-nightly-qwen4-tp1-mtp-u98}
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-fp8-vllm-chat512-w7900-2gpu:
+    name: Qwen4-35B-A3B
+    description: vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 across two Radeon PRO W7900 GPUs (tp 2), no speculative decoding, real prompts
+    model: qwen4-35b-a3b-fp8-vllm
+    launch: {ref: w7900-vllm-rocm-nightly-qwen4-tp2}
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-fp8-mtp-vllm-chat512-w7900-2gpu:
+    name: Qwen4-35B-A3B
+    description: vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 across two Radeon PRO W7900 GPUs (tp 2), speculative decoding with the checkpoint's MTP head (3 tokens), real prompts
+    model: {ref: "qwen4-35b-a3b-fp8-vllm", quantization: "FP8 + MTP"}
+    launch: {ref: w7900-vllm-rocm-nightly-qwen4-tp2-mtp}
+    device: w7900
+    benchmark: halo-arena-chat512-v1
 
   qwen4-35b-a3b-ud-q4-k-m-llamacpp-w7900:
     name: Qwen4-35B-A3B

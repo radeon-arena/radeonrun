@@ -1,0 +1,261 @@
+{
+  "profile": "halo-arena-chat512-v1",
+  "framework": "real-prompts",
+  "methodology": {
+    "version": 1,
+    "api": "chat",
+    "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+    "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+    "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+    "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+  },
+  "measurements": [
+    {
+      "decode_toks_per_s": 82.05,
+      "decode_toks_per_s_per_req": 91.19,
+      "ttft_ms": 316.92,
+      "tpot_ms": 11.59,
+      "prompt_tokens": 67.5,
+      "prompt_tokens_min": 56,
+      "prompt_tokens_max": 73,
+      "output_tokens": 2048,
+      "wall_s": 24.961,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "acceptance": null,
+      "decode_toks_per_s_runs": [
+        82.05,
+        84.09,
+        74.65
+      ],
+      "tasks": {
+        "code": {
+          "decode_tps_median": 102.8,
+          "tokens": 512
+        },
+        "prose": {
+          "decode_tps_median": 67.99,
+          "tokens": 512
+        },
+        "explain": {
+          "decode_tps_median": 83.96,
+          "tokens": 512
+        },
+        "sql": {
+          "decode_tps_median": 98.43,
+          "tokens": 512
+        }
+      },
+      "depth": 0,
+      "concurrency": 1,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 187.21,
+      "decode_toks_per_s_per_req": 69.78,
+      "ttft_ms": 640.11,
+      "tpot_ms": 15.51,
+      "prompt_tokens": 67.5,
+      "prompt_tokens_min": 56,
+      "prompt_tokens_max": 73,
+      "output_tokens": 2048,
+      "wall_s": 10.939,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "acceptance": null,
+      "decode_toks_per_s_runs": [
+        140.98,
+        187.21,
+        194.19
+      ],
+      "depth": 0,
+      "concurrency": 4,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 277.56,
+      "decode_toks_per_s_per_req": 36.87,
+      "ttft_ms": 5725.89,
+      "tpot_ms": 29.16,
+      "prompt_tokens": 67.94,
+      "prompt_tokens_min": 56,
+      "prompt_tokens_max": 74,
+      "output_tokens": 8192,
+      "wall_s": 29.514,
+      "requests_ok": 16,
+      "requests_total": 16,
+      "acceptance": null,
+      "decode_toks_per_s_runs": [
+        274.81,
+        277.56,
+        282.19
+      ],
+      "depth": 0,
+      "concurrency": 16,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 370.58,
+      "decode_toks_per_s_per_req": 46.49,
+      "ttft_ms": 14699.18,
+      "tpot_ms": 23.39,
+      "prompt_tokens": 68.22,
+      "prompt_tokens_min": 56,
+      "prompt_tokens_max": 74,
+      "output_tokens": 16384,
+      "wall_s": 44.212,
+      "requests_ok": 32,
+      "requests_total": 32,
+      "acceptance": null,
+      "decode_toks_per_s_runs": [
+        358.75,
+        370.58,
+        377.74
+      ],
+      "depth": 0,
+      "concurrency": 32,
+      "tg": 512
+    }
+  ],
+  "failed_points": 0,
+  "skipped_points": 0,
+  "max_context": null,
+  "meta": {
+    "recipe": "Qwen4-35B-A3B",
+    "model": "/models/Qwen4-35B-A3B-FP8",
+    "runtime": "sglang",
+    "container": "sglang",
+    "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=6,7 bash -c 'phys=\"${ROCR_VISIBLE_DEVICES:-0,1}\"; unset HIP_VISIBLE_DEVICES ROCR_VISIBLE_DEVICES; export GPU_IDS=0,1 TP=2 QWEN4_SPEC=mtp SGLANG_SECURE_LAUNCH=0 MODEL=/models/Qwen4-35B-A3B-FP8 EXTRA_ARGS=\"--served-model-name qwen4\"; exec() { export ROCR_VISIBLE_DEVICES=\"$phys\" HIP_VISIBLE_DEVICES=0,1 GPU_DEVICE_ORDINAL=0,1 CUDA_VISIBLE_DEVICES=0,1; builtin exec \"$@\"; }; cd /opt/rdna4-inference && source scripts/launch.sh qwen4 --port 8000 --context-length 32768 --max-running 32'",
+    "config_source": "matrix",
+    "spec_files": {
+      "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-mtp-sglang-rdna4-chat512-r9700-2gpu",
+      "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-sglang",
+      "launch": "launches/catalog.yaml#launches.r9700-sglang-rdna4-qwen4-2gpu-mtp",
+      "device": "devices/r9700.yaml",
+      "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+      "legacy_recipe": null
+    },
+    "device": {
+      "spec_version": "1",
+      "id": "r9700",
+      "result_key": "r9700",
+      "image_device": "r9700",
+      "label": "Radeon AI PRO R9700",
+      "gpu": "Radeon AI PRO R9700",
+      "arch": "gfx1201",
+      "arch_aliases": [
+        "gfx1200"
+      ],
+      "runner_labels": [
+        "self-hosted",
+        "gfx1201"
+      ],
+      "topology": {
+        "kind": "single-node",
+        "default_gpu_count": 1,
+        "runner_capacity": 8
+      }
+    },
+    "model_spec": {
+      "path": "/models/Qwen4-35B-A3B-FP8",
+      "source": "Qwen/Qwen4-35B-A3B-FP8",
+      "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+      "served_name": "qwen4",
+      "quantization": "FP8 + MTP",
+      "id": "qwen4-35b-a3b-fp8-sglang",
+      "name": "Qwen4-35B-A3B",
+      "description": "SGLang v1.0.0 with RDNA4 patches (mattbucci 2x-R9700 build, 6e03d6b) serving Qwen4-35B-A3B FP8 across two Radeon AI PRO R9700 GPUs (tp 2), speculative decoding with the checkpoint's MTP head (NEXTN, 4 draft tokens), real prompts"
+    },
+    "launch_spec": {
+      "runtime": "sglang",
+      "backend": "ROCm/HIP (SGLang v1.0.0 + RDNA4 patches)",
+      "container": "sglang",
+      "image": "ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+      "topology": {
+        "node_count": 1,
+        "gpu_count": 2,
+        "tensor_parallel_size": 2
+      },
+      "defaults": {
+        "port": 8000,
+        "host": "0.0.0.0",
+        "nseq": 32,
+        "ctx": 32768
+      },
+      "env": {
+        "HIP_VISIBLE_DEVICES": "0,1",
+        "ROCR_VISIBLE_DEVICES": "6,7"
+      },
+      "client": {
+        "api": "completions",
+        "ready_timeout_s": 5400
+      },
+      "mods": [],
+      "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=6,7 bash -c 'phys=\"${ROCR_VISIBLE_DEVICES:-0,1}\"; unset HIP_VISIBLE_DEVICES ROCR_VISIBLE_DEVICES; export GPU_IDS=0,1 TP=2 QWEN4_SPEC=mtp SGLANG_SECURE_LAUNCH=0 MODEL=/models/Qwen4-35B-A3B-FP8 EXTRA_ARGS=\"--served-model-name qwen4\"; exec() { export ROCR_VISIBLE_DEVICES=\"$phys\" HIP_VISIBLE_DEVICES=0,1 GPU_DEVICE_ORDINAL=0,1 CUDA_VISIBLE_DEVICES=0,1; builtin exec \"$@\"; }; cd /opt/rdna4-inference && source scripts/launch.sh qwen4 --port 8000 --context-length 32768 --max-running 32'",
+      "id": "r9700-sglang-rdna4-qwen4-2gpu-mtp",
+      "image_tag": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+      "config_source": "matrix",
+      "spec_files": {
+        "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-mtp-sglang-rdna4-chat512-r9700-2gpu",
+        "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-sglang",
+        "launch": "launches/catalog.yaml#launches.r9700-sglang-rdna4-qwen4-2gpu-mtp",
+        "device": "devices/r9700.yaml",
+        "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+        "legacy_recipe": null
+      },
+      "image_requested": "ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+      "image_resolved": "ghcr.io/radeon-arena/sglang-rdna4@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+      "image_digest": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+      "image_id": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428"
+    },
+    "benchmark_spec": {
+      "framework": "real-prompts",
+      "metadata": {
+        "name": "halo-arena-chat512-v1",
+        "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+        "version": "1"
+      },
+      "args": {
+        "depth": [
+          0
+        ],
+        "pp": [
+          512
+        ],
+        "tg": [
+          512
+        ],
+        "concurrency": [
+          1,
+          4,
+          16,
+          32
+        ],
+        "warmup": 1,
+        "runs": 3,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "prompts": {
+          "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+          "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+          "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+          "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+        }
+      },
+      "id": "halo-arena-chat512-v1",
+      "file": "benchmarking/halo-arena-chat512-v1.yaml"
+    },
+    "image": "ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+    "image_requested": "ghcr.io/radeon-arena/sglang-rdna4:6e03d6b@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+    "image_tag": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+    "image_resolved": "ghcr.io/radeon-arena/sglang-rdna4@sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+    "image_digest": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428",
+    "image_id": "sha256:f0767921529d6e7fc6e8285791b56b07e9ac6f458bbdeddc353277e33afcf428"
+  },
+  "generated_at": "2026-12-10T11:09:05Z"
+}

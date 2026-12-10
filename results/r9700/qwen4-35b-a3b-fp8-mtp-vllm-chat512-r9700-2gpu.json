@@ -1,0 +1,287 @@
+{
+  "profile": "halo-arena-chat512-v1",
+  "framework": "real-prompts",
+  "methodology": {
+    "version": 1,
+    "api": "chat",
+    "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+    "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+    "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+    "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+  },
+  "measurements": [
+    {
+      "decode_toks_per_s": 76.39,
+      "decode_toks_per_s_per_req": 77.42,
+      "ttft_ms": 77.35,
+      "tpot_ms": 12.96,
+      "prompt_tokens": 67.5,
+      "prompt_tokens_min": 56,
+      "prompt_tokens_max": 73,
+      "output_tokens": 2048,
+      "wall_s": 26.808,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "acceptance": {
+        "source": "vllm /metrics",
+        "draft_tokens": 2514,
+        "accepted_tokens": 1210,
+        "rate": 0.481,
+        "mean_accepted_per_step": 1.444
+      },
+      "decode_toks_per_s_runs": [
+        76.63,
+        76.39,
+        71.17
+      ],
+      "tasks": {
+        "code": {
+          "decode_tps_median": 92.01,
+          "tokens": 512
+        },
+        "prose": {
+          "decode_tps_median": 66.55,
+          "tokens": 512
+        },
+        "explain": {
+          "decode_tps_median": 72.5,
+          "tokens": 512
+        },
+        "sql": {
+          "decode_tps_median": 82.35,
+          "tokens": 512
+        }
+      },
+      "depth": 0,
+      "concurrency": 1,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 200.94,
+      "decode_toks_per_s_per_req": 63.8,
+      "ttft_ms": 160.33,
+      "tpot_ms": 16.34,
+      "prompt_tokens": 67.5,
+      "prompt_tokens_min": 56,
+      "prompt_tokens_max": 73,
+      "output_tokens": 2048,
+      "wall_s": 10.192,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "acceptance": {
+        "source": "vllm /metrics",
+        "draft_tokens": 2505,
+        "accepted_tokens": 1214,
+        "rate": 0.485,
+        "mean_accepted_per_step": 1.454
+      },
+      "decode_toks_per_s_runs": [
+        181.18,
+        200.94,
+        221.44
+      ],
+      "depth": 0,
+      "concurrency": 4,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 491.24,
+      "decode_toks_per_s_per_req": 38.42,
+      "ttft_ms": 263.21,
+      "tpot_ms": 26.98,
+      "prompt_tokens": 67.94,
+      "prompt_tokens_min": 56,
+      "prompt_tokens_max": 74,
+      "output_tokens": 8192,
+      "wall_s": 16.676,
+      "requests_ok": 16,
+      "requests_total": 16,
+      "acceptance": {
+        "source": "vllm /metrics",
+        "draft_tokens": 10158,
+        "accepted_tokens": 4804,
+        "rate": 0.473,
+        "mean_accepted_per_step": 1.419
+      },
+      "decode_toks_per_s_runs": [
+        465.62,
+        493.49,
+        491.24
+      ],
+      "depth": 0,
+      "concurrency": 16,
+      "tg": 512
+    },
+    {
+      "decode_toks_per_s": 566.17,
+      "decode_toks_per_s_per_req": 34.99,
+      "ttft_ms": 4019.0,
+      "tpot_ms": 30.4,
+      "prompt_tokens": 68.22,
+      "prompt_tokens_min": 56,
+      "prompt_tokens_max": 74,
+      "output_tokens": 16384,
+      "wall_s": 28.938,
+      "requests_ok": 32,
+      "requests_total": 32,
+      "acceptance": {
+        "source": "vllm /metrics",
+        "draft_tokens": 20079,
+        "accepted_tokens": 9693,
+        "rate": 0.483,
+        "mean_accepted_per_step": 1.448
+      },
+      "decode_toks_per_s_runs": [
+        566.17,
+        561.91,
+        584.33
+      ],
+      "depth": 0,
+      "concurrency": 32,
+      "tg": 512
+    }
+  ],
+  "failed_points": 0,
+  "skipped_points": 0,
+  "max_context": null,
+  "meta": {
+    "recipe": "Qwen4-35B-A3B",
+    "model": "/models/Qwen4-35B-A3B-FP8",
+    "runtime": "vllm",
+    "container": "vllm",
+    "command": "env VLLM_ROCM_USE_AITER=0 HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=6,7 NCCL_PROTO=Simple NCCL_P2P_DISABLE=1 vllm serve /models/Qwen4-35B-A3B-FP8 --served-model-name qwen4 --host 0.0.0.0 --port 8000 --trust-remote-code --max-model-len 32768 --max-num-seqs 32 --gpu-memory-utilization 0.90 --tensor-parallel-size 2 --speculative-config '{\"method\": \"mtp\", \"num_speculative_tokens\": 3}'",
+    "config_source": "matrix",
+    "spec_files": {
+      "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-mtp-vllm-chat512-r9700-2gpu",
+      "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-vllm",
+      "launch": "launches/catalog.yaml#launches.r9700-vllm-rocm-nightly-qwen4-tp2-mtp",
+      "device": "devices/r9700.yaml",
+      "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+      "legacy_recipe": null
+    },
+    "device": {
+      "spec_version": "1",
+      "id": "r9700",
+      "result_key": "r9700",
+      "image_device": "r9700",
+      "label": "Radeon AI PRO R9700",
+      "gpu": "Radeon AI PRO R9700",
+      "arch": "gfx1201",
+      "arch_aliases": [
+        "gfx1200"
+      ],
+      "runner_labels": [
+        "self-hosted",
+        "gfx1201"
+      ],
+      "topology": {
+        "kind": "single-node",
+        "default_gpu_count": 1,
+        "runner_capacity": 8
+      }
+    },
+    "model_spec": {
+      "path": "/models/Qwen4-35B-A3B-FP8",
+      "source": "Qwen/Qwen4-35B-A3B-FP8",
+      "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+      "served_name": "qwen4",
+      "quantization": "FP8 + MTP",
+      "id": "qwen4-35b-a3b-fp8-vllm",
+      "name": "Qwen4-35B-A3B",
+      "description": "vLLM (ROCm nightly) serving Qwen4-35B-A3B FP8 across two Radeon AI PRO R9700 GPUs (tp 2), speculative decoding with the checkpoint's MTP head (3 tokens), real prompts"
+    },
+    "launch_spec": {
+      "runtime": "vllm",
+      "backend": "ROCm/HIP (vLLM nightly, ROCm 10.1)",
+      "container": "vllm",
+      "image": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+      "topology": {
+        "node_count": 1,
+        "gpu_count": 2,
+        "tensor_parallel_size": 2
+      },
+      "defaults": {
+        "port": 8000,
+        "host": "0.0.0.0",
+        "nseq": 32,
+        "ctx": 32768
+      },
+      "env": {
+        "VLLM_ROCM_USE_AITER": "0",
+        "HIP_VISIBLE_DEVICES": "0,1",
+        "ROCR_VISIBLE_DEVICES": "6,7",
+        "NCCL_PROTO": "Simple",
+        "NCCL_P2P_DISABLE": "1"
+      },
+      "client": {
+        "ready_timeout_s": 3600
+      },
+      "mods": [],
+      "command": "env VLLM_ROCM_USE_AITER=0 HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=6,7 NCCL_PROTO=Simple NCCL_P2P_DISABLE=1 vllm serve /models/Qwen4-35B-A3B-FP8 --served-model-name qwen4 --host 0.0.0.0 --port 8000 --trust-remote-code --max-model-len 32768 --max-num-seqs 32 --gpu-memory-utilization 0.90 --tensor-parallel-size 2 --speculative-config '{\"method\": \"mtp\", \"num_speculative_tokens\": 3}'",
+      "id": "r9700-vllm-rocm-nightly-qwen4-tp2-mtp",
+      "image_tag": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+      "config_source": "matrix",
+      "spec_files": {
+        "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-fp8-mtp-vllm-chat512-r9700-2gpu",
+        "model": "models/catalog.yaml#models.qwen4-35b-a3b-fp8-vllm",
+        "launch": "launches/catalog.yaml#launches.r9700-vllm-rocm-nightly-qwen4-tp2-mtp",
+        "device": "devices/r9700.yaml",
+        "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+        "legacy_recipe": null
+      },
+      "image_requested": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+      "image_resolved": "vllm/vllm-openai-rocm@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+      "image_digest": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+      "image_id": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26"
+    },
+    "benchmark_spec": {
+      "framework": "real-prompts",
+      "metadata": {
+        "name": "halo-arena-chat512-v1",
+        "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+        "version": "1"
+      },
+      "args": {
+        "depth": [
+          0
+        ],
+        "pp": [
+          512
+        ],
+        "tg": [
+          512
+        ],
+        "concurrency": [
+          1,
+          4,
+          16,
+          32
+        ],
+        "warmup": 1,
+        "runs": 3,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "prompts": {
+          "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+          "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+          "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+          "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+        }
+      },
+      "id": "halo-arena-chat512-v1",
+      "file": "benchmarking/halo-arena-chat512-v1.yaml"
+    },
+    "image": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+    "image_requested": "docker.io/vllm/vllm-openai-rocm:nightly-rocm101@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+    "image_tag": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+    "image_resolved": "vllm/vllm-openai-rocm@sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+    "image_digest": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26",
+    "image_id": "sha256:e114ba7582b967a613721e42898697969a44dd0c0ad502a2a9e0b80f8e2e2d26"
+  },
+  "generated_at": "2026-12-10T10:39:55Z"
+}
