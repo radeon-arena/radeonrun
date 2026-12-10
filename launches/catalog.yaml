@@ -102,6 +102,14 @@ launches:
     env:
       HIP_VISIBLE_DEVICES: "0"
       ROCR_VISIBLE_DEVICES: "0"
+      # Required on gfx1151. The fused hc_write_read op has a device kernel only in libr4d
+      # (RDNA4), which declines this card; libavx still offers a host kernel, so the op is
+      # planned host-only and its hc_norm weight (bf16 in the container, widened to f32 at
+      # load) lands on the mapped tier, which cannot hold a converted copy. Startup then
+      # stops with "... was placed on the mapped tier ... (widened at load)". 0 leaves the
+      # op undeclared, so the separate hc_write + hc_read that libhalo serves run instead
+      # (same math). Radiance's own deploy/compose/unified-128.yaml sets it for this reason.
+      RADIANCE_HC_WRITE_READ: "0"
     client: {api: completions, ready_timeout_s: 5400}
     docker_args: ["--init", "--ulimit", "memlock=-1:-1", "--security-opt", "seccomp=unconfined"]
     mods: []
