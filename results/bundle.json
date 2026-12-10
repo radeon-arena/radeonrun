@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-10T06:46:00.450171+00:00",
+  "generated_at": "2026-12-10T07:30:33.365397+00:00",
   "repo": "radeon-arena/radeonrun",
-  "commit": "53f2968535e00b880d4629a86f7c7e48ab3b9a16",
-  "short_commit": "53f2968",
+  "commit": "eb86189e9241edb2e69e4e7353d0fb54a6b0f190",
+  "short_commit": "eb86189",
   "devices": {
     "strix": [
       "deepseek-v4-flash-0731-ud-q2-k-xl-dspark-llamacpp-chat512-halo.json",
@@ -344,8 +344,12 @@
       "qwen3.8-flash-next-ud-q6-k-xl-strata-w7900.json",
       "qwen4-35b-a3b-fp8-vllm-w7900-2gpu.json",
       "qwen4-35b-a3b-fp8-vllm-w7900.json",
+      "qwen4-35b-a3b-iq4r-v4-dflash2-kvbf16-radiance-chat512-w7900.json",
+      "qwen4-35b-a3b-iq4r-v4-kvbf16-radiance-chat512-w7900.json",
       "qwen4-35b-a3b-iq4r-v4-radiance-chat512-w7900.json",
       "qwen4-35b-a3b-iq4r-v4-radiance-w7900.json",
+      "qwen4-35b-a3b-iq8r-dflash2-kvbf16-radiance-chat512-w7900-2gpu.json",
+      "qwen4-35b-a3b-iq8r-kvbf16-radiance-chat512-w7900-2gpu.json",
       "qwen4-35b-a3b-iq8r-radiance-chat512-w7900-2gpu.json",
       "qwen4-35b-a3b-iq8r-radiance-w7900-2gpu.json",
       "qwen4-35b-a3b-q8-0-llamacpp-chat512-w7900-2gpu.json",
@@ -355,6 +359,7 @@
       "qwen4-35b-a3b-ud-q4-k-m-llamacpp-w7900.json",
       "qwen4-35b-a3b-ud-q4-k-m-mtp-llamacpp-chat512-w7900.json",
       "qwen4-35b-a3b-ud-q4-k-xl-llamacpp-vs-strata-w7900.json",
+      "qwen4-35b-a3b-ud-q4-k-xl-mtp-strata-chat512-w7900.json",
       "qwen4-35b-a3b-ud-q4-k-xl-strata-chat512-w7900.json",
       "qwen4-35b-a3b-ud-q4-k-xl-strata-w7900.json",
       "swift-1.5-qwen3.8-flash-next-iq2-xs-strata-w7900.json",
@@ -133676,6 +133681,986 @@
         }
       },
       {
+        "file": "results/w7900/qwen4-35b-a3b-iq4r-v4-dflash2-kvbf16-radiance-chat512-w7900.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq4r-v4-dflash2-kvbf16-radiance-chat512-w7900",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq4r-v4-df2-radiance",
+          "launch": "launches/catalog.yaml#launches.w7900-radiance-1gpu",
+          "device": "devices/w7900.yaml",
+          "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq4r-v4-dflash2-kvbf16-radiance-chat512-w7900",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-iq4r-v4-df2-radiance",
+        "launch_file": "launches/catalog.yaml#launches.w7900-radiance-1gpu",
+        "device_file": "devices/w7900.yaml",
+        "benchmark_file": "benchmarking/halo-arena-chat512-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on one Radeon PRO W7900 (tp 1, KV bf16, max-num-seqs 16), DFlash2 speculative decoding with 3 drafts, real prompts",
+          "metadata": {
+            "quantization": "IQ4R-V4 + DFlash2 (3 tokens, KV bf16, 16 seqs)"
+          },
+          "model": "/models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad",
+          "source": "StillDeadcode/qwen4-35b-a3b-iqr-v4",
+          "model_revision": "d9d4be884da6da7b7b80cdc77fd3de6c38202bee",
+          "served_model_name": "qwen4",
+          "model_patches": [],
+          "runtime": "radiance",
+          "container": "radiance",
+          "image": {
+            "ref": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 16,
+            "ctx": 32768,
+            "spec": "3"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "RADIANCE_HC_WRITE_READ": "0"
+          },
+          "command": "sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"{host}\\\", port: {port}}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad, tp: 1, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: bf16, ngram-placement: disk, num-speculative-tokens: {spec}}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'"
+        },
+        "data": {
+          "profile": "halo-arena-chat512-v1",
+          "framework": "real-prompts",
+          "methodology": {
+            "version": 1,
+            "api": "chat",
+            "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+            "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+            "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+            "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 182.61,
+              "decode_toks_per_s_per_req": 192.65,
+              "ttft_ms": 56.56,
+              "tpot_ms": 5.38,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 11.215,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 2316,
+                "accepted_tokens": 1279,
+                "rate": 0.552
+              },
+              "decode_toks_per_s_runs": [
+                182.12,
+                182.61,
+                182.69
+              ],
+              "tasks": {
+                "code": {
+                  "decode_tps_median": 185.01,
+                  "tokens": 512
+                },
+                "prose": {
+                  "decode_tps_median": 200.29,
+                  "tokens": 512
+                },
+                "explain": {
+                  "decode_tps_median": 155.09,
+                  "tokens": 512
+                },
+                "sql": {
+                  "decode_tps_median": 214.44,
+                  "tokens": 512
+                }
+              },
+              "depth": 0,
+              "concurrency": 1,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 341.06,
+              "decode_toks_per_s_per_req": 109.7,
+              "ttft_ms": 120.49,
+              "tpot_ms": 9.38,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 6.005,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 2466,
+                "accepted_tokens": 1227,
+                "rate": 0.498
+              },
+              "decode_toks_per_s_runs": [
+                341.06,
+                343.4,
+                327.49
+              ],
+              "depth": 0,
+              "concurrency": 4,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 500.05,
+              "decode_toks_per_s_per_req": 40.49,
+              "ttft_ms": 243.36,
+              "tpot_ms": 25.24,
+              "prompt_tokens": 67.94,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 8192,
+              "wall_s": 16.383,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 9414,
+                "accepted_tokens": 5057,
+                "rate": 0.537
+              },
+              "decode_toks_per_s_runs": [
+                500.05,
+                512.2,
+                456.94
+              ],
+              "depth": 0,
+              "concurrency": 16,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 524.34,
+              "decode_toks_per_s_per_req": 43.12,
+              "ttft_ms": 6974.63,
+              "tpot_ms": 26.11,
+              "prompt_tokens": 68.22,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 16384,
+              "wall_s": 31.247,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 18876,
+                "accepted_tokens": 10092,
+                "rate": 0.535
+              },
+              "decode_toks_per_s_runs": [
+                530.88,
+                524.34,
+                500.81
+              ],
+              "depth": 0,
+              "concurrency": 32,
+              "tg": 512
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad",
+            "runtime": "radiance",
+            "container": "radiance",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 RADIANCE_HC_WRITE_READ=0 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad, tp: 1, max-num-seqs: 16, max-model-len: 32768, kv-cache-dtype: bf16, ngram-placement: disk, num-speculative-tokens: 3}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq4r-v4-dflash2-kvbf16-radiance-chat512-w7900",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq4r-v4-df2-radiance",
+              "launch": "launches/catalog.yaml#launches.w7900-radiance-1gpu",
+              "device": "devices/w7900.yaml",
+              "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "w7900",
+              "result_key": "w7900",
+              "image_device": "w7900",
+              "label": "Radeon PRO W7900",
+              "gpu": "Radeon PRO W7900",
+              "arch": "gfx1100",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1100"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 2
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad",
+              "source": "StillDeadcode/qwen4-35b-a3b-iqr-v4",
+              "revision": "d9d4be884da6da7b7b80cdc77fd3de6c38202bee",
+              "served_name": "qwen4",
+              "quantization": "IQ4R-V4 + DFlash2 (3 tokens, KV bf16, 16 seqs)",
+              "files": [
+                "qwen4-35b-a3b-iq4r-v4-df2.rad"
+              ],
+              "id": "qwen4-35b-a3b-iq4r-v4-df2-radiance",
+              "name": "Qwen4-35B-A3B",
+              "description": "Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on one Radeon PRO W7900 (tp 1, KV bf16, max-num-seqs 16), DFlash2 speculative decoding with 3 drafts, real prompts"
+            },
+            "launch_spec": {
+              "runtime": "radiance",
+              "backend": "ROCm/HIP (Radiance engine)",
+              "container": "radiance",
+              "shell": "/bin/sh",
+              "image": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 16,
+                "ctx": 32768,
+                "spec": "3"
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "0",
+                "RADIANCE_HC_WRITE_READ": "0"
+              },
+              "client": {
+                "api": "completions",
+                "ready_timeout_s": 5400
+              },
+              "docker_args": [
+                "--init",
+                "--ulimit",
+                "memlock=-1:-1",
+                "--security-opt",
+                "seccomp=unconfined"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 RADIANCE_HC_WRITE_READ=0 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad, tp: 1, max-num-seqs: 16, max-model-len: 32768, kv-cache-dtype: bf16, ngram-placement: disk, num-speculative-tokens: 3}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+              "id": "w7900-radiance-1gpu",
+              "image_tag": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq4r-v4-dflash2-kvbf16-radiance-chat512-w7900",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq4r-v4-df2-radiance",
+                "launch": "launches/catalog.yaml#launches.w7900-radiance-1gpu",
+                "device": "devices/w7900.yaml",
+                "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "image_resolved": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "image_digest": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "real-prompts",
+              "metadata": {
+                "name": "halo-arena-chat512-v1",
+                "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  512
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "warmup": 1,
+                "runs": 3,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "prompts": {
+                  "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+                  "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+                  "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+                  "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+                }
+              },
+              "id": "halo-arena-chat512-v1",
+              "file": "benchmarking/halo-arena-chat512-v1.yaml"
+            },
+            "image": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_requested": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_tag": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_resolved": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_digest": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-10T07:02:53Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "w7900",
+          "result_key": "w7900",
+          "image_device": "w7900",
+          "label": "Radeon PRO W7900",
+          "gpu": "Radeon PRO W7900",
+          "arch": "gfx1100",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1100"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 2
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad",
+          "source": "StillDeadcode/qwen4-35b-a3b-iqr-v4",
+          "revision": "d9d4be884da6da7b7b80cdc77fd3de6c38202bee",
+          "served_name": "qwen4",
+          "quantization": "IQ4R-V4 + DFlash2 (3 tokens, KV bf16, 16 seqs)",
+          "files": [
+            "qwen4-35b-a3b-iq4r-v4-df2.rad"
+          ],
+          "id": "qwen4-35b-a3b-iq4r-v4-df2-radiance",
+          "name": "Qwen4-35B-A3B",
+          "description": "Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on one Radeon PRO W7900 (tp 1, KV bf16, max-num-seqs 16), DFlash2 speculative decoding with 3 drafts, real prompts"
+        },
+        "launch": {
+          "runtime": "radiance",
+          "backend": "ROCm/HIP (Radiance engine)",
+          "container": "radiance",
+          "shell": "/bin/sh",
+          "image": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 16,
+            "ctx": 32768,
+            "spec": "3"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "RADIANCE_HC_WRITE_READ": "0"
+          },
+          "client": {
+            "api": "completions",
+            "ready_timeout_s": 5400
+          },
+          "docker_args": [
+            "--init",
+            "--ulimit",
+            "memlock=-1:-1",
+            "--security-opt",
+            "seccomp=unconfined"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 RADIANCE_HC_WRITE_READ=0 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad, tp: 1, max-num-seqs: 16, max-model-len: 32768, kv-cache-dtype: bf16, ngram-placement: disk, num-speculative-tokens: 3}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+          "id": "w7900-radiance-1gpu",
+          "image_tag": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq4r-v4-dflash2-kvbf16-radiance-chat512-w7900",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq4r-v4-df2-radiance",
+            "launch": "launches/catalog.yaml#launches.w7900-radiance-1gpu",
+            "device": "devices/w7900.yaml",
+            "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "image_resolved": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "image_digest": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "real-prompts",
+          "metadata": {
+            "name": "halo-arena-chat512-v1",
+            "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              512
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "warmup": 1,
+            "runs": 3,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "prompts": {
+              "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+              "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+              "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+              "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+            }
+          },
+          "id": "halo-arena-chat512-v1",
+          "file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "profile": "halo-arena-chat512-v1",
+          "profile_file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/w7900/qwen4-35b-a3b-iq4r-v4-kvbf16-radiance-chat512-w7900.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq4r-v4-kvbf16-radiance-chat512-w7900",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq4r-v4-df2-radiance",
+          "launch": "launches/catalog.yaml#launches.w7900-radiance-1gpu",
+          "device": "devices/w7900.yaml",
+          "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq4r-v4-kvbf16-radiance-chat512-w7900",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-iq4r-v4-df2-radiance",
+        "launch_file": "launches/catalog.yaml#launches.w7900-radiance-1gpu",
+        "device_file": "devices/w7900.yaml",
+        "benchmark_file": "benchmarking/halo-arena-chat512-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on one Radeon PRO W7900 (tp 1, KV bf16, max-num-seqs 16), no speculative decoding, real prompts",
+          "metadata": {
+            "quantization": "IQ4R-V4 (KV bf16, 16 seqs)"
+          },
+          "model": "/models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad",
+          "source": "StillDeadcode/qwen4-35b-a3b-iqr-v4",
+          "model_revision": "d9d4be884da6da7b7b80cdc77fd3de6c38202bee",
+          "served_model_name": "qwen4",
+          "model_patches": [],
+          "runtime": "radiance",
+          "container": "radiance",
+          "image": {
+            "ref": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 16,
+            "ctx": 32768,
+            "spec": "0"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "RADIANCE_HC_WRITE_READ": "0"
+          },
+          "command": "sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"{host}\\\", port: {port}}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad, tp: 1, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: bf16, ngram-placement: disk, num-speculative-tokens: {spec}}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'"
+        },
+        "data": {
+          "profile": "halo-arena-chat512-v1",
+          "framework": "real-prompts",
+          "methodology": {
+            "version": 1,
+            "api": "chat",
+            "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+            "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+            "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+            "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 105.35,
+              "decode_toks_per_s_per_req": 106.22,
+              "ttft_ms": 49.79,
+              "tpot_ms": 9.41,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 19.44,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                105.35,
+                105.39,
+                105.33
+              ],
+              "tasks": {
+                "code": {
+                  "decode_tps_median": 106.27,
+                  "tokens": 512
+                },
+                "prose": {
+                  "decode_tps_median": 106.21,
+                  "tokens": 512
+                },
+                "explain": {
+                  "decode_tps_median": 106.23,
+                  "tokens": 512
+                },
+                "sql": {
+                  "decode_tps_median": 106.22,
+                  "tokens": 512
+                }
+              },
+              "depth": 0,
+              "concurrency": 1,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 287.11,
+              "decode_toks_per_s_per_req": 72.91,
+              "ttft_ms": 104.94,
+              "tpot_ms": 13.75,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 7.133,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                286.39,
+                287.11,
+                287.24
+              ],
+              "depth": 0,
+              "concurrency": 4,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 653.68,
+              "decode_toks_per_s_per_req": 41.92,
+              "ttft_ms": 205.48,
+              "tpot_ms": 23.87,
+              "prompt_tokens": 67.94,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 8113,
+              "wall_s": 12.411,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                658.31,
+                653.68,
+                651.03
+              ],
+              "depth": 0,
+              "concurrency": 16,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 657.64,
+              "decode_toks_per_s_per_req": 41.63,
+              "ttft_ms": 6461.72,
+              "tpot_ms": 23.99,
+              "prompt_tokens": 68.22,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 16384,
+              "wall_s": 24.913,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                655.35,
+                657.64,
+                660.58
+              ],
+              "depth": 0,
+              "concurrency": 32,
+              "tg": 512
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad",
+            "runtime": "radiance",
+            "container": "radiance",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 RADIANCE_HC_WRITE_READ=0 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad, tp: 1, max-num-seqs: 16, max-model-len: 32768, kv-cache-dtype: bf16, ngram-placement: disk, num-speculative-tokens: 0}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq4r-v4-kvbf16-radiance-chat512-w7900",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq4r-v4-df2-radiance",
+              "launch": "launches/catalog.yaml#launches.w7900-radiance-1gpu",
+              "device": "devices/w7900.yaml",
+              "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "w7900",
+              "result_key": "w7900",
+              "image_device": "w7900",
+              "label": "Radeon PRO W7900",
+              "gpu": "Radeon PRO W7900",
+              "arch": "gfx1100",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1100"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 2
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad",
+              "source": "StillDeadcode/qwen4-35b-a3b-iqr-v4",
+              "revision": "d9d4be884da6da7b7b80cdc77fd3de6c38202bee",
+              "served_name": "qwen4",
+              "quantization": "IQ4R-V4 (KV bf16, 16 seqs)",
+              "files": [
+                "qwen4-35b-a3b-iq4r-v4-df2.rad"
+              ],
+              "id": "qwen4-35b-a3b-iq4r-v4-df2-radiance",
+              "name": "Qwen4-35B-A3B",
+              "description": "Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on one Radeon PRO W7900 (tp 1, KV bf16, max-num-seqs 16), no speculative decoding, real prompts"
+            },
+            "launch_spec": {
+              "runtime": "radiance",
+              "backend": "ROCm/HIP (Radiance engine)",
+              "container": "radiance",
+              "shell": "/bin/sh",
+              "image": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 16,
+                "ctx": 32768,
+                "spec": "0"
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "0",
+                "RADIANCE_HC_WRITE_READ": "0"
+              },
+              "client": {
+                "api": "completions",
+                "ready_timeout_s": 5400
+              },
+              "docker_args": [
+                "--init",
+                "--ulimit",
+                "memlock=-1:-1",
+                "--security-opt",
+                "seccomp=unconfined"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 RADIANCE_HC_WRITE_READ=0 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad, tp: 1, max-num-seqs: 16, max-model-len: 32768, kv-cache-dtype: bf16, ngram-placement: disk, num-speculative-tokens: 0}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+              "id": "w7900-radiance-1gpu",
+              "image_tag": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq4r-v4-kvbf16-radiance-chat512-w7900",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq4r-v4-df2-radiance",
+                "launch": "launches/catalog.yaml#launches.w7900-radiance-1gpu",
+                "device": "devices/w7900.yaml",
+                "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "image_resolved": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "image_digest": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "real-prompts",
+              "metadata": {
+                "name": "halo-arena-chat512-v1",
+                "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  512
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "warmup": 1,
+                "runs": 3,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "prompts": {
+                  "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+                  "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+                  "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+                  "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+                }
+              },
+              "id": "halo-arena-chat512-v1",
+              "file": "benchmarking/halo-arena-chat512-v1.yaml"
+            },
+            "image": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_requested": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_tag": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_resolved": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_digest": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-10T06:57:54Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "w7900",
+          "result_key": "w7900",
+          "image_device": "w7900",
+          "label": "Radeon PRO W7900",
+          "gpu": "Radeon PRO W7900",
+          "arch": "gfx1100",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1100"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 2
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad",
+          "source": "StillDeadcode/qwen4-35b-a3b-iqr-v4",
+          "revision": "d9d4be884da6da7b7b80cdc77fd3de6c38202bee",
+          "served_name": "qwen4",
+          "quantization": "IQ4R-V4 (KV bf16, 16 seqs)",
+          "files": [
+            "qwen4-35b-a3b-iq4r-v4-df2.rad"
+          ],
+          "id": "qwen4-35b-a3b-iq4r-v4-df2-radiance",
+          "name": "Qwen4-35B-A3B",
+          "description": "Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on one Radeon PRO W7900 (tp 1, KV bf16, max-num-seqs 16), no speculative decoding, real prompts"
+        },
+        "launch": {
+          "runtime": "radiance",
+          "backend": "ROCm/HIP (Radiance engine)",
+          "container": "radiance",
+          "shell": "/bin/sh",
+          "image": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 16,
+            "ctx": 32768,
+            "spec": "0"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "RADIANCE_HC_WRITE_READ": "0"
+          },
+          "client": {
+            "api": "completions",
+            "ready_timeout_s": 5400
+          },
+          "docker_args": [
+            "--init",
+            "--ulimit",
+            "memlock=-1:-1",
+            "--security-opt",
+            "seccomp=unconfined"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 RADIANCE_HC_WRITE_READ=0 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance-IQR-V4/qwen4-35b-a3b-iq4r-v4-df2.rad, tp: 1, max-num-seqs: 16, max-model-len: 32768, kv-cache-dtype: bf16, ngram-placement: disk, num-speculative-tokens: 0}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+          "id": "w7900-radiance-1gpu",
+          "image_tag": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq4r-v4-kvbf16-radiance-chat512-w7900",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq4r-v4-df2-radiance",
+            "launch": "launches/catalog.yaml#launches.w7900-radiance-1gpu",
+            "device": "devices/w7900.yaml",
+            "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "image_resolved": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "image_digest": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "real-prompts",
+          "metadata": {
+            "name": "halo-arena-chat512-v1",
+            "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              512
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "warmup": 1,
+            "runs": 3,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "prompts": {
+              "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+              "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+              "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+              "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+            }
+          },
+          "id": "halo-arena-chat512-v1",
+          "file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "profile": "halo-arena-chat512-v1",
+          "profile_file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
         "file": "results/w7900/qwen4-35b-a3b-iq4r-v4-radiance-chat512-w7900.json",
         "config_source": "matrix",
         "spec_files": {
@@ -134563,6 +135548,980 @@
               "depth": 0,
               "pp": 512,
               "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/w7900/qwen4-35b-a3b-iq8r-dflash2-kvbf16-radiance-chat512-w7900-2gpu.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-dflash2-kvbf16-radiance-chat512-w7900-2gpu",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+          "launch": "launches/catalog.yaml#launches.w7900-radiance-2gpu",
+          "device": "devices/w7900.yaml",
+          "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-dflash2-kvbf16-radiance-chat512-w7900-2gpu",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+        "launch_file": "launches/catalog.yaml#launches.w7900-radiance-2gpu",
+        "device_file": "devices/w7900.yaml",
+        "benchmark_file": "benchmarking/halo-arena-chat512-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "Radiance 2.7.0 serving Qwen4-35B-A3B IQ8R across two Radeon PRO W7900 GPUs (tp 2, KV bf16, max-num-seqs 16), DFlash2 speculative decoding with 3 drafts, real prompts",
+          "metadata": {
+            "quantization": "IQ8R + DFlash2 (3 tokens, KV bf16, 16 seqs)"
+          },
+          "model": "/models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad",
+          "source": "StillDeadcode/qwen4-35b-a3b-iq8r-rtn",
+          "model_revision": "7e3f4bfd8a54687af4be6066ee30508b51b7e84b",
+          "served_model_name": "qwen4",
+          "model_patches": [],
+          "runtime": "radiance",
+          "container": "radiance",
+          "image": {
+            "ref": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 16,
+            "ctx": 32768,
+            "spec": "3"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0,1",
+            "ROCR_VISIBLE_DEVICES": "0,1"
+          },
+          "command": "sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"{host}\\\", port: {port}}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: bf16, num-speculative-tokens: {spec}}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'"
+        },
+        "data": {
+          "profile": "halo-arena-chat512-v1",
+          "framework": "real-prompts",
+          "methodology": {
+            "version": 1,
+            "api": "chat",
+            "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+            "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+            "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+            "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 67.95,
+              "decode_toks_per_s_per_req": 73.53,
+              "ttft_ms": 60.24,
+              "tpot_ms": 14.63,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 30.139,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 2322,
+                "accepted_tokens": 1274,
+                "rate": 0.549
+              },
+              "decode_toks_per_s_runs": [
+                67.9,
+                67.95,
+                67.98
+              ],
+              "tasks": {
+                "code": {
+                  "decode_tps_median": 88.46,
+                  "tokens": 512
+                },
+                "prose": {
+                  "decode_tps_median": 51.39,
+                  "tokens": 512
+                },
+                "explain": {
+                  "decode_tps_median": 63.23,
+                  "tokens": 512
+                },
+                "sql": {
+                  "decode_tps_median": 83.83,
+                  "tokens": 512
+                }
+              },
+              "depth": 0,
+              "concurrency": 1,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 188.38,
+              "decode_toks_per_s_per_req": 66.61,
+              "ttft_ms": 133.79,
+              "tpot_ms": 16.09,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 10.871,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 2244,
+                "accepted_tokens": 1301,
+                "rate": 0.58
+              },
+              "decode_toks_per_s_runs": [
+                193.38,
+                187.93,
+                188.38
+              ],
+              "depth": 0,
+              "concurrency": 4,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 563.25,
+              "decode_toks_per_s_per_req": 48.13,
+              "ttft_ms": 237.3,
+              "tpot_ms": 21.73,
+              "prompt_tokens": 67.94,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 8192,
+              "wall_s": 14.544,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 9129,
+                "accepted_tokens": 5158,
+                "rate": 0.565
+              },
+              "decode_toks_per_s_runs": [
+                563.25,
+                554.56,
+                573.06
+              ],
+              "depth": 0,
+              "concurrency": 16,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 551.96,
+              "decode_toks_per_s_per_req": 46.61,
+              "ttft_ms": 6357.85,
+              "tpot_ms": 23.18,
+              "prompt_tokens": 68.22,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 16384,
+              "wall_s": 29.683,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 18123,
+                "accepted_tokens": 10363,
+                "rate": 0.572
+              },
+              "decode_toks_per_s_runs": [
+                552.34,
+                537.22,
+                551.96
+              ],
+              "depth": 0,
+              "concurrency": 32,
+              "tg": 512
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad",
+            "runtime": "radiance",
+            "container": "radiance",
+            "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,1 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 16, max-model-len: 32768, kv-cache-dtype: bf16, num-speculative-tokens: 3}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-dflash2-kvbf16-radiance-chat512-w7900-2gpu",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+              "launch": "launches/catalog.yaml#launches.w7900-radiance-2gpu",
+              "device": "devices/w7900.yaml",
+              "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "w7900",
+              "result_key": "w7900",
+              "image_device": "w7900",
+              "label": "Radeon PRO W7900",
+              "gpu": "Radeon PRO W7900",
+              "arch": "gfx1100",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1100"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 2
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad",
+              "source": "StillDeadcode/qwen4-35b-a3b-iq8r-rtn",
+              "revision": "7e3f4bfd8a54687af4be6066ee30508b51b7e84b",
+              "served_name": "qwen4",
+              "quantization": "IQ8R + DFlash2 (3 tokens, KV bf16, 16 seqs)",
+              "files": [
+                "qwen4-35b-a3b-iq8r-df2.rad"
+              ],
+              "id": "qwen4-35b-a3b-iq8r-df2-radiance",
+              "name": "Qwen4-35B-A3B",
+              "description": "Radiance 2.7.0 serving Qwen4-35B-A3B IQ8R across two Radeon PRO W7900 GPUs (tp 2, KV bf16, max-num-seqs 16), DFlash2 speculative decoding with 3 drafts, real prompts"
+            },
+            "launch_spec": {
+              "runtime": "radiance",
+              "backend": "ROCm/HIP (Radiance engine)",
+              "container": "radiance",
+              "shell": "/bin/sh",
+              "image": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 2,
+                "tensor_parallel_size": 2
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 16,
+                "ctx": 32768,
+                "spec": "3"
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0,1",
+                "ROCR_VISIBLE_DEVICES": "0,1"
+              },
+              "client": {
+                "api": "completions",
+                "ready_timeout_s": 5400
+              },
+              "docker_args": [
+                "--init",
+                "--ulimit",
+                "memlock=-1:-1",
+                "--security-opt",
+                "seccomp=unconfined"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,1 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 16, max-model-len: 32768, kv-cache-dtype: bf16, num-speculative-tokens: 3}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+              "id": "w7900-radiance-2gpu",
+              "image_tag": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-dflash2-kvbf16-radiance-chat512-w7900-2gpu",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+                "launch": "launches/catalog.yaml#launches.w7900-radiance-2gpu",
+                "device": "devices/w7900.yaml",
+                "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "image_resolved": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "image_digest": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "real-prompts",
+              "metadata": {
+                "name": "halo-arena-chat512-v1",
+                "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  512
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "warmup": 1,
+                "runs": 3,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "prompts": {
+                  "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+                  "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+                  "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+                  "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+                }
+              },
+              "id": "halo-arena-chat512-v1",
+              "file": "benchmarking/halo-arena-chat512-v1.yaml"
+            },
+            "image": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_requested": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_tag": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_resolved": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_digest": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-10T07:18:57Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "w7900",
+          "result_key": "w7900",
+          "image_device": "w7900",
+          "label": "Radeon PRO W7900",
+          "gpu": "Radeon PRO W7900",
+          "arch": "gfx1100",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1100"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 2
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad",
+          "source": "StillDeadcode/qwen4-35b-a3b-iq8r-rtn",
+          "revision": "7e3f4bfd8a54687af4be6066ee30508b51b7e84b",
+          "served_name": "qwen4",
+          "quantization": "IQ8R + DFlash2 (3 tokens, KV bf16, 16 seqs)",
+          "files": [
+            "qwen4-35b-a3b-iq8r-df2.rad"
+          ],
+          "id": "qwen4-35b-a3b-iq8r-df2-radiance",
+          "name": "Qwen4-35B-A3B",
+          "description": "Radiance 2.7.0 serving Qwen4-35B-A3B IQ8R across two Radeon PRO W7900 GPUs (tp 2, KV bf16, max-num-seqs 16), DFlash2 speculative decoding with 3 drafts, real prompts"
+        },
+        "launch": {
+          "runtime": "radiance",
+          "backend": "ROCm/HIP (Radiance engine)",
+          "container": "radiance",
+          "shell": "/bin/sh",
+          "image": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 2,
+            "tensor_parallel_size": 2
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 16,
+            "ctx": 32768,
+            "spec": "3"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0,1",
+            "ROCR_VISIBLE_DEVICES": "0,1"
+          },
+          "client": {
+            "api": "completions",
+            "ready_timeout_s": 5400
+          },
+          "docker_args": [
+            "--init",
+            "--ulimit",
+            "memlock=-1:-1",
+            "--security-opt",
+            "seccomp=unconfined"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,1 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 16, max-model-len: 32768, kv-cache-dtype: bf16, num-speculative-tokens: 3}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+          "id": "w7900-radiance-2gpu",
+          "image_tag": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-dflash2-kvbf16-radiance-chat512-w7900-2gpu",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+            "launch": "launches/catalog.yaml#launches.w7900-radiance-2gpu",
+            "device": "devices/w7900.yaml",
+            "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "image_resolved": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "image_digest": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "real-prompts",
+          "metadata": {
+            "name": "halo-arena-chat512-v1",
+            "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              512
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "warmup": 1,
+            "runs": 3,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "prompts": {
+              "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+              "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+              "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+              "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+            }
+          },
+          "id": "halo-arena-chat512-v1",
+          "file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "profile": "halo-arena-chat512-v1",
+          "profile_file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/w7900/qwen4-35b-a3b-iq8r-kvbf16-radiance-chat512-w7900-2gpu.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-kvbf16-radiance-chat512-w7900-2gpu",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+          "launch": "launches/catalog.yaml#launches.w7900-radiance-2gpu",
+          "device": "devices/w7900.yaml",
+          "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-kvbf16-radiance-chat512-w7900-2gpu",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+        "launch_file": "launches/catalog.yaml#launches.w7900-radiance-2gpu",
+        "device_file": "devices/w7900.yaml",
+        "benchmark_file": "benchmarking/halo-arena-chat512-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "Radiance 2.7.0 serving Qwen4-35B-A3B IQ8R across two Radeon PRO W7900 GPUs (tp 2, KV bf16, max-num-seqs 16), no speculative decoding, real prompts",
+          "metadata": {
+            "quantization": "IQ8R (KV bf16, 16 seqs)"
+          },
+          "model": "/models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad",
+          "source": "StillDeadcode/qwen4-35b-a3b-iq8r-rtn",
+          "model_revision": "7e3f4bfd8a54687af4be6066ee30508b51b7e84b",
+          "served_model_name": "qwen4",
+          "model_patches": [],
+          "runtime": "radiance",
+          "container": "radiance",
+          "image": {
+            "ref": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 16,
+            "ctx": 32768,
+            "spec": "0"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0,1",
+            "ROCR_VISIBLE_DEVICES": "0,1"
+          },
+          "command": "sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"{host}\\\", port: {port}}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: bf16, num-speculative-tokens: {spec}}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'"
+        },
+        "data": {
+          "profile": "halo-arena-chat512-v1",
+          "framework": "real-prompts",
+          "methodology": {
+            "version": 1,
+            "api": "chat",
+            "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+            "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+            "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+            "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 37.24,
+              "decode_toks_per_s_per_req": 37.34,
+              "ttft_ms": 59.65,
+              "tpot_ms": 26.76,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 54.998,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                37.21,
+                37.24,
+                37.24
+              ],
+              "tasks": {
+                "code": {
+                  "decode_tps_median": 37.49,
+                  "tokens": 512
+                },
+                "prose": {
+                  "decode_tps_median": 37.29,
+                  "tokens": 512
+                },
+                "explain": {
+                  "decode_tps_median": 37.34,
+                  "tokens": 512
+                },
+                "sql": {
+                  "decode_tps_median": 37.33,
+                  "tokens": 512
+                }
+              },
+              "depth": 0,
+              "concurrency": 1,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 82.8,
+              "decode_toks_per_s_per_req": 20.78,
+              "ttft_ms": 112.73,
+              "tpot_ms": 48.11,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 24.733,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                82.8,
+                82.67,
+                82.81
+              ],
+              "depth": 0,
+              "concurrency": 4,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 356.62,
+              "decode_toks_per_s_per_req": 22.52,
+              "ttft_ms": 258.22,
+              "tpot_ms": 44.4,
+              "prompt_tokens": 67.94,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 8192,
+              "wall_s": 22.971,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                356.4,
+                356.62,
+                359.14
+              ],
+              "depth": 0,
+              "concurrency": 16,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 358.9,
+              "decode_toks_per_s_per_req": 22.6,
+              "ttft_ms": 11726.33,
+              "tpot_ms": 44.21,
+              "prompt_tokens": 68.22,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 16384,
+              "wall_s": 45.651,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                357.51,
+                358.9,
+                360.97
+              ],
+              "depth": 0,
+              "concurrency": 32,
+              "tg": 512
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad",
+            "runtime": "radiance",
+            "container": "radiance",
+            "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,1 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 16, max-model-len: 32768, kv-cache-dtype: bf16, num-speculative-tokens: 0}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-kvbf16-radiance-chat512-w7900-2gpu",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+              "launch": "launches/catalog.yaml#launches.w7900-radiance-2gpu",
+              "device": "devices/w7900.yaml",
+              "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "w7900",
+              "result_key": "w7900",
+              "image_device": "w7900",
+              "label": "Radeon PRO W7900",
+              "gpu": "Radeon PRO W7900",
+              "arch": "gfx1100",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1100"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 2
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad",
+              "source": "StillDeadcode/qwen4-35b-a3b-iq8r-rtn",
+              "revision": "7e3f4bfd8a54687af4be6066ee30508b51b7e84b",
+              "served_name": "qwen4",
+              "quantization": "IQ8R (KV bf16, 16 seqs)",
+              "files": [
+                "qwen4-35b-a3b-iq8r-df2.rad"
+              ],
+              "id": "qwen4-35b-a3b-iq8r-df2-radiance",
+              "name": "Qwen4-35B-A3B",
+              "description": "Radiance 2.7.0 serving Qwen4-35B-A3B IQ8R across two Radeon PRO W7900 GPUs (tp 2, KV bf16, max-num-seqs 16), no speculative decoding, real prompts"
+            },
+            "launch_spec": {
+              "runtime": "radiance",
+              "backend": "ROCm/HIP (Radiance engine)",
+              "container": "radiance",
+              "shell": "/bin/sh",
+              "image": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 2,
+                "tensor_parallel_size": 2
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 16,
+                "ctx": 32768,
+                "spec": "0"
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0,1",
+                "ROCR_VISIBLE_DEVICES": "0,1"
+              },
+              "client": {
+                "api": "completions",
+                "ready_timeout_s": 5400
+              },
+              "docker_args": [
+                "--init",
+                "--ulimit",
+                "memlock=-1:-1",
+                "--security-opt",
+                "seccomp=unconfined"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,1 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 16, max-model-len: 32768, kv-cache-dtype: bf16, num-speculative-tokens: 0}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+              "id": "w7900-radiance-2gpu",
+              "image_tag": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-kvbf16-radiance-chat512-w7900-2gpu",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+                "launch": "launches/catalog.yaml#launches.w7900-radiance-2gpu",
+                "device": "devices/w7900.yaml",
+                "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "image_resolved": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "image_digest": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "real-prompts",
+              "metadata": {
+                "name": "halo-arena-chat512-v1",
+                "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  512
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "warmup": 1,
+                "runs": 3,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "prompts": {
+                  "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+                  "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+                  "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+                  "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+                }
+              },
+              "id": "halo-arena-chat512-v1",
+              "file": "benchmarking/halo-arena-chat512-v1.yaml"
+            },
+            "image": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_requested": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_tag": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_resolved": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "image_digest": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-10T07:13:23Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "w7900",
+          "result_key": "w7900",
+          "image_device": "w7900",
+          "label": "Radeon PRO W7900",
+          "gpu": "Radeon PRO W7900",
+          "arch": "gfx1100",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1100"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 2
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad",
+          "source": "StillDeadcode/qwen4-35b-a3b-iq8r-rtn",
+          "revision": "7e3f4bfd8a54687af4be6066ee30508b51b7e84b",
+          "served_name": "qwen4",
+          "quantization": "IQ8R (KV bf16, 16 seqs)",
+          "files": [
+            "qwen4-35b-a3b-iq8r-df2.rad"
+          ],
+          "id": "qwen4-35b-a3b-iq8r-df2-radiance",
+          "name": "Qwen4-35B-A3B",
+          "description": "Radiance 2.7.0 serving Qwen4-35B-A3B IQ8R across two Radeon PRO W7900 GPUs (tp 2, KV bf16, max-num-seqs 16), no speculative decoding, real prompts"
+        },
+        "launch": {
+          "runtime": "radiance",
+          "backend": "ROCm/HIP (Radiance engine)",
+          "container": "radiance",
+          "shell": "/bin/sh",
+          "image": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 2,
+            "tensor_parallel_size": 2
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 16,
+            "ctx": 32768,
+            "spec": "0"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0,1",
+            "ROCR_VISIBLE_DEVICES": "0,1"
+          },
+          "client": {
+            "api": "completions",
+            "ready_timeout_s": 5400
+          },
+          "docker_args": [
+            "--init",
+            "--ulimit",
+            "memlock=-1:-1",
+            "--security-opt",
+            "seccomp=unconfined"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,1 sh -c 'mkdir -p /tmp && echo \"{server: {host: \\\"0.0.0.0\\\", port: 8000}, models: {qwen4: {model: /models/Qwen4-35B-A3B-Radiance/qwen4-35b-a3b-iq8r-df2.rad, tp: 2, max-num-seqs: 16, max-model-len: 32768, kv-cache-dtype: bf16, num-speculative-tokens: 0}}}\" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'",
+          "id": "w7900-radiance-2gpu",
+          "image_tag": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-iq8r-kvbf16-radiance-chat512-w7900-2gpu",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-iq8r-df2-radiance",
+            "launch": "launches/catalog.yaml#launches.w7900-radiance-2gpu",
+            "device": "devices/w7900.yaml",
+            "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "image_resolved": "ghcr.io/radeon-arena/radiance:2.7.0@sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "image_digest": "sha256:bb04d773ddae7dd2ad0f4d66b82f8140be32bc5331b3533747ad7cbcc28c4a14",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "real-prompts",
+          "metadata": {
+            "name": "halo-arena-chat512-v1",
+            "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              512
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "warmup": 1,
+            "runs": 3,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "prompts": {
+              "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+              "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+              "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+              "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+            }
+          },
+          "id": "halo-arena-chat512-v1",
+          "file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "profile": "halo-arena-chat512-v1",
+          "profile_file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
               "concurrency": 32
             }
           ],
@@ -138489,6 +140448,503 @@
               "depth": 0,
               "pp": 512,
               "tg": 128,
+              "concurrency": 32
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null
+        }
+      },
+      {
+        "file": "results/w7900/qwen4-35b-a3b-ud-q4-k-xl-mtp-strata-chat512-w7900.json",
+        "config_source": "matrix",
+        "spec_files": {
+          "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-mtp-strata-chat512-w7900",
+          "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+          "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+          "device": "devices/w7900.yaml",
+          "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+          "legacy_recipe": null
+        },
+        "matrix_file": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-mtp-strata-chat512-w7900",
+        "model_file": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+        "launch_file": "launches/catalog.yaml#launches.strata-docker-0229",
+        "device_file": "devices/w7900.yaml",
+        "benchmark_file": "benchmarking/halo-arena-chat512-v1.yaml",
+        "recipe_file": null,
+        "recipe": {
+          "recipe_version": "3",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon PRO W7900, MTP drafter on (DRAFTING=mtp, model fetched by Strata), real prompts",
+          "metadata": {
+            "quantization": "UD-Q4_K_XL + MTP"
+          },
+          "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "model_revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+          "served_model_name": "strata-bench",
+          "model_patches": [],
+          "runtime": "strata",
+          "container": "strata",
+          "image": {
+            "by_device": {
+              "halo": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx1151@sha256:99fa7f82142717f057c1640b06d9e8425eff94e45d81d1d86b3cfa9e716054c9"
+              },
+              "r9700": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x@sha256:489338ffb89259109651d17ba78b6221994b4db1f4dac366460fc92f3636c151"
+              },
+              "w7900": {
+                "ref": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e"
+              }
+            },
+            "build": {
+              "enabled": false
+            }
+          },
+          "image_tag": null,
+          "benchmark_ctx": null,
+          "mods": [],
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "DRAFTING": "mtp"
+          },
+          "command": "env FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run"
+        },
+        "data": {
+          "profile": "halo-arena-chat512-v1",
+          "framework": "real-prompts",
+          "methodology": {
+            "version": 1,
+            "api": "chat",
+            "prompts": "real tasks from the profile (args.prompts), each request prefixed 'Request i. '",
+            "output": "greedy, at most 512 tokens, the answer may end earlier (no ignore_eos)",
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "decode_toks_per_s": "all completion tokens / wall time of the run (median of runs)",
+            "decode_toks_per_s_per_req": "median over requests of (tokens - 1) / (last - first token time); concurrency 1: median over tasks of each task's median",
+            "acceptance": "llama.cpp timings draft_n_accepted / draft_n, or vLLM spec_decode counters"
+          },
+          "measurements": [
+            {
+              "decode_toks_per_s": 109.65,
+              "decode_toks_per_s_per_req": 117.84,
+              "ttft_ms": 105.44,
+              "tpot_ms": 8.93,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 18.678,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": {
+                "source": "llama.cpp timings",
+                "draft_tokens": 1513,
+                "accepted_tokens": 1169,
+                "rate": 0.773
+              },
+              "decode_toks_per_s_runs": [
+                106.04,
+                109.65,
+                109.77
+              ],
+              "tasks": {
+                "code": {
+                  "decode_tps_median": 127.51,
+                  "tokens": 512
+                },
+                "prose": {
+                  "decode_tps_median": 91.78,
+                  "tokens": 512
+                },
+                "explain": {
+                  "decode_tps_median": 108.17,
+                  "tokens": 512
+                },
+                "sql": {
+                  "decode_tps_median": 128.8,
+                  "tokens": 512
+                }
+              },
+              "depth": 0,
+              "concurrency": 1,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 130.87,
+              "decode_toks_per_s_per_req": 33.35,
+              "ttft_ms": 290.45,
+              "tpot_ms": 29.98,
+              "prompt_tokens": 67.5,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 73,
+              "output_tokens": 2048,
+              "wall_s": 15.649,
+              "requests_ok": 4,
+              "requests_total": 4,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                125.9,
+                130.87,
+                130.9
+              ],
+              "depth": 0,
+              "concurrency": 4,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 124.81,
+              "decode_toks_per_s_per_req": 32.06,
+              "ttft_ms": 25167.57,
+              "tpot_ms": 31.17,
+              "prompt_tokens": 67.94,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 8192,
+              "wall_s": 65.634,
+              "requests_ok": 16,
+              "requests_total": 16,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                126.93,
+                124.81,
+                124.45
+              ],
+              "depth": 0,
+              "concurrency": 16,
+              "tg": 512
+            },
+            {
+              "decode_toks_per_s": 123.97,
+              "decode_toks_per_s_per_req": 31.74,
+              "ttft_ms": 58578.86,
+              "tpot_ms": 31.44,
+              "prompt_tokens": 68.22,
+              "prompt_tokens_min": 56,
+              "prompt_tokens_max": 74,
+              "output_tokens": 16384,
+              "wall_s": 132.161,
+              "requests_ok": 32,
+              "requests_total": 32,
+              "acceptance": null,
+              "decode_toks_per_s_runs": [
+                124.82,
+                123.97,
+                123.94
+              ],
+              "depth": 0,
+              "concurrency": 32,
+              "tg": 512
+            }
+          ],
+          "failed_points": 0,
+          "skipped_points": 0,
+          "max_context": null,
+          "meta": {
+            "recipe": "Qwen4-35B-A3B",
+            "model": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+            "runtime": "strata",
+            "container": "strata",
+            "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 DRAFTING=mtp env FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+            "config_source": "matrix",
+            "spec_files": {
+              "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-mtp-strata-chat512-w7900",
+              "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+              "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+              "device": "devices/w7900.yaml",
+              "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+              "legacy_recipe": null
+            },
+            "device": {
+              "spec_version": "1",
+              "id": "w7900",
+              "result_key": "w7900",
+              "image_device": "w7900",
+              "label": "Radeon PRO W7900",
+              "gpu": "Radeon PRO W7900",
+              "arch": "gfx1100",
+              "runner_labels": [
+                "self-hosted",
+                "gfx1100"
+              ],
+              "topology": {
+                "kind": "single-node",
+                "default_gpu_count": 1,
+                "runner_capacity": 2
+              }
+            },
+            "model_spec": {
+              "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+              "source": "unsloth/Qwen4-35B-A3B-GGUF",
+              "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+              "served_name": "strata-bench",
+              "quantization": "UD-Q4_K_XL + MTP",
+              "strata": {
+                "family": "qwen4-35b-a3b",
+                "model": "UD-Q4_K_XL",
+                "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+              },
+              "id": "qwen4-35b-a3b-ud-q4-k-xl",
+              "name": "Qwen4-35B-A3B",
+              "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon PRO W7900, MTP drafter on (DRAFTING=mtp, model fetched by Strata), real prompts"
+            },
+            "launch_spec": {
+              "runtime": "strata",
+              "backend": "ROCm/HIP (Strata engine)",
+              "container": "strata",
+              "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+              "topology": {
+                "node_count": 1,
+                "gpu_count": 1,
+                "tensor_parallel_size": 1
+              },
+              "defaults": {
+                "port": 8000,
+                "host": "0.0.0.0",
+                "nseq": 4,
+                "ctx": 32768,
+                "tune": "quick"
+              },
+              "env": {
+                "HIP_VISIBLE_DEVICES": "0",
+                "ROCR_VISIBLE_DEVICES": "0",
+                "DRAFTING": "mtp"
+              },
+              "client": {
+                "api": "chat",
+                "api_key": "radeonrun-local-bench",
+                "ready_timeout_s": 7200
+              },
+              "docker_args": [
+                "--ulimit",
+                "memlock=-1:-1",
+                "--shm-size",
+                "2g"
+              ],
+              "mods": [],
+              "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 DRAFTING=mtp env FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+              "id": "strata-docker-0229",
+              "image_tag": "sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+              "config_source": "matrix",
+              "spec_files": {
+                "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-mtp-strata-chat512-w7900",
+                "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+                "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+                "device": "devices/w7900.yaml",
+                "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+                "legacy_recipe": null
+              },
+              "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+              "image_resolved": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+              "image_digest": "sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+              "served_by": "remote"
+            },
+            "benchmark_spec": {
+              "framework": "real-prompts",
+              "metadata": {
+                "name": "halo-arena-chat512-v1",
+                "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+                "version": "1"
+              },
+              "args": {
+                "depth": [
+                  0
+                ],
+                "pp": [
+                  512
+                ],
+                "tg": [
+                  512
+                ],
+                "concurrency": [
+                  1,
+                  4,
+                  16,
+                  32
+                ],
+                "warmup": 1,
+                "runs": 3,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "prompts": {
+                  "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+                  "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+                  "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+                  "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+                }
+              },
+              "id": "halo-arena-chat512-v1",
+              "file": "benchmarking/halo-arena-chat512-v1.yaml"
+            },
+            "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+            "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+            "image_tag": "sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+            "image_resolved": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+            "image_digest": "sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+            "served_by": "remote"
+          },
+          "generated_at": "2026-12-10T06:53:13Z"
+        },
+        "device": {
+          "spec_version": "1",
+          "id": "w7900",
+          "result_key": "w7900",
+          "image_device": "w7900",
+          "label": "Radeon PRO W7900",
+          "gpu": "Radeon PRO W7900",
+          "arch": "gfx1100",
+          "runner_labels": [
+            "self-hosted",
+            "gfx1100"
+          ],
+          "topology": {
+            "kind": "single-node",
+            "default_gpu_count": 1,
+            "runner_capacity": 2
+          }
+        },
+        "model": {
+          "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "unsloth/Qwen4-35B-A3B-GGUF",
+          "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+          "served_name": "strata-bench",
+          "quantization": "UD-Q4_K_XL + MTP",
+          "strata": {
+            "family": "qwen4-35b-a3b",
+            "model": "UD-Q4_K_XL",
+            "path": "/models/Qwen4-35B-A3B/UD-Q4_K_XL"
+          },
+          "id": "qwen4-35b-a3b-ud-q4-k-xl",
+          "name": "Qwen4-35B-A3B",
+          "description": "Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon PRO W7900, MTP drafter on (DRAFTING=mtp, model fetched by Strata), real prompts"
+        },
+        "launch": {
+          "runtime": "strata",
+          "backend": "ROCm/HIP (Strata engine)",
+          "container": "strata",
+          "image": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+          "topology": {
+            "node_count": 1,
+            "gpu_count": 1,
+            "tensor_parallel_size": 1
+          },
+          "defaults": {
+            "port": 8000,
+            "host": "0.0.0.0",
+            "nseq": 4,
+            "ctx": 32768,
+            "tune": "quick"
+          },
+          "env": {
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "DRAFTING": "mtp"
+          },
+          "client": {
+            "api": "chat",
+            "api_key": "radeonrun-local-bench",
+            "ready_timeout_s": 7200
+          },
+          "docker_args": [
+            "--ulimit",
+            "memlock=-1:-1",
+            "--shm-size",
+            "2g"
+          ],
+          "mods": [],
+          "command": "env HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0 DRAFTING=mtp env FAMILY=qwen4-35b-a3b MODEL=UD-Q4_K_XL PORT=8000 CONTEXT=32768 API_KEY=radeonrun-local-bench VISION=off TUNE=quick STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run",
+          "id": "strata-docker-0229",
+          "image_tag": "sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+          "config_source": "matrix",
+          "spec_files": {
+            "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-ud-q4-k-xl-mtp-strata-chat512-w7900",
+            "model": "models/catalog.yaml#models.qwen4-35b-a3b-ud-q4-k-xl",
+            "launch": "launches/catalog.yaml#launches.strata-docker-0229",
+            "device": "devices/w7900.yaml",
+            "benchmark": "benchmarking/halo-arena-chat512-v1.yaml",
+            "legacy_recipe": null
+          },
+          "image_requested": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+          "image_resolved": "ghcr.io/niko1221/strata:0.2.29-rocm-gfx110x@sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+          "image_digest": "sha256:a167e343a7e5ff25dd9f74f4101c3a57b277893fc13ffb95a2bb0f1fb8e6ed8e",
+          "served_by": "remote"
+        },
+        "benchmark": {
+          "framework": "real-prompts",
+          "metadata": {
+            "name": "halo-arena-chat512-v1",
+            "description": "halo-arena real prompts (4 tasks, chat, thinking off, greedy, up to 512 output tokens)",
+            "version": "1"
+          },
+          "args": {
+            "depth": [
+              0
+            ],
+            "pp": [
+              512
+            ],
+            "tg": [
+              512
+            ],
+            "concurrency": [
+              1,
+              4,
+              16,
+              32
+            ],
+            "warmup": 1,
+            "runs": 3,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "prompts": {
+              "code": "Write a complete Python implementation of an LRU cache class with get/put in O(1), using a dict and a doubly linked list, followed by pytest unit tests covering eviction order and capacity edge cases. Output only code.",
+              "prose": "Write a 700-word essay about how the printing press changed Europe between 1450 and 1600, covering religion, science, and literacy. Use plain paragraphs, no headings.",
+              "explain": "Explain step by step how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use short paragraphs.",
+              "sql": "Write a PostgreSQL schema for a small online bookstore (authors, books, customers, orders, order items, reviews) with primary and foreign keys, then five example queries with a one-line comment each. Output only SQL."
+            }
+          },
+          "id": "halo-arena-chat512-v1",
+          "file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "profile": "halo-arena-chat512-v1",
+          "profile_file": "benchmarking/halo-arena-chat512-v1.yaml",
+          "schedule": null,
+          "measurement_count": 4,
+          "point_params": [
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 1
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 4
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
+              "concurrency": 16
+            },
+            {
+              "depth": 0,
+              "pp": null,
+              "tg": 512,
               "concurrency": 32
             }
           ],
