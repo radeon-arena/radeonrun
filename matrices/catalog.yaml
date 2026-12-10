@@ -826,9 +826,10 @@ matrices:
 
   # Qwen4-35B-A3B on Strata (12-09). Strata has run Qwen4 since 0.2.26 (AMD engine in 0.2.27); these
   # rows use 0.2.29 and its recommended size, UD-Q4_K_XL, with drafting off like every other Qwen4
-  # leaderboard row (DRAFTING=off; Strata's default would use the MTP layer). The engine still
-  # reports a few "suffix drafts" with DRAFTING=off (Strix Halo, 12-09: 5 to 9 of 128 tokens in the
-  # single requests its log itemises); its docs/DOCKER.md lists no setting for them. The llama.cpp rows
+  # leaderboard row (DRAFTING=off: no MTP / DFlash2 drafter). The engine is still started with
+  # `--spec 2` and reports "suffix drafts" with DRAFTING=off (Strix Halo, 12-09: 5 to 9 of 128
+  # tokens in the single requests its log itemises; W7900, 12-10: 0.40 of the drafted tokens
+  # accepted at c=1 with real prompts); its docs/DOCKER.md lists no setting for them. The llama.cpp rows
   # serve the same two files with the llama.cpp build of the other Qwen4 rows.
   qwen4-35b-a3b-ud-q4-k-xl-strata:
     name: Qwen4-35B-A3B
@@ -881,6 +882,71 @@ matrices:
     launch: {ref: halo-radiance-1gpu}
     device: halo
     benchmark: halo-arena-v1
+
+  # Qwen4-35B-A3B with real prompts (12-10) for the engines added on 12-09, so their rows sit next to
+  # llama.cpp's off / on pairs. Radiance drafts with the container's DFlash2 drafter
+  # (num-speculative-tokens auto, the engine default): that loads on Strix Halo; on W7900 (one card
+  # and two) 2.7.0 stops at load with "weight 'dflash.draft_head.weight' is wanted in two stored
+  # forms", so those two matrices have no result. Strata has one row per device: 0.2.29 has no
+  # drafter for Qwen4 to switch (DRAFTING=mtp and the default auto both log "Drafting: off (DFlash2
+  # is for Qwen3.8-Flash-Next only)" and start the engine exactly like DRAFTING=off, W7900 12-10),
+  # while the `--spec 2` suffix drafts are always on.
+  qwen4-35b-a3b-iq4r-v4-radiance-chat512-halo:
+    name: Qwen4-35B-A3B
+    description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on Strix Halo (tp 1, n-gram table on disk), no speculative decoding, real prompts
+    model: qwen4-35b-a3b-iq4r-v4-df2-radiance
+    launch: {ref: halo-radiance-1gpu}
+    device: halo
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq4r-v4-dflash2-radiance-chat512-halo:
+    name: Qwen4-35B-A3B
+    description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on Strix Halo (tp 1, n-gram table on disk), DFlash2 speculative decoding (num-speculative-tokens auto), real prompts
+    model: {ref: qwen4-35b-a3b-iq4r-v4-df2-radiance, quantization: IQ4R-V4 + DFlash2}
+    launch: {ref: halo-radiance-1gpu, defaults: {spec: auto}}
+    device: halo
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-ud-q4-k-xl-strata-chat512:
+    name: Qwen4-35B-A3B
+    description: Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on Strix Halo, DRAFTING=off (engine suffix drafts stay on), real prompts
+    model: qwen4-35b-a3b-ud-q4-k-xl
+    launch: {ref: strata-docker-0229, env: {DRAFTING: "off"}}
+    device: halo
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq4r-v4-radiance-chat512-w7900:
+    name: Qwen4-35B-A3B
+    description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on one Radeon PRO W7900 (tp 1, n-gram table on disk), no speculative decoding, real prompts
+    model: qwen4-35b-a3b-iq4r-v4-df2-radiance
+    launch: {ref: w7900-radiance-1gpu}
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq4r-v4-dflash2-radiance-chat512-w7900:
+    name: Qwen4-35B-A3B
+    description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on one Radeon PRO W7900 (tp 1, n-gram table on disk), DFlash2 speculative decoding (num-speculative-tokens auto), real prompts
+    model: {ref: qwen4-35b-a3b-iq4r-v4-df2-radiance, quantization: IQ4R-V4 + DFlash2}
+    launch: {ref: w7900-radiance-1gpu, defaults: {spec: auto}}
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq8r-radiance-chat512-w7900-2gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ8R across two Radeon PRO W7900 GPUs (tp 2), no speculative decoding, real prompts
+    model: qwen4-35b-a3b-iq8r-df2-radiance
+    launch: {ref: w7900-radiance-2gpu}
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq8r-dflash2-radiance-chat512-w7900-2gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ8R across two Radeon PRO W7900 GPUs (tp 2), DFlash2 speculative decoding (engine default), real prompts
+    model: qwen4-35b-a3b-iq8r-df2-radiance-dflash2
+    launch: {ref: w7900-radiance-2gpu, defaults: {spec: auto}}
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-ud-q4-k-xl-strata-chat512-w7900:
+    name: Qwen4-35B-A3B
+    description: Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon PRO W7900, DRAFTING=off (engine suffix drafts stay on), real prompts
+    model: qwen4-35b-a3b-ud-q4-k-xl
+    launch: {ref: strata-docker-0229, env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0", DRAFTING: "off"}}
+    device: w7900
+    benchmark: halo-arena-chat512-v1
 
   # Qwen4-35B-A3B on vLLM (12-09): Qwen's FP8 release on upstream's ROCm nightly, no speculative decoding.
   qwen4-35b-a3b-fp8-vllm:

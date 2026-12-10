@@ -83,6 +83,10 @@ launches:
     env:
       HIP_VISIBLE_DEVICES: "0"
       ROCR_VISIBLE_DEVICES: "0"
+      # As halo-radiance-1gpu: with the IQR-V4 pack (bf16 hyper-connection mixing matrices) libr3d
+      # has no device kernel for the fused hc_write_read op, and without this the load stops with
+      # "... was placed on the mapped tier ... (widened at load)" (W7900, 12-10).
+      RADIANCE_HC_WRITE_READ: "0"
     client: {api: completions, ready_timeout_s: 5400}
     docker_args: ["--init", "--ulimit", "memlock=-1:-1", "--security-opt", "seccomp=unconfined"]
     mods: []
