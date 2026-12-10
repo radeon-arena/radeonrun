@@ -885,16 +885,16 @@ matrices:
 
   # Qwen4-35B-A3B with real prompts (12-10) for the engines added on 12-09, so their rows sit next to
   # llama.cpp's off / on pairs. Radiance drafts with the container's DFlash2 drafter
-  # (num-speculative-tokens auto, the engine default): that loads on Strix Halo; on W7900 (one card
-  # and two) 2.7.0 stops at load with "weight 'dflash.draft_head.weight' is wanted in two stored
-  # forms", so those two matrices have no result.
-  # Strata's MTP drafter (DRAFTING=mtp) was on only where Strata fetched the model itself: Strix
-  # Halo, no MODEL_PATH, log "Drafting: MTP", engine started with `--mtp .../mtp-rt --spec 3`. With
-  # local files (MODEL_PATH, W7900) DRAFTING=mtp and the default auto both log "Drafting: off" and
-  # start the engine exactly like DRAFTING=off, so W7900 has the off row only; whether that comes
-  # from MODEL_PATH or from the RX 7000 engine package was not determined. With DRAFTING=off the
-  # engine still runs `--spec 2` suffix drafts. The Strix Halo Strata rows (12-09 and 12-10) were
-  # all measured with Strata's own download, not MODEL_PATH.
+  # (num-speculative-tokens auto, the engine default): that loads on Strix Halo. On W7900 2.7.0
+  # stops at load with those defaults ("weight 'dflash.draft_head.weight' is wanted in two stored
+  # forms"), so the two default-setting W7900 matrices have no result; the *-kvbf16-* pairs below
+  # are the settings that do load there.
+  # Strata's MTP drafter needs DRAFTING=mtp AND Strata fetching the model itself (no MODEL_PATH):
+  # log "Drafting: MTP", engine started with `--mtp .../mtp-rt --spec 3` (Strix Halo and W7900).
+  # With local files (MODEL_PATH) DRAFTING=mtp and the default auto both log "Drafting: off" and
+  # start the engine exactly like DRAFTING=off (W7900). With DRAFTING=off the engine still runs
+  # `--spec 2` suffix drafts. The Strix Halo Strata rows (12-09 and 12-10) were all measured with
+  # Strata's own download, not MODEL_PATH.
   qwen4-35b-a3b-iq4r-v4-radiance-chat512-halo:
     name: Qwen4-35B-A3B
     description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on Strix Halo (tp 1, n-gram table on disk), no speculative decoding, real prompts
@@ -989,6 +989,63 @@ matrices:
     description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on one Radeon PRO W7900 (tp 1, n-gram table on disk), DFlash2 speculative decoding (num-speculative-tokens auto), real prompts
     model: {ref: qwen4-35b-a3b-iq4r-v4-df2-radiance, quantization: IQ4R-V4 + DFlash2}
     launch: {ref: w7900-radiance-1gpu, defaults: {spec: auto}}
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-ud-q4-k-xl-mtp-strata-chat512-w7900:
+    name: Qwen4-35B-A3B
+    description: Strata 0.2.29 serving Qwen4-35B-A3B UD-Q4_K_XL on one Radeon PRO W7900, MTP drafter on (DRAFTING=mtp, model fetched by Strata), real prompts
+    model: {ref: qwen4-35b-a3b-ud-q4-k-xl, quantization: UD-Q4_K_XL + MTP}
+    launch:
+      ref: strata-docker-0229
+      env: {HIP_VISIBLE_DEVICES: "0", ROCR_VISIBLE_DEVICES: "0", DRAFTING: "mtp"}
+      command: env FAMILY={model.strata.family} MODEL={model.strata.model} PORT={port} CONTEXT={ctx} API_KEY=radeonrun-local-bench VISION=off TUNE={tune} STRATA_ENGINE_READY_S=3600 /opt/strata/entrypoint.sh run
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  # W7900, DFlash2 (12-10). Two things stop Radiance 2.7.0 loading the drafter there: with an int8
+  # KV cache libr3d has no kernel for the drafter's windowed attention ("attn_paged ... kv_dtype in
+  # {bf16}, have i8"), and at max-num-seqs 32 (3 or 7 drafts, either KV cache) the draft head
+  # resolves to two kernels ("wanted in two stored forms"). With kv-cache-dtype bf16, max-num-seqs
+  # 16 (8 also loads) and 3 drafts it loads. The off rows use the same KV cache and max-num-seqs,
+  # so each pair differs only in drafting; the profile's 32-concurrency point queues behind 16
+  # sequences in all four rows.
+  qwen4-35b-a3b-iq4r-v4-kvbf16-radiance-chat512-w7900:
+    name: Qwen4-35B-A3B
+    description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on one Radeon PRO W7900 (tp 1, KV bf16, max-num-seqs 16), no speculative decoding, real prompts
+    model: {ref: qwen4-35b-a3b-iq4r-v4-df2-radiance, quantization: "IQ4R-V4 (KV bf16, 16 seqs)"}
+    launch:
+      ref: w7900-radiance-1gpu
+      defaults: {nseq: 16}
+      command: 'sh -c ''mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 1, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: bf16, ngram-placement: disk, num-speculative-tokens: {spec}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'''
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq4r-v4-dflash2-kvbf16-radiance-chat512-w7900:
+    name: Qwen4-35B-A3B
+    description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ4R-V4 on one Radeon PRO W7900 (tp 1, KV bf16, max-num-seqs 16), DFlash2 speculative decoding with 3 drafts, real prompts
+    model: {ref: qwen4-35b-a3b-iq4r-v4-df2-radiance, quantization: "IQ4R-V4 + DFlash2 (3 tokens, KV bf16, 16 seqs)"}
+    launch:
+      ref: w7900-radiance-1gpu
+      defaults: {nseq: 16, spec: "3"}
+      command: 'sh -c ''mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 1, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: bf16, ngram-placement: disk, num-speculative-tokens: {spec}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'''
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq8r-kvbf16-radiance-chat512-w7900-2gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ8R across two Radeon PRO W7900 GPUs (tp 2, KV bf16, max-num-seqs 16), no speculative decoding, real prompts
+    model: {ref: qwen4-35b-a3b-iq8r-df2-radiance, quantization: "IQ8R (KV bf16, 16 seqs)"}
+    launch:
+      ref: w7900-radiance-2gpu
+      defaults: {nseq: 16}
+      command: 'sh -c ''mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 2, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: bf16, num-speculative-tokens: {spec}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'''
+    device: w7900
+    benchmark: halo-arena-chat512-v1
+  qwen4-35b-a3b-iq8r-dflash2-kvbf16-radiance-chat512-w7900-2gpu:
+    name: Qwen4-35B-A3B
+    description: Radiance 2.7.0 serving Qwen4-35B-A3B IQ8R across two Radeon PRO W7900 GPUs (tp 2, KV bf16, max-num-seqs 16), DFlash2 speculative decoding with 3 drafts, real prompts
+    model: {ref: qwen4-35b-a3b-iq8r-df2-radiance, quantization: "IQ8R + DFlash2 (3 tokens, KV bf16, 16 seqs)"}
+    launch:
+      ref: w7900-radiance-2gpu
+      defaults: {nseq: 16, spec: "3"}
+      command: 'sh -c ''mkdir -p /tmp && echo "{server: {host: \"{host}\", port: {port}}, models: {{model.served_name}: {model: {model.path}, tp: 2, max-num-seqs: {nseq}, max-model-len: {ctx}, kv-cache-dtype: bf16, num-speculative-tokens: {spec}}}}" > /tmp/radiance.yaml && cat /tmp/radiance.yaml && exec radiance --config /tmp/radiance.yaml'''
     device: w7900
     benchmark: halo-arena-chat512-v1
   qwen4-35b-a3b-iq8r-radiance-chat512-w7900-2gpu:
