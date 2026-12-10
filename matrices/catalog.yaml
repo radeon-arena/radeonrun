@@ -929,7 +929,7 @@ matrices:
   # Strata 0.2.29 on one R9700 (12-09, card 6 of the eight-card host): Unsloth UD-Q4_K_XL (files at
   # unsloth/Qwen4-35B-A3B-GGUF 252c8a4) and Strata's own Ultra build, Strata's own choice of
   # request slots (UD-Q4_K_XL: 4; Ultra: 1, so its total throughput does not grow with concurrency).
-  # VRAM held: UD-Q4_K_XL 26.2 GiB, Ultra with the MTP layer 31.0 GiB. With DRAFTING=mtp and
+  # VRAM held: UD-Q4_K_XL 25.6 GiB (26.6 GiB with the MTP layer), Ultra with the MTP layer 30.2 GiB. With DRAFTING=mtp and
   # MODEL_PATH set, UD-Q4_K_XL served with "Drafting: off" (twice, 12-09: setup builds no draft
   # layer from files it did not download), so its MTP row lets Strata fetch the model, as on Halo.
   qwen4-35b-a3b-ud-q4-k-xl-strata-r9700:
