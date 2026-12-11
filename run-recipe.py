@@ -14,6 +14,7 @@ Examples:
 
 import argparse
 import functools
+import glob
 import json
 import os
 import re
@@ -739,6 +740,22 @@ def _serve_ctx_for_recipe(recipe: dict, container: str, nseq: int | None = None,
     return max(default_ctx or 0, per_request * max(1, slots))
 
 
+def _render_nodes(devices: list[str], root: str = "/sys/class/kfd/kfd/topology/nodes") -> list[str]:
+    """/dev/dri render node of each HIP / ROCr GPU index, from the KFD topology."""
+    minors = []
+    for path in sorted(glob.glob(f"{root}/*/properties"), key=lambda p: int(p.split("/")[-2])):
+        props = dict(line.split()[:2] for line in Path(path).read_text().splitlines() if len(line.split()) >= 2)
+        # CPU-only KFD nodes have no render node and take no HIP index.
+        if int(props.get("simd_count", 0)) > 0 and int(props.get("drm_render_minor", 0)) > 0:
+            minors.append(int(props["drm_render_minor"]))
+    nodes = []
+    for device in devices:
+        if not device.isdigit() or int(device) >= len(minors):
+            raise ValueError(f"GPU index {device!r} is not one of the {len(minors)} GPU(s) in {root}")
+        nodes.append(f"/dev/dri/renderD{minors[int(device)]}")
+    return nodes
+
+
 def _apply_visible_devices(recipe: dict, spec: str) -> None:
     """Pin one run to explicit GPU indices, leaving the committed launch spec intact."""
     devices = [item.strip() for item in spec.split(",") if item.strip()]
@@ -749,6 +766,18 @@ def _apply_visible_devices(recipe: dict, spec: str) -> None:
     if len(devices) != expected:
         raise ValueError(f"lists {len(devices)} GPU(s) but the launch topology declares {expected}")
     value = ",".join(devices)
+    if str((recipe.get("_launch") or {}).get("backend") or "").lower() == "vulkan":
+        # Vulkan numbers the cards by PCI address, not like HIP (on the four-card R9700 host
+        # HIP 0 is Vulkan3), and the HIP/ROCR variables mean nothing to it. The indices given
+        # here stay HIP indices, as everywhere else; the container is handed only the render
+        # nodes of those cards, so inside it they are Vulkan0..N-1 whatever the host order is.
+        recipe["_dri_devices"] = _render_nodes(devices)
+        for scope in (recipe, recipe.get("_launch") or {}):
+            env = scope.get("env")
+            if isinstance(env, dict):
+                env["GGML_VK_VISIBLE_DEVICES"] = ",".join(str(index) for index in range(len(devices)))
+        print(f"[gpu] pinned to devices {value} ({' '.join(recipe['_dri_devices'])})")
+        return
     # ROCR_VISIBLE_DEVICES filters physical agents and HIP_VISIBLE_DEVICES filters
     # again on top of that result, so HIP has to index into the already-filtered
     # set. Writing the physical list to both silently drops GPUs whenever the pin
@@ -846,7 +875,9 @@ def main() -> int:
     parser.add_argument("--visible-devices", default=None,
                         help="Comma-separated GPU indices to expose for this run, e.g. '2,3'. "
                              "Overrides the launch HIP/ROCR visible device set so a busy GPU "
-                             "can be avoided without editing the launch spec.")
+                             "can be avoided without editing the launch spec. The indices are "
+                             "HIP indices for Vulkan launches too (Vulkan orders the cards "
+                             "differently; the container gets only those cards' render nodes).")
     parser.add_argument("--tag", default=None,
                         help="Override the selected image tag for a one-off run")
     parser.add_argument("--image", default=None,
@@ -954,6 +985,8 @@ def main() -> int:
     shell = str((recipe.get("_launch") or {}).get("shell") or recipe.get("shell") or "").strip()
     if shell:
         extra += f"DOCKER_SHELL={shlex.quote(shell)} "
+    if recipe.get("_dri_devices"):
+        extra += f"AMD_DRI_DEVICES={shlex.quote(' '.join(recipe['_dri_devices']))} "
     full = f'{extra}CONTAINER={container_name} IMAGE={container} {launch} --solo -p {port}:{port} exec {inner}'
 
     if args.hf_token:

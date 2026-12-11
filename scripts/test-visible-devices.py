@@ -49,6 +49,35 @@ def main() -> int:
     assert multi["env"]["ROCR_VISIBLE_DEVICES"] == "0,2,3", multi
     assert multi["env"]["HIP_VISIBLE_DEVICES"] == "0,1,2", multi
 
+    # A Vulkan launch is pinned by handing the container only the render nodes of the picked
+    # cards: Vulkan orders cards by PCI address, HIP by KFD node (first node is the CPU).
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        for node, (simd, minor) in enumerate([(0, 0), (128, 128), (128, 129), (128, 131)]):
+            folder = Path(tmp) / str(node)
+            folder.mkdir()
+            (folder / "properties").write_text(f"cpu_cores_count 0\nsimd_count {simd}\ndrm_render_minor {minor}\n")
+        assert runner._render_nodes(["0", "2"], tmp) == ["/dev/dri/renderD128", "/dev/dri/renderD131"]
+        try:
+            runner._render_nodes(["3"], tmp)
+        except ValueError as exc:
+            assert "not one of the 3 GPU(s)" in str(exc)
+        else:
+            raise AssertionError("an index past the last GPU must be rejected")
+        vulkan = recipe(1, 1)
+        vulkan["_launch"]["backend"] = "Vulkan"
+        for scope in (vulkan, vulkan["_launch"]):
+            scope["env"] = {"GGML_VK_VISIBLE_DEVICES": "0"}
+        real = runner._render_nodes
+        runner._render_nodes = lambda devices: real(devices, tmp)
+        try:
+            runner._apply_visible_devices(vulkan, "2")
+        finally:
+            runner._render_nodes = real
+        assert vulkan["_dri_devices"] == ["/dev/dri/renderD131"], vulkan
+        for scope in (vulkan, vulkan["_launch"]):
+            assert scope["env"] == {"GGML_VK_VISIBLE_DEVICES": "0"}, scope
+
     # The device count must match what the launch topology declares.
     assert "declares 1" in rejects("0,2", 1)
     assert "declares 2" in rejects("3", 2)

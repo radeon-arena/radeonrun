@@ -18,6 +18,8 @@ set -euo pipefail
 #   HF_HOME              host HF cache              (default: ~/.cache/huggingface)
 #   HIP_VISIBLE_DEVICES  GPU index to expose        (optional)
 #   ROCR_VISIBLE_DEVICES GPU index to expose        (optional)
+#   AMD_DRI_DEVICES      /dev/dri nodes to pass     (optional, space separated; default: all of /dev/dri.
+#                        Vulkan sees every card whose render node is passed, so this pins a Vulkan run)
 #   RADEONRUN_DOCKER     docker command override    (optional, e.g. "sudo -n docker")
 
 IMAGE="${IMAGE:-ghcr.io/radeon-arena/halo-vllm:latest}"
@@ -41,8 +43,10 @@ fi
 
 # AMD ROCm GPU passthrough. Numeric GIDs work even when minimal images do not
 # define video/render group names.
-AMD_DEVICES=(--device /dev/kfd --device /dev/dri
-             --security-opt seccomp=unconfined --ipc host)
+AMD_DEVICES=(--device /dev/kfd)
+read -r -a dri_devices <<< "${AMD_DRI_DEVICES:-/dev/dri}"
+for node in "${dri_devices[@]}"; do AMD_DEVICES+=(--device "$node"); done
+AMD_DEVICES+=(--security-opt seccomp=unconfined --ipc host)
 for group in video render; do
   gid="$(getent group "$group" | cut -d: -f3 || true)"
   [[ -n "$gid" ]] && AMD_DEVICES+=(--group-add "$gid")

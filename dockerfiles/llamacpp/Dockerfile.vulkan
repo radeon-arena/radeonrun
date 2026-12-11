@@ -1,0 +1,44 @@
+# llama.cpp with the Vulkan backend (no ROCm), for Radeon cards through Mesa RADV.
+#
+# Ubuntu 24.04 ships Mesa 25.2; RADV in Mesa 26 is clearly faster on RDNA4 for MoE models
+# (R9700, Qwen3.6-35B-A3B UD-Q4_K_M, one request: 110 tok/s on 25.2.8, 137 tok/s on 26.3.1,
+# 12-11), so the runtime stage takes Mesa from the kisak-mesa PPA. That PPA is a third-party
+# package source; the published image is pinned by digest, and `/app/VERSIONS` records the
+# Mesa package version that ended up in it.
+#
+# Build context: this file plus the llama.cpp source tarball of the tag, e.g.
+#   curl -L -o llama.cpp-b13145.tar.gz https://github.com/ggml-org/llama.cpp/archive/refs/tags/b13145.tar.gz
+#   (b13145: sha256 1fbf44b5e9cdee30420af9953fe65ce09a817a4a4d009bfd65ed546085f2c560)
+#   docker build -f Dockerfile.vulkan --build-arg LLAMA_TAG=b13145 -t llamacpp-vulkan:b13145 .
+FROM ubuntu:24.04 AS build
+ARG LLAMA_TAG=b13145
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
+      ca-certificates cmake build-essential libvulkan-dev glslc spirv-headers && \
+    rm -rf /var/lib/apt/lists/*
+COPY llama.cpp-${LLAMA_TAG}.tar.gz /tmp/src.tar.gz
+# GitHub tag tarballs carry the commit in the pax header (what `git get-tar-commit-id` reads).
+RUN mkdir /src /app && tar -xzf /tmp/src.tar.gz -C /src --strip-components=1 && \
+    gzip -dc /tmp/src.tar.gz | head -c 4096 | grep -ao 'comment=[0-9a-f]\{40\}' | head -n 1 | cut -d= -f2 > /app/commit.txt && \
+    test "$(wc -c < /app/commit.txt)" -eq 41 && \
+    cmake -S /src -B /build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+      -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_NUMBER="${LLAMA_TAG#b}" \
+      -DLLAMA_BUILD_COMMIT="$(cut -c1-7 /app/commit.txt)" && \
+    cmake --build /build --config Release -j"$(nproc)" --target llama-server llama-bench llama-cli && \
+    cp /build/bin/llama-server /build/bin/llama-bench /build/bin/llama-cli /app/
+
+FROM ubuntu:24.04
+ARG LLAMA_TAG=b13145
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
+      ca-certificates curl software-properties-common gpg-agent && \
+    add-apt-repository -y ppa:kisak/kisak-mesa && apt-get update -qq && \
+    apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers libvulkan1 vulkan-tools libgomp1 && \
+    apt-get purge -y -qq software-properties-common gpg-agent && apt-get autoremove -y -qq && \
+    rm -rf /var/lib/apt/lists/*
+COPY --from=build /app /app
+RUN { echo "llama.cpp ${LLAMA_TAG} $(cat /app/commit.txt) (Vulkan)"; dpkg-query -W -f='${Package} ${Version}\n' mesa-vulkan-drivers libvulkan1; } > /app/VERSIONS && cat /app/VERSIONS
+# Only the Radeon driver: without this llvmpipe (CPU) is listed as a second Vulkan device.
+ENV PATH=/app:$PATH LD_LIBRARY_PATH=/app VK_DRIVER_FILES=/usr/share/vulkan/icd.d/radeon_icd.json
+WORKDIR /app
+ENTRYPOINT ["/app/llama-server"]

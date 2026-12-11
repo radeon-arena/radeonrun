@@ -172,7 +172,9 @@ the buffers allocated after it (UD-Q3_K_XL, 12-04).
   most 10%, VRAM allocated at most 5%, and no process holding 256 MiB or more on the card in
   `/sys/class/kfd`; `rocm-smi` numbers the cards by PCI address and HIP / ROCr by KFD node, so
   its readings are matched to the HIP index through the card GUID), taking the highest-numbered cards first and never a card another team reserves (`RADEONRUN_EXCLUDE_GPUS`, or the card `/etc/ci-gpu-guard.conf` protects); while a manual benchmark holds the host (its live PID first in `/tmp/radeonrun-hold`) no card is picked and the job waits, and the run is pinned to them with
-  `--visible-devices`, so other users on other cards do not block it. With no idle card the job
+  `--visible-devices`, so other users on other cards do not block it. For a launch with `backend: Vulkan` the same HIP
+  indices are used, but the pin is applied by passing the container only the `/dev/dri/renderD*` nodes of
+  those cards (from `/sys/class/kfd`), because Vulkan numbers the cards by PCI address, not like HIP. With no idle card the job
   checks again every 2 minutes for up to 90 minutes before giving up; on Halo `scripts/gpu_watch.py check` requires that no process holds the GPU;
 - on the shared dGPU hosts the job then waits (checking every minute, up to 60 minutes) until the
   1-minute host load is below a quarter of the CPU count, because other jobs on the same host can

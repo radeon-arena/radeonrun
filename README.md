@@ -103,6 +103,9 @@ old `./build-and-copy.sh` still works as a halo-only shim.
 - llama.cpp: [`dockerfiles/llamacpp/Dockerfile`](dockerfiles/llamacpp/Dockerfile) — base
   `rocm/dev-ubuntu-24.04:7.2.1-complete` (ROCm version must match the host KFD
   driver), `-DGGML_HIP=ON -DAMDGPU_TARGETS=gfx1151`.
+- llama.cpp (Vulkan): [`dockerfiles/llamacpp/Dockerfile.vulkan`](dockerfiles/llamacpp/Dockerfile.vulkan) — base
+  `ubuntu:24.04`, no ROCm, `-DGGML_VULKAN=ON`, Mesa RADV from the kisak-mesa PPA (a third-party
+  package source; Mesa 26 is clearly faster than Ubuntu 24.04's 25.2 on RDNA4 for MoE models).
 
 ## 2. Running (solo)
 

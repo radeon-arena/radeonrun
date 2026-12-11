@@ -1249,6 +1249,24 @@ launches:
     mods: []
     command: >-
       llama-server -m {model.path} -ngl 999 -fa on --host {host} --port {port} -c {ctx} -np {nseq} --cache-ram 0 {model.spec_args}
+  # llama.cpp b13145 (efa8709) with the Vulkan backend on Mesa RADV 26.3.1, no ROCm in the image
+  # (dockerfiles/llamacpp/Dockerfile.vulkan; Mesa from the kisak-mesa PPA because Ubuntu 24.04's
+  # Mesa 25.2 is about 20% slower here for MoE models). Vulkan numbers the cards by PCI address,
+  # not like HIP, so run-recipe.py hands the container only the render node of the card picked
+  # with --visible-devices (a HIP index, as for every other launch); GGML_VK_VISIBLE_DEVICES=0
+  # keeps an unpinned run on one card instead of splitting the model over every card.
+  r9700-llamacpp-vulkan-b13145:
+    runtime: llamacpp
+    backend: Vulkan
+    container: llamacpp
+    image: {ref: "ghcr.io/radeon-arena/llamacpp-vulkan@sha256:f4ba2e448b1433c96e3b882527c9caf48f4595139b0c4c6b9f39e81f348a69dd"}
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env: {GGML_VK_VISIBLE_DEVICES: "0", LD_LIBRARY_PATH: "/app"}
+    client: {api: chat}
+    mods: []
+    command: >-
+      llama-server -m {model.path} -ngl 999 -fa on --host {host} --port {port} -c {ctx} -np {nseq} --cache-ram 0
   r9700-llamacpp-59b7165-1gpu:
     runtime: llamacpp
     backend: ROCm/HIP
