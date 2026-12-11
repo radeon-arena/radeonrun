@@ -1,0 +1,256 @@
+{
+  "profile": "halo-arena-v1",
+  "framework": "llama-benchy",
+  "methodology": {
+    "version": 2,
+    "prompt_policy": "server-tokenized-distinct-prefix",
+    "timing_window": "completion-requests-only",
+    "prompt_tokens_source": "server-usage-or-preflight-tokenize"
+  },
+  "measurements": [
+    {
+      "decode_toks_per_s": 53.05,
+      "decode_toks_per_s_per_req": 59.93,
+      "prefill_toks_per_s": 1853.21,
+      "prompt_tokens": 588,
+      "prompt_tokens_min": 588,
+      "prompt_tokens_max": 588,
+      "ttft_ms": 292.96,
+      "tpot_ms": 16.69,
+      "requests_ok": 1,
+      "requests_total": 1,
+      "depth": 0,
+      "concurrency": 1,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 135.01,
+      "decode_toks_per_s_per_req": 45.61,
+      "prefill_toks_per_s": 524.89,
+      "prompt_tokens": 588.5,
+      "prompt_tokens_min": 587,
+      "prompt_tokens_max": 590,
+      "ttft_ms": 999.72,
+      "tpot_ms": 21.93,
+      "requests_ok": 4,
+      "requests_total": 4,
+      "depth": 0,
+      "concurrency": 4,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 165.34,
+      "decode_toks_per_s_per_req": 17.13,
+      "prefill_toks_per_s": 114.98,
+      "prompt_tokens": 587.88,
+      "prompt_tokens_min": 583,
+      "prompt_tokens_max": 590,
+      "ttft_ms": 4801.95,
+      "tpot_ms": 59.26,
+      "requests_ok": 16,
+      "requests_total": 16,
+      "depth": 0,
+      "concurrency": 16,
+      "pp": 512,
+      "tg": 128
+    },
+    {
+      "decode_toks_per_s": 182.32,
+      "decode_toks_per_s_per_req": 11.46,
+      "prefill_toks_per_s": 54.49,
+      "prompt_tokens": 587.41,
+      "prompt_tokens_min": 584,
+      "prompt_tokens_max": 590,
+      "ttft_ms": 10487.14,
+      "tpot_ms": 92.91,
+      "requests_ok": 32,
+      "requests_total": 32,
+      "depth": 0,
+      "concurrency": 32,
+      "pp": 512,
+      "tg": 128
+    }
+  ],
+  "failed_points": 0,
+  "skipped_points": 0,
+  "max_context": null,
+  "meta": {
+    "recipe": "Qwen4-35B-A3B",
+    "model": "/models/Qwen4-35B-A3B/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+    "runtime": "llamacpp",
+    "container": "llamacpp",
+    "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=6,7 LD_LIBRARY_PATH=/app:/opt/rocm/lib python3 -c 'import ctypes,os,sys; rc=ctypes.CDLL(None,use_errno=True).syscall(238,2,ctypes.byref(ctypes.c_ulong(-1)),ctypes.c_ulong(65)); print(\"set_mempolicy rc=%d errno=%d\"%(rc,ctypes.get_errno()),flush=True); os.execvp(sys.argv[1],sys.argv[1:])' llama-server -m /models/Qwen4-35B-A3B/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0",
+    "config_source": "matrix",
+    "spec_files": {
+      "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-q8-0-llamacpp-r9700-2gpu",
+      "model": "models/catalog.yaml#models.qwen4-35b-a3b-q8-0-llamacpp",
+      "launch": "launches/catalog.yaml#launches.r9700-llamacpp-hip-2gpu-nobal-2612",
+      "device": "devices/r9700.yaml",
+      "benchmark": "benchmarking/halo-arena-v1.yaml",
+      "legacy_recipe": null
+    },
+    "device": {
+      "spec_version": "1",
+      "id": "r9700",
+      "result_key": "r9700",
+      "image_device": "r9700",
+      "label": "Radeon AI PRO R9700",
+      "gpu": "Radeon AI PRO R9700",
+      "arch": "gfx1201",
+      "arch_aliases": [
+        "gfx1200"
+      ],
+      "runner_labels": [
+        "self-hosted",
+        "gfx1201"
+      ],
+      "topology": {
+        "kind": "single-node",
+        "default_gpu_count": 1,
+        "runner_capacity": 8
+      }
+    },
+    "model_spec": {
+      "path": "/models/Qwen4-35B-A3B/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+      "source": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "quantization": "Q8_0",
+      "id": "qwen4-35b-a3b-q8-0-llamacpp",
+      "name": "Qwen4-35B-A3B",
+      "description": "llama.cpp HIP serving Qwen4-35B-A3B Q8_0 across two Radeon AI PRO R9700 GPUs (server memory kept out of kernel NUMA balancing)"
+    },
+    "launch_spec": {
+      "runtime": "llamacpp",
+      "backend": "ROCm/HIP",
+      "container": "llamacpp",
+      "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "topology": {
+        "node_count": 1,
+        "gpu_count": 2,
+        "tensor_parallel_size": 1
+      },
+      "defaults": {
+        "port": 8000,
+        "host": "0.0.0.0",
+        "nseq": 32,
+        "ctx": 32768
+      },
+      "env": {
+        "HIP_VISIBLE_DEVICES": "0,1",
+        "ROCR_VISIBLE_DEVICES": "6,7",
+        "LD_LIBRARY_PATH": "/app:/opt/rocm/lib"
+      },
+      "mods": [],
+      "command": "env HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=6,7 LD_LIBRARY_PATH=/app:/opt/rocm/lib python3 -c 'import ctypes,os,sys; rc=ctypes.CDLL(None,use_errno=True).syscall(238,2,ctypes.byref(ctypes.c_ulong(-1)),ctypes.c_ulong(65)); print(\"set_mempolicy rc=%d errno=%d\"%(rc,ctypes.get_errno()),flush=True); os.execvp(sys.argv[1],sys.argv[1:])' llama-server -m /models/Qwen4-35B-A3B/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf -ngl 999 -fa on --host 0.0.0.0 --port 8000 -c 32768 -np 32 --cache-ram 0",
+      "id": "r9700-llamacpp-hip-2gpu-nobal-2612",
+      "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "config_source": "matrix",
+      "spec_files": {
+        "matrix": "matrices/catalog.yaml#matrices.qwen4-35b-a3b-q8-0-llamacpp-r9700-2gpu",
+        "model": "models/catalog.yaml#models.qwen4-35b-a3b-q8-0-llamacpp",
+        "launch": "launches/catalog.yaml#launches.r9700-llamacpp-hip-2gpu-nobal-2612",
+        "device": "devices/r9700.yaml",
+        "benchmark": "benchmarking/halo-arena-v1.yaml",
+        "legacy_recipe": null
+      },
+      "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+      "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+    },
+    "benchmark_spec": {
+      "framework": "llama-benchy",
+      "metadata": {
+        "name": "halo-arena-v1",
+        "description": "halo-arena quick daily sweep (in512/out128 streaming)",
+        "version": "1"
+      },
+      "args": {
+        "depth": [
+          0
+        ],
+        "pp": [
+          512
+        ],
+        "tg": [
+          128
+        ],
+        "concurrency": [
+          1,
+          4,
+          16,
+          32
+        ],
+        "prefix_caching": true,
+        "warmup": 1,
+        "runs": 3
+      },
+      "id": "halo-arena-v1",
+      "file": "benchmarking/halo-arena-v1.yaml"
+    },
+    "image": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_requested": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_tag": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_resolved": "ghcr.io/radeon-arena/halo-llamacpp@sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_digest": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_id": "sha256:bb98c00c8e1cdbf2a9b6d563d2964e5bcbf2852762610e3ea64b6643cdb56ab2",
+    "image_commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+    "median_of_runs": {
+      "runs": 5,
+      "generated_at": [
+        "2026-12-11T02:55:38Z",
+        "2026-12-11T02:58:34Z",
+        "2026-12-11T03:01:37Z",
+        "2026-12-11T03:04:36Z",
+        "2026-12-11T03:07:41Z"
+      ],
+      "note": "Five server starts on 2026-12-11, cards 6,7 of the eight-card host. Each concurrency row is the measurement of the run whose total is the median of the five.",
+      "per_concurrency": {
+        "1": {
+          "totals_tok_s": [
+            53.11,
+            53.05,
+            53.03,
+            53.16,
+            52.76
+          ],
+          "picked_run": 2
+        },
+        "4": {
+          "totals_tok_s": [
+            143.82,
+            137.73,
+            135.01,
+            132.25,
+            130.27
+          ],
+          "picked_run": 3
+        },
+        "16": {
+          "totals_tok_s": [
+            174.04,
+            167.23,
+            161.98,
+            154.58,
+            165.34
+          ],
+          "picked_run": 5
+        },
+        "32": {
+          "totals_tok_s": [
+            194.06,
+            187.36,
+            172.16,
+            182.32,
+            173.64
+          ],
+          "picked_run": 4
+        }
+      }
+    }
+  },
+  "generated_at": "2026-12-11T03:01:37Z"
+}

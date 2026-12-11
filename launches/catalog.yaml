@@ -888,6 +888,33 @@ launches:
       llama-server -m {model.path} -ngl 999 -fa on --host {host} --port {port} -c {ctx} -np {nseq}
       --cache-ram 0
 
+  # r9700-llamacpp-hip-2gpu-2611 started under an explicit memory policy (bind to every NUMA
+  # node; placement as with the default policy). The eight-card R9700 host has eight NUMA nodes
+  # and kernel.numa_balancing=1: when the kernel migrates the server's pages the GPU driver
+  # evicts the process's queues, and a 32-request round drops from about 200 to 100-140 tok/s.
+  # Memory under an explicit policy is left alone by automatic NUMA balancing. 238 is
+  # set_mempolicy on x86-64, 2 is MPOL_BIND; needs seccomp=unconfined, which launch-cluster.sh sets.
+  r9700-llamacpp-hip-2gpu-nobal-2612:
+    runtime: llamacpp
+    backend: ROCm/HIP
+    container: llamacpp
+    image:
+      ref: ghcr.io/inferstation/llama-rocm-r9700@sha256:3aca429eea682400c8b6539d6839cd1706bd7c5aa3d2d4bbd6b036cd7bbd559b
+    topology: {node_count: 1, gpu_count: 2, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 32, ctx: 32768}
+    env:
+      HIP_VISIBLE_DEVICES: "0,1"
+      ROCR_VISIBLE_DEVICES: "0,1"
+      LD_LIBRARY_PATH: /app:/opt/rocm/lib
+    mods: []
+    command: >-
+      python3 -c 'import ctypes,os,sys;
+      rc=ctypes.CDLL(None,use_errno=True).syscall(238,2,ctypes.byref(ctypes.c_ulong(-1)),ctypes.c_ulong(65));
+      print("set_mempolicy rc=%d errno=%d"%(rc,ctypes.get_errno()),flush=True);
+      os.execvp(sys.argv[1],sys.argv[1:])'
+      llama-server -m {model.path} -ngl 999 -fa on --host {host} --port {port} -c {ctx} -np {nseq}
+      --cache-ram 0
+
   # Same image as r9700-llamacpp-hip-2gpu-2611 but without -ngl: llama.cpp's
   # --fit (default) keeps as many layers on the two GPUs as fit and leaves the
   # rest of the MoE expert weights in system RAM. For models larger than 64 GB.
