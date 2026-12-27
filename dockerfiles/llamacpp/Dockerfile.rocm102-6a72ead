@@ -1,0 +1,58 @@
+# syntax=docker/dockerfile:1.6
+#
+# Unpatched llama.cpp (HIP, gfx1100) at 6a72ead81, the base commit of llama-cpp-rdna-boosts r628,
+# built and run inside that r628 image, so ROCm (10.2.0) and compiler are the same on both sides of
+# the comparison. Only the binaries differ: this build lives in /opt/stock and loads nothing from /app.
+# The CMake options follow the rdna-boosts .devops/rdna-rocm.Dockerfile as far as the base commit
+# has them (note GGML_HIP_NO_VMM=OFF, upstream's default is ON).
+#
+# Build with:
+#   docker build -f dockerfiles/llamacpp/Dockerfile.rocm102-6a72ead -t localhost/llamacpp-rocm102:6a72ead81 .
+
+ARG RDNA_IMAGE=ghcr.io/stew675/llama-cpp-rdna-boosts@sha256:26ec29486aa6a4e99adb7f7b0dee6245b51bf64e228cbfd055d615ac186781f2
+ARG LLAMA_COMMIT=6a72ead8115d17ffe8d37bd32d49cd1135548f96
+
+# =========================================================
+# STAGE 1: missing build tools and the source
+# =========================================================
+FROM ${RDNA_IMAGE} AS tools
+ARG LLAMA_COMMIT
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      cmake ninja-build pkg-config libssl-dev \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/llama.cpp
+RUN git init -q \
+    && git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp.git "${LLAMA_COMMIT}" \
+    && git checkout -q FETCH_HEAD \
+    && git rev-parse HEAD > /opt/commit.txt
+
+# =========================================================
+# STAGE 2: build
+# =========================================================
+FROM tools AS builder
+ARG ROCM_DOCKER_ARCH=gfx1100
+ARG BUILD_JOBS
+RUN HIPCXX="$(hipconfig -l)/clang" HIP_PATH="$(hipconfig -R)" \
+    cmake -S . -B build -G Ninja \
+      -DGGML_HIP=ON \
+      -DGGML_HIP_RCCL=ON \
+      -DGGML_HIP_NO_VMM=OFF \
+      -DGGML_RPC=ON \
+      -DAMDGPU_TARGETS=${ROCM_DOCKER_ARCH} \
+      -DGGML_NATIVE=OFF \
+      -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON \
+      -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_TESTS=OFF \
+      -DCMAKE_HIP_FLAGS="-mcmodel=large -ftls-model=initial-exec" \
+      -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF \
+    && cmake --build build --config Release -j"${BUILD_JOBS:-$(nproc)}"
+
+# =========================================================
+# STAGE 3: runtime
+# =========================================================
+FROM ${RDNA_IMAGE} AS runtime
+COPY --from=builder /opt/llama.cpp/build/bin/ /opt/stock/
+COPY --from=builder /opt/commit.txt /commit.txt
+ENV LD_LIBRARY_PATH=/opt/stock:/opt/rocm/lib
+WORKDIR /opt/stock
+ENTRYPOINT ["/opt/stock/llama-server"]

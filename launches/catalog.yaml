@@ -1453,3 +1453,46 @@ launches:
     command: >-
       llama-server -m {model.path} -ngl 999 -fa on --host {host} --port {port} -c {ctx} -np {nseq}
       --cache-ram 0 {model.spec_args}
+  # A/B pair on ROCm 10.2.0: llama.cpp with the rdna-boosts patch set (r628) against the unpatched base
+  # commit built inside the same image (dockerfiles/llamacpp/Dockerfile.rocm102-6a72ead, build it first).
+  # Same flags and env on both sides. The halo-arena-v1 matrices set -np 32 and the completions API,
+  # like the other llama.cpp v1 rows.
+  rx7900xtx-llamacpp-rdna-r628:
+    runtime: llamacpp
+    backend: ROCm/HIP (rdna-boosts r628)
+    container: llamacpp
+    image:
+      ref: "ghcr.io/stew675/llama-cpp-rdna-boosts@sha256:26ec29486aa6a4e99adb7f7b0dee6245b51bf64e228cbfd055d615ac186781f2"
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 16, ctx: 32768}
+    env:
+      HIP_VISIBLE_DEVICES: "0"
+      ROCR_VISIBLE_DEVICES: "0"
+      LD_LIBRARY_PATH: /app:/opt/rocm/lib
+      HSA_NO_SCRATCH_RECLAIM: "1"
+      HIP_FORCE_DEV_KERNARG: "1"
+    client: {api: chat}
+    mods: []
+    command: >-
+      /app/llama-server -m {model.path} -ngl 999 -fa on --host {host} --port {port} -c {ctx} -np {nseq}
+      --cache-ram 0
+  rx7900xtx-llamacpp-6a72ead-rocm102:
+    runtime: llamacpp
+    backend: ROCm/HIP (unpatched 6a72ead81)
+    container: llamacpp
+    image:
+      ref: "localhost/llamacpp-rocm102:6a72ead81"
+      build: {enabled: false}
+    topology: {node_count: 1, gpu_count: 1, tensor_parallel_size: 1}
+    defaults: {port: 8000, host: 0.0.0.0, nseq: 16, ctx: 32768}
+    env:
+      HIP_VISIBLE_DEVICES: "0"
+      ROCR_VISIBLE_DEVICES: "0"
+      LD_LIBRARY_PATH: /opt/stock:/opt/rocm/lib
+      HSA_NO_SCRATCH_RECLAIM: "1"
+      HIP_FORCE_DEV_KERNARG: "1"
+    client: {api: chat}
+    mods: []
+    command: >-
+      /opt/stock/llama-server -m {model.path} -ngl 999 -fa on --host {host} --port {port} -c {ctx} -np {nseq}
+      --cache-ram 0
